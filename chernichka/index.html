@@ -121,7 +121,7 @@ section{position:relative}
 .dusk{height:clamp(120px,16vw,200px);background:linear-gradient(to bottom,rgba(47,37,71,0),var(--berry))}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{transition:opacity .2s}.float.away{transform:none}}
 </style>
-<link rel="stylesheet" href="enhance.css">
+<link rel="stylesheet" href="enhance.css?v=2">
 <style>
 :root{--sel:var(--berry2);--sel-ink:#fff;--mid:#9A8DD3;--mid-ink:#fff;--cal-radius:50%;--cell-inset:0px;--hint-ink:var(--berry2);--lb-bg:rgba(33,27,48,.95);--tgp-flash:rgba(91,75,138,.22)}
 .days .d.busy::before{display:none}
@@ -141,6 +141,50 @@ section{position:relative}
 .go p{color:var(--muted);margin-top:10px}
 .go .map img{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%}
 @media (max-width:860px){.owner,.go{grid-template-columns:1fr}}
+
+/* recipes from the hosts' telegram channel */
+.rcp{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.rcp-tabs{display:grid;gap:4px;border-left:2px solid #D9CFE6}
+.rcp-tabs button{all:unset;cursor:pointer;padding:14px 0 14px 22px;margin-left:-2px;border-left:2px solid transparent;transition:border-color .35s ease,color .35s ease;color:var(--muted)}
+.rcp-tabs button b{display:block;font:700 clamp(18px,1.7vw,22px)/1.2 Unbounded,sans-serif;color:inherit}
+.rcp-tabs button small{font-size:14px}
+.rcp-tabs button:hover{color:var(--ink)}
+.rcp-tabs button[aria-selected=true]{border-color:var(--berry2);color:var(--berry2)}
+.rcp-tabs button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.rcp-stage{position:relative}
+.rcp-card{background:#fff;border-radius:28px;padding:clamp(22px,3vw,38px)}
+.rcp-card[hidden]{display:none}
+.rcp-card h3{font-size:clamp(24px,2.6vw,34px);font-weight:700;color:var(--berry);margin-bottom:10px}
+.rcp-note{color:var(--muted);max-width:560px}
+.rcp-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);margin-top:26px}
+.rcp-body.one{grid-template-columns:minmax(0,1fr)}
+.rcp-body h4{font:600 14px Onest,sans-serif;color:var(--muted);margin-bottom:10px}
+.rcp-ing{list-style:none;padding:0;display:grid;gap:2px}
+.rcp-ing li{cursor:pointer;padding:6px 0 6px 30px;position:relative;user-select:none;transition:color .3s ease}
+.rcp-ing li::before{content:"";position:absolute;left:0;top:10px;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px #CFC6DE;transition:box-shadow .3s ease,background .3s ease}
+.rcp-ing li::after{content:"";position:absolute;left:6px;top:14px;width:6px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .3s cubic-bezier(.34,1.5,.64,1)}
+.rcp-ing li span{background:linear-gradient(currentColor,currentColor) 0 55%/0 1.5px no-repeat;transition:background-size .4s ease}
+.rcp-ing li.got{color:#A69DBA}
+.rcp-ing li.got::before{box-shadow:inset 0 0 0 9px var(--berry2)}
+.rcp-ing li.got::after{transform:rotate(45deg) scale(1)}
+.rcp-ing li.got span{background-size:100% 1.5px}
+.rcp-ing .sub{cursor:default;padding:12px 0 2px;font-weight:600;color:var(--ink)}
+.rcp-ing .sub::before,.rcp-ing .sub::after{display:none}
+.rcp-steps{padding-left:22px;display:grid;gap:10px}
+.rcp-steps li::marker{font:700 15px Unbounded,sans-serif;color:var(--berry2)}
+.rcp-tip{margin-top:14px;font-size:14px;color:var(--muted)}
+.rcp-sign{margin-top:24px;font:600 16px Onest,sans-serif;color:var(--berry2)}
+.rcp-more{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:28px}
+.rcp-more p{color:var(--muted);font-size:15px;max-width:360px}
+@media (max-width:860px){
+ .rcp{grid-template-columns:minmax(0,1fr)}
+ .rcp-tabs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;border-left:0;border-bottom:2px solid #D9CFE6;scrollbar-width:none;gap:20px}
+ .rcp-tabs button{padding:0 0 12px;margin:0 0 -2px;border-left:0;border-bottom:2px solid transparent}
+ .rcp-tabs button[aria-selected=true]{border-color:var(--berry2)}
+ .rcp-tabs button small{display:none}
+ .rcp-body{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.rcp-ing li::before,.rcp-ing li::after,.rcp-ing li span{transition:none}}
 </style>
 </head>
 <body>
@@ -212,6 +256,69 @@ section{position:relative}
  </div>
 </section>
 
+<section id="recipes" data-bg="#F1E8EE">
+ <div class="wrap">
+  <h2>Черничкины рецепты</h2>
+  <p class="lead">У хозяев есть свой Telegram‑канал с рецептами. Вот три оттуда. Отмечайте продукты прямо в списке, пока готовите.</p>
+  <div class="rcp">
+   <div class="rcp-tabs" role="tablist" aria-label="Рецепты">
+    <button role="tab" id="rt1" aria-controls="rp1" aria-selected="true"><b>Пампушки с творогом</b><small>Тесту не надо подходить</small></button>
+    <button role="tab" id="rt2" aria-controls="rp2" aria-selected="false" tabindex="-1"><b>Творожные шарики</b><small>К чаю, кофе или на перекус</small></button>
+    <button role="tab" id="rt3" aria-controls="rp3" aria-selected="false" tabindex="-1"><b>Кленовый сок с мятой</b><small>Весной, когда идёт сок</small></button>
+   </div>
+   <div class="rcp-stage">
+    <article class="rcp-card" role="tabpanel" id="rp1" aria-labelledby="rt1">
+     <h3>Пампушки с творогом</h3>
+     <p class="rcp-note">Быстрые: тесто замешали, сформовали и сразу в духовку.</p>
+     <div class="rcp-body">
+      <div><h4>Продукты</h4><ul class="rcp-ing">
+       <li class="sub">Тесто</li>
+       <li><span>Мука, 400 г</span></li><li><span>Вода, 230 мл</span></li><li><span>Мёд, 1 ч. л.</span></li><li><span>Сахар, 1,5 ст. л.</span></li><li><span>Сухие дрожжи, 8 г</span></li><li><span>Растительное масло, 3 ст. л.</span></li>
+       <li class="sub">Начинка</li>
+       <li><span>Творог, 200 г</span></li><li><span>Яйцо, 1 шт.</span></li><li><span>Сахар, 50 г</span></li><li><span>Ванилин по вкусу</span></li>
+      </ul></div>
+      <div><h4>Как готовить</h4><ol class="rcp-steps">
+       <li>Замесить тесто. Подходить ему не нужно.</li>
+       <li>Сформовать пампушки с творожной начинкой.</li>
+       <li>Выпекать в разогретой до 180° духовке.</li>
+      </ol></div>
+     </div>
+    </article>
+    <article class="rcp-card" role="tabpanel" id="rp2" aria-labelledby="rt2" hidden>
+     <h3>Творожные шарики</h3>
+     <p class="rcp-note">Их ещё называют творожными пончиками. Классное лакомство к чаю, кофе или просто как перекус.</p>
+     <div class="rcp-body one">
+      <div><h4>Продукты</h4><ul class="rcp-ing">
+       <li><span>Творог, 400 г</span></li><li><span>Яйца, 2–3 шт.</span></li><li><span>Сахар, 2–3 ст. л.</span></li><li><span>Разрыхлитель, 1 ч. л.</span></li><li><span>Соль, ½ ч. л.</span></li><li><span>Ванилин</span></li><li><span>Мука, 200–220 г и ещё немного на подпыл</span></li><li><span>Масло для жарки, около 0,5 л</span></li>
+      </ul></div>
+     </div>
+     <p class="rcp-sign">Берегите себя!</p>
+    </article>
+    <article class="rcp-card" role="tabpanel" id="rp3" aria-labelledby="rt3" hidden>
+     <h3>Кленовый сок с мятой</h3>
+     <p class="rcp-note">Самое сложное здесь найти чистый сок: собранный подальше от дорог, фабрик и заводов.</p>
+     <div class="rcp-body">
+      <div><h4>Продукты</h4><ul class="rcp-ing">
+       <li><span>Кленовый сок, 10 л</span></li><li><span>Сахар, 10 ст. л.</span></li><li><span>Лимонная кислота, ½ ч. л.</span></li><li><span>Мята или мелисса, около 10 г</span></li>
+      </ul><p class="rcp-tip">Хотите посвежее, кладите мяты больше.</p></div>
+      <div><h4>Как готовить</h4><ol class="rcp-steps">
+       <li>В сок добавить всё, кроме мяты, и довести до 90°.</li>
+       <li>Положить мяту и оставить на 10 минут.</li>
+       <li>Процедить и снова довести до 90°. Не кипятить!</li>
+       <li>Разлить по чистым сухим ёмкостям, перевернуть, дать остыть и убрать в прохладное место.</li>
+      </ol></div>
+     </div>
+     <p class="rcp-sign">Будет вкусненько и полезненько. Берегите себя!</p>
+    </article>
+   </div>
+  </div>
+  <div class="rcp-more">
+   <a class="pill" href="https://t.me/usadbachernichka" target="_blank" rel="noopener">Открыть канал в Telegram</a>
+   <p>Новости, идеи и рецепты из «черничной» жизни.</p>
+  </div>
+ </div>
+</section>
+
 <section data-bg="#E9E5F3">
  <div class="wrap">
   <h2>Вокруг</h2>
@@ -271,19 +378,6 @@ section{position:relative}
     <div class="ok" id="ok" role="status">Заявка отправлена. Это демо‑версия: на готовом сайте она сразу придёт хозяевам в Telegram.</div>
    </form>
   </div>
-  <div class="owner">
-   <div class="tgp" aria-live="polite">
-    <div class="tgp-from">Бот «Черничка»</div>
-    <p><b>Новая заявка с сайта</b></p>
-    <p>Даты: <span data-f="dates" data-ph="не выбраны"></span></p>
-    <p>Гостей: <span data-f="guests"></span></p>
-    <p>Пожелания: <span data-f="extra"></span></p>
-    <p>Гость: <span data-f="name" data-ph="имя"></span>, <span data-f="phone" data-ph="телефон"></span></p>
-    <div class="tgp-btns"><button type="button" data-say="Гость получит подтверждение, даты закроются в календаре">Подтвердить</button><button type="button" data-say="Гость получит вежливый отказ, даты останутся свободными">Отказать</button></div>
-    <div class="tgp-status" role="status"></div>
-   </div>
-   <p class="tgp-l">Так заявка придёт хозяевам в Telegram. Заполните форму, и карточка обновится вместе с ней.</p>
-  </div>
  </div>
 </section>
 
@@ -298,7 +392,23 @@ section{position:relative}
 
 <script>
 window.BUSY_RANGES=[['2026-12-19','2026-12-22'],['2026-12-30','2027-01-04'],['2027-01-23','2027-01-25'],['2027-02-13','2027-02-16']];
-document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block'};
+// бот: заявки уходят хозяевам в Telegram, подтверждённые даты закрываются в календаре
+const BOT='https://marusina-bot.usadby-bot.workers.dev';
+(()=>{const f=document.getElementById('f'),ok=document.getElementById('ok'),btn=f.querySelector('button[type=submit]'),v=id=>document.getElementById(id).value;
+ const isoD=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const show=t=>{ok.textContent=t;ok.style.display='block';ok.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})};
+ const FAIL='Не получилось отправить. Позвоните, пожалуйста: +375 29 855-50-77';
+ if(BOT)fetch(BOT+'/busy').then(r=>r.json()).then(l=>window.calAddBusy&&calAddBusy(l)).catch(()=>{});
+ f.onsubmit=async e=>{e.preventDefault();
+  const r=window.calRange&&calRange();if(!r){show('Выберите в календаре день заезда и день выезда.');return}
+  btn.disabled=true;btn.textContent='Отправляем…';
+  try{const res=await fetch(BOT+'/book',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
+    extra:v('extra'),from:isoD(r[0]),to:isoD(r[1]),guests:v('guests'),name:v('fname'),phone:v('phone'),website:v('website')})});
+   const j=await res.json().catch(()=>({}));
+   if(res.ok){show('Заявка отправлена! Хозяева получили её в Telegram и свяжутся с вами.');f.reset()}else show(j.error||FAIL)}
+  catch{show(FAIL)}
+  btn.disabled=false;btn.textContent='Отправить заявку'};
+})();
 const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
 document.querySelectorAll('a[href^="tel:"]').forEach(l=>l.addEventListener('click',e=>{
  const n=l.getAttribute('href').slice(4);const touch=matchMedia('(pointer:coarse)').matches;if(!touch)e.preventDefault();
@@ -333,6 +443,23 @@ if(fl&&bk&&'IntersectionObserver'in window)new IntersectionObserver(([e])=>fl.cl
  let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;paint()})}},{passive:true});
  const re=()=>{measure();paint()};re();addEventListener('resize',re);addEventListener('load',re);new ResizeObserver(re).observe(document.body)})();
 </script>
-<script src="enhance.js"></script>
+<script src="enhance.js?v=2"></script>
+<script>
+(()=>{const tabs=[...document.querySelectorAll('.rcp-tabs [role=tab]')];if(!tabs.length)return;
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let busy=false;
+ function show(t,focus){const cur=tabs.find(x=>x.getAttribute('aria-selected')==='true');if(t===cur||busy)return;
+  const a=document.getElementById(cur.getAttribute('aria-controls')),b=document.getElementById(t.getAttribute('aria-controls'));
+  const dir=tabs.indexOf(t)>tabs.indexOf(cur)?1:-1;
+  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});if(focus)t.focus();
+  if(still){a.hidden=true;b.hidden=false;return}
+  busy=true;a.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateY(${-10*dir}px)`}],{duration:180,easing:'ease-in'}).onfinish=()=>{
+   a.hidden=true;b.hidden=false;b.animate([{opacity:0,transform:`translateY(${14*dir}px)`},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>busy=false}}
+ tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));t.addEventListener('keydown',e=>{
+  const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();show(tabs[(i+k+tabs.length)%tabs.length],true)})});
+ document.querySelectorAll('.rcp-ing li:not(.sub)').forEach(li=>{li.setAttribute('role','checkbox');li.setAttribute('aria-checked','false');li.tabIndex=0;
+  const tog=()=>li.setAttribute('aria-checked',li.classList.toggle('got'));
+  li.addEventListener('click',tog);li.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();tog()}})});
+})();
+</script>
 </body>
 </html>

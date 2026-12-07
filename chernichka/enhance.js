@@ -106,6 +106,13 @@
     const first = build(cur); first.id = 'days'; box.replaceWith(first); grid = first;
     if (title) title.textContent = MONTHS[cur.getMonth()] + ' ' + cur.getFullYear();
     paint();
+    // live busy dates from the bot backend: [['2026-12-20','2026-12-22'], ...]
+    window.calAddBusy = list => {
+      (list || []).forEach(([s, e]) => BUSY.push([new Date(s + 'T00:00'), new Date(e + 'T00:00')]));
+      if (a && (busy(a) || (b && rangeBusy(a, b)))) a = b = null;
+      const fresh = build(cur); fresh.id = 'days'; grid.replaceWith(fresh); grid = fresh; paint();
+    };
+    window.calRange = () => (a && b ? [a, b] : null);
   })();
 
   /* ---------------- photo viewer ---------------- */
