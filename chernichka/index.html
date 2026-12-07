@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cpath d=%22M31 19C27 10 19 7 10 9c4 8 12 12 21 10z%22 fill=%22%238FA05A%22/%3E%3Ccircle cx=%2232%22 cy=%2241%22 r=%2219%22 fill=%22%235B4B8A%22/%3E%3C/svg%3E">
+<title>Черничка · дом в лесу у истока Березины, Докшицкий район</title>
+<meta name="description" content="Агроусадьба «Черничка»: большой дом с камином и баней на хуторе в лесу, у родника и реки Березина. Домашний сыр и хлеб, тишина, никаких соседей.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--berry:#2F2547;--berry2:#5B4B8A;--moss:#74844A;--spring:#DCE8EC;--amber:#C9873E;--white:#F8F9F6;--ink:#211B30;--muted:#6A6478}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 Onest,system-ui,sans-serif;color:var(--ink);background:#ECEFE2}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.05;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+.pill{display:inline-flex;align-items:center;gap:10px;font:600 16px Onest,sans-serif;text-decoration:none;padding:15px 26px;border-radius:999px;background:var(--amber);color:var(--ink);border:0;cursor:pointer}
+.pill:hover{background:#d99a54}
+.pill.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+
+/* split hero: bilberry block + tall photo */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(100vh,820px)}
+.hero-l{background:var(--berry);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.brand{font:700 15px Unbounded,sans-serif;color:#C9BEEB}
+.hero h1{font-size:clamp(40px,5.3vw,84px);font-weight:900;color:#fff}
+.hero h1 span:not(.w){display:block;font:500 clamp(18px,1.8vw,24px)/1.35 Onest,sans-serif;color:#C9BEEB;margin-top:22px;letter-spacing:0;max-width:430px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero-r{position:relative;min-height:420px}
+.hero-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-r figcaption{position:absolute;left:18px;bottom:18px;background:rgba(248,249,246,.92);padding:8px 14px;border-radius:999px;font-size:14px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+section{padding:clamp(64px,9vw,120px) 0}
+h2{font-size:clamp(30px,4vw,52px);font-weight:700;margin-bottom:18px}
+.lead{color:var(--muted);max-width:600px;margin-bottom:40px;font-size:18px}
+
+/* what's here: big words list */
+.here{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--berry)}
+.here div{padding:26px 22px 8px 0}
+.here b{display:block;font:700 clamp(22px,2.2vw,30px) Unbounded,sans-serif;color:var(--berry2);margin-bottom:8px}
+
+/* house: photo stack + text */
+.house{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.stack{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stack img{border-radius:22px;width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.stack img:first-child{grid-column:span 2;aspect-ratio:16/10}
+.house ul{padding-left:20px;display:grid;gap:8px;margin:18px 0 28px}
+
+/* farm: spring-blue band with captioned photos */
+.farm{background:transparent}
+.farm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.farm figure img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.farm figcaption{margin-top:10px;font-weight:500}
+.farm figcaption small{display:block;color:var(--muted);font-weight:400;font-size:15px}
+.hosts{margin-top:56px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:#fff;border-radius:28px;padding:28px}
+.hosts img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+.hosts p{font-size:19px;max-width:720px}
+.hosts cite{display:block;color:var(--muted);font-style:normal;font-size:15px;margin-top:8px}
+
+/* nature strip */
+.strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:8px}
+.strip img{border-radius:22px;width:100%;height:340px;object-fit:cover}
+
+/* booking card */
+.book{background:var(--berry);color:#fff}
+.book .lead{color:#C9BEEB}
+.card{background:#fff;color:var(--ink);border-radius:32px;padding:clamp(22px,3vw,36px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px)}
+.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font:700 18px Unbounded,sans-serif}
+.cal-h button{width:44px;height:44px;border-radius:50%;border:0;background:var(--berry2);color:#fff;font:700 22px/1 Onest,sans-serif;cursor:pointer}.cal-h button:hover{background:var(--berry)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.days .h{font-size:13px;color:var(--muted)}
+.days .d{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;cursor:pointer;font-weight:500}
+.days .d:hover{background:var(--spring)}
+.days .past{opacity:.3;cursor:default}
+.days .busy{background:#EEE9F5;color:#A69DBA;cursor:not-allowed}
+.days .sel{background:var(--berry2);color:#fff}
+.legend{display:flex;gap:16px;margin-top:12px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+form{display:grid;gap:14px;align-content:start}
+label{font-size:14px;color:var(--muted);display:grid;gap:6px}
+input,select{font:16px Onest,sans-serif;padding:13px 16px;border:1.5px solid #D9D4E4;border-radius:14px;background:#fff;color:var(--ink);width:100%}
+select option{color:var(--ink);background:#fff}
+input::placeholder{color:#9a93a8}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{background:var(--spring);border-radius:14px;padding:14px 16px;display:none}
+.hp{position:absolute;left:-9999px}
+
+footer{padding:40px 0 110px;background:var(--ink);color:#C9BEEB}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+footer b{font:700 18px Unbounded,sans-serif;color:#fff}
+
+/* floating booking button */
+.float{position:fixed;right:20px;bottom:20px;z-index:10;box-shadow:0 10px 30px rgba(47,37,71,.35);transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .4s ease}
+.float.away{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}
+
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr}
+ .hero-r{min-height:58vh;order:-1}
+ .here{grid-template-columns:1fr 1fr}
+ .house,.card{grid-template-columns:1fr}
+ .farm-grid{grid-template-columns:1fr 1fr}
+ .strip{grid-template-columns:1fr 1fr}.strip img:first-child{grid-column:span 2}
+ .strip img{height:220px}
+ .hosts{grid-template-columns:1fr}
+ .float{left:20px;right:20px;justify-content:center}
+}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;transition:opacity .25s,transform .25s;z-index:50;padding:12px 22px;background:var(--berry);color:#fff;border-radius:999px;font-size:15px;pointer-events:none}.toast.on{opacity:1;transform:translate(-50%,0)}
+/* berry, faint berries behind the page, spring stream */
+.hero h1 .w{white-space:nowrap}
+.berry{display:inline-block;width:.8em;height:.8em;vertical-align:-.08em;margin-left:.06em}
+.pill .berry{width:22px;height:22px;margin:0}
+section{position:relative}
+.bgb{position:fixed;inset:0;z-index:-1;background-size:340px 340px;pointer-events:none}
+#flow{position:relative}
+.stream{position:absolute;top:0;bottom:0;left:max(2px,calc(50% - 628px));width:26px;pointer-events:none;z-index:1}
+.stream svg{width:100%;height:100%;overflow:visible}
+.dusk{height:clamp(120px,16vw,200px);background:linear-gradient(to bottom,rgba(47,37,71,0),var(--berry))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{transition:opacity .2s}.float.away{transform:none}}
+</style>
+</head>
+<body>
+<i class="bgb" aria-hidden="true"></i>
+
+<header class="hero">
+ <div class="hero-l">
+  <div class="brand">Агроусадьба в Докшицком районе</div>
+  <h1><span class="w">Черничка<svg class="berry" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="bg1" cx=".36" cy=".34" r=".75"><stop offset="0" stop-color="#A9A6E6"/><stop offset=".45" stop-color="#6E5FC0"/><stop offset="1" stop-color="#3E3180"/></radialGradient></defs><path d="M31 19C27 10 19 7 10 9c4 8 12 12 21 10z" fill="#8FA05A"/><path d="M33 18c5-8 13-11 21-8-4 8-12 11-21 8z" fill="#74844A"/><path d="M32 18v6" stroke="#5E6C38" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="41" r="19" fill="url(#bg1)"/><ellipse cx="25" cy="34" rx="6" ry="3.6" fill="#fff" opacity=".28" transform="rotate(-30 25 34)"/><path d="M38 44l1.6 3.4 3.4-1.6-1.6 3.4 3.4 1.6-3.4 1.6 1.6 3.4-3.4-1.6-1.6 3.4-1.6-3.4-3.4 1.6 1.6-3.4-3.4-1.6 3.4-1.6-1.6-3.4 3.4 1.6z" fill="#2A2150" opacity=".85"/></svg></span><span>Большой дом с камином и баней на хуторе в лесу. Рядом родник и исток Березины, а соседей нет совсем.</span></h1>
+  <div class="acts"><a class="pill" href="#book">Выбрать даты</a><a class="pill ghost" href="tel:+375298555077">Позвонить</a></div>
+ </div>
+ <figure class="hero-r">
+  <img src="img/p19.jpg" alt="Дом усадьбы Черничка и собака Машка на траве">
+  <figcaption>Машка встречает гостей</figcaption>
+ </figure>
+</header>
+
+<main id="flow">
+<div class="stream" aria-hidden="true"></div>
+<section data-bg="#ECEFE2">
+ <div class="wrap">
+  <h2>Что здесь есть</h2>
+  <p class="lead">Природа как в глуши, а дом со всеми удобствами: спите на хорошей кровати и слышите только птиц.</p>
+  <div class="here">
+   <div><b>Лес</b>Грибы, ягоды, мох по щиколотку и тропинки прямо от крыльца</div>
+   <div><b>Родник</b>Сильный ключ у дома. Баня тоже на родниковой воде</div>
+   <div><b>Березина</b>Тихая река в нескольких шагах, здесь она только начинается</div>
+   <div><b>Тишина</b>Хутор, никаких заборов и соседей, только ваша компания</div>
+  </div>
+ </div>
+</section>
+
+<section style="padding-top:0" data-bg="#E0ECF0">
+ <div class="wrap house">
+  <div class="stack">
+   <img src="img/p2.jpg" alt="Дом усадьбы среди деревьев" loading="lazy">
+   <img src="img/p6.jpg" alt="Спальня под деревянной крышей" loading="lazy">
+   <img src="img/p9.jpg" alt="Холл с лестницей" loading="lazy">
+  </div>
+  <div>
+   <h2>Дом</h2>
+   <p>Просторный деревянный дом на два этажа. Внизу каминный зал, наверху спальни под крышей.</p>
+   <ul>
+    <li>Камин и баня с родниковой водой</li>
+    <li>Все удобства, кухня, Wi‑Fi</li>
+    <li>Можно с собакой, для неё есть вольер</li>
+    <li>Обеды и ужины белорусской кухни по заказу</li>
+   </ul>
+   <p style="font:700 20px Unbounded,sans-serif;color:var(--berry2)">от … BYN / сутки</p>
+  </div>
+ </div>
+</section>
+
+<section class="farm" data-bg="#F4EADB">
+ <div class="wrap">
+  <h2>Хозяйство</h2>
+  <p class="lead">Олег и Наталья живут рядом и держат своё хозяйство. Гостей встречают домашним сыром и хлебом.</p>
+  <div class="farm-grid">
+   <figure><img src="img/p12.jpg" alt="Белый козлёнок у бревенчатой стены" loading="lazy"><figcaption>Козы<small>Живут на хозяйстве, дети в восторге</small></figcaption></figure>
+   <figure><img src="img/p7.jpg" alt="Чашка травяного чая" loading="lazy"><figcaption>Травяной чай<small>Из местных трав, к завтраку</small></figcaption></figure>
+   <figure><img src="img/p3.jpg" alt="Куры во дворе" loading="lazy"><figcaption>Двор<small>Куры гуляют сами по себе</small></figcaption></figure>
+   <figure><img src="img/p10.jpg" alt="Сушёные травы" loading="lazy"><figcaption>Домашний сыр и хлеб<small>Можно увезти с собой</small></figcaption></figure>
+  </div>
+  <div class="hosts">
+   <img src="img/p17.jpg" alt="Указатель «Черничка агроусадьба»" loading="lazy">
+   <div><p>«Абсолютное ощущение, что побывал в гостях у старых друзей. Не поев колдуны и мочанку, нельзя уезжать.»</p><cite>Из отзыва гостя на Яндекс Картах, 4.6 из 5</cite></div>
+  </div>
+ </div>
+</section>
+
+<section data-bg="#E9E5F3">
+ <div class="wrap">
+  <h2>Вокруг</h2>
+  <p class="lead">Зимой речка в снегу, весной цветут яблони, летом можно доехать до озёр. Минск, Полоцк и Нарочь в пределах дневной поездки.</p>
+  <div class="strip">
+   <img src="img/p11.jpg" alt="Лесной ручей" loading="lazy">
+   <img src="img/p5.jpg" alt="Река зимой" loading="lazy">
+   <img src="img/p20.jpg" alt="Цветущая яблоня у дома" loading="lazy">
+  </div>
+ </div>
+</section>
+
+</main>
+<div class="dusk" aria-hidden="true"></div>
+<section id="book" class="book">
+ <div class="wrap">
+  <h2>Свободные даты</h2>
+  <p class="lead">Серые дни заняты. Выберите заезд и выезд, оставьте телефон, и мы свяжемся с вами.</p>
+  <div class="card">
+   <div>
+    <div class="cal-h"><button id="prev" aria-label="Предыдущий месяц">‹</button><span id="month"></span><button id="next" aria-label="Следующий месяц">›</button></div>
+    <div class="days" id="days"></div>
+    <div class="legend"><span><i style="background:#EEE9F5"></i>занято</span><span><i style="background:var(--berry2)"></i>ваш выбор</span></div>
+   </div>
+   <form id="f">
+    <label>Даты<input id="dates" placeholder="Выберите в календаре" readonly></label>
+    <div class="row"><label>Имя<input id="fname" required maxlength="80"></label><label>Гостей<input id="guests" type="number" min="1" max="20" value="2"></label></div>
+    <label>Телефон или Telegram<input id="phone" required maxlength="40"></label>
+    <label>Пожелания<select id="extra"><option>Только проживание</option><option>С баней</option><option>С ужином</option><option>С баней и ужином</option></select></label>
+    <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="pill" type="submit" style="justify-content:center">Отправить заявку</button>
+    <div class="ok" id="ok" role="status">Заявка отправлена. Это демо‑версия: на готовом сайте она сразу придёт хозяевам в Telegram.</div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><b>Черничка</b><br>д. Черничка, Тумиловичский сельсовет, Докшицкий район</div>
+  <div><a href="tel:+375298555077">+375 29 855-50-77</a><br><a href="tel:+375295689776">+375 29 568-97-76</a><br><small>Демо‑версия сайта, цены уточняются</small></div>
+ </div>
+</footer>
+
+<a class="pill float" href="#book"><svg class="berry" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="bg2" cx=".36" cy=".34" r=".75"><stop offset="0" stop-color="#A9A6E6"/><stop offset=".45" stop-color="#6E5FC0"/><stop offset="1" stop-color="#3E3180"/></radialGradient></defs><path d="M31 19C27 10 19 7 10 9c4 8 12 12 21 10z" fill="#8FA05A"/><path d="M33 18c5-8 13-11 21-8-4 8-12 11-21 8z" fill="#74844A"/><path d="M32 18v6" stroke="#5E6C38" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="41" r="19" fill="url(#bg2)"/><ellipse cx="25" cy="34" rx="6" ry="3.6" fill="#fff" opacity=".28" transform="rotate(-30 25 34)"/><path d="M38 44l1.6 3.4 3.4-1.6-1.6 3.4 3.4 1.6-3.4 1.6 1.6 3.4-3.4-1.6-1.6 3.4-1.6-3.4-3.4 1.6 1.6-3.4-3.4-1.6 3.4-1.6-1.6-3.4 3.4 1.6z" fill="#2A2150" opacity=".85"/></svg>Забронировать</a>
+
+<script>
+const BUSY=[['2026-12-19','2026-12-22'],['2026-12-30','2027-01-04']].map(([a,b])=>[new Date(a),new Date(b)]);
+const M=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const today=new Date();today.setHours(0,0,0,0);
+let cur=new Date();cur.setDate(1);let a=null,b=null;
+const busy=d=>BUSY.some(([s,e])=>d>=s&&d<e);
+const rangeBusy=(s,e)=>BUSY.some(([x,y])=>x<e&&s<y);
+const f=x=>x.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+function draw(){
+ document.getElementById('month').textContent=M[cur.getMonth()]+' '+cur.getFullYear();
+ const box=document.getElementById('days');box.innerHTML='';
+ ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(h=>box.insertAdjacentHTML('beforeend','<div class="h">'+h+'</div>'));
+ const off=(cur.getDay()+6)%7;for(let i=0;i<off;i++)box.insertAdjacentHTML('beforeend','<div></div>');
+ const n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
+ for(let i=1;i<=n;i++){const d=new Date(cur.getFullYear(),cur.getMonth(),i);const el=document.createElement('div');el.textContent=i;el.className='d';
+  if(d<today)el.classList.add('past');else if(busy(d))el.classList.add('busy');else{
+   if(a&&+d===+a||b&&d>=a&&d<=b)el.classList.add('sel');
+   el.onclick=()=>{if(a&&(+d===+a||b&&+d===+b)){a=b=null}else if(!a||b){a=d;b=null}else if(d>a&&!rangeBusy(a,d))b=d;else{a=d;b=null}
+    document.getElementById('dates').value=!a?'':b?f(a)+' – '+f(b):'Заезд '+f(a);draw()}}
+  box.appendChild(el)}
+}
+document.getElementById('prev').onclick=()=>{cur.setMonth(cur.getMonth()-1);draw()};
+document.getElementById('next').onclick=()=>{cur.setMonth(cur.getMonth()+1);draw()};
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block'};
+draw();
+const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
+document.querySelectorAll('a[href^="tel:"]').forEach(l=>l.addEventListener('click',e=>{
+ const n=l.getAttribute('href').slice(4);const touch=matchMedia('(pointer:coarse)').matches;if(!touch)e.preventDefault();
+ const done=()=>{toast.textContent='Номер '+n+' скопирован';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)};
+ (navigator.clipboard?navigator.clipboard.writeText(n):Promise.reject()).then(done,()=>{const t=document.createElement('textarea');t.value=n;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();done()})}));
+const fl=document.querySelector('.float'),bk=document.getElementById('book');
+if(fl&&bk&&'IntersectionObserver'in window)new IntersectionObserver(([e])=>fl.classList.toggle('away',e.isIntersecting),{threshold:.15}).observe(bk);
+
+/* faint bilberries drifting slower than the page */
+(()=>{const S='#5B4B8A',Gr='#74844A';
+ const b=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+S+'" stroke-width="2"/><path d="M'+(x+r*.25)+' '+(y+r*.1)+'l'+r*.22+' '+r*.22+'m0 -'+r*.22+'l-'+r*.22+' '+r*.22+'" stroke="'+S+'" stroke-width="1.6" stroke-linecap="round"/>';
+ const lf=(x,y,a)=>'<path transform="rotate('+a+' '+x+' '+y+')" d="M'+x+' '+y+'c10-14 30-14 40 0c-10 14-30 14-40 0zM'+x+' '+y+'h40" fill="none" stroke="'+Gr+'" stroke-width="1.8"/>';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="340" height="340" opacity=".13">'+b(60,70,16)+b(84,92,12)+lf(96,52,-28)+b(250,200,18)+lf(196,214,160)+lf(262,166,-70)+b(120,290,11)+lf(30,250,30)+'</svg>';
+ const el=document.querySelector('.bgb');el.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let q=0;
+ addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;el.style.backgroundPosition='0 '+(-scrollY*.22)+'px'})}},{passive:true})})();
+/* spring stream that flows down to the booking form as you scroll */
+(()=>{const box=document.querySelector('.stream'),main=document.getElementById('flow');if(!box)return;let path,drop,L=0;
+ const build=()=>{const H=main.offsetHeight;let d='M13 0';for(let y=12;y<=H;y+=12)d+=' L'+(13+6*Math.sin(y/80)+2.5*Math.sin(y/27)).toFixed(1)+' '+y;
+  box.innerHTML='<svg viewBox="0 0 26 '+H+'" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="#5E9BB5" stroke-width="2.4" stroke-linecap="round" opacity=".75"/><circle r="4.5" fill="#5E9BB5"/></svg>';
+  path=box.querySelector('path');drop=box.querySelector('circle');L=path.getTotalLength();path.style.strokeDasharray=L;flow()};
+ const flow=()=>{if(!path)return;const r=main.getBoundingClientRect();let k=(innerHeight*.72-r.top)/r.height;k=Math.max(0,Math.min(1,k));
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)k=1;path.style.strokeDashoffset=L*(1-k);const pt=path.getPointAtLength(L*k);drop.setAttribute('cx',pt.x);drop.setAttribute('cy',pt.y);drop.style.opacity=k>0&&k<1?1:0};
+ let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;flow()})}},{passive:true});
+ build();new ResizeObserver(build).observe(main)})();
+/* page colour flows from section to section while scrolling */
+(()=>{const S=[...document.querySelectorAll('[data-bg]')];if(!S.length)return;const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));let st=[];
+ const measure=()=>{st=S.map(s=>{const r=s.getBoundingClientRect();return{y:r.top+scrollY+r.height/2,c:hex(s.dataset.bg)}})};
+ const paint=()=>{const p=scrollY+innerHeight/2;let c=st[0].c;
+  if(p>=st[st.length-1].y)c=st[st.length-1].c;else for(let i=0;i<st.length-1;i++)if(p>=st[i].y&&p<st[i+1].y){let t=(p-st[i].y)/(st[i+1].y-st[i].y);t=t*t*(3-2*t);c=st[i].c.map((v,k)=>Math.round(v+(st[i+1].c[k]-v)*t));break}
+  document.body.style.backgroundColor='rgb('+c.join(',')+')'};
+ let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;paint()})}},{passive:true});
+ const re=()=>{measure();paint()};re();addEventListener('resize',re);addEventListener('load',re);new ResizeObserver(re).observe(document.body)})();
+</script>
+</body>
+</html>
