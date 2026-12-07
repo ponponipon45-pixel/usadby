@@ -121,6 +121,27 @@ section{position:relative}
 .dusk{height:clamp(120px,16vw,200px);background:linear-gradient(to bottom,rgba(47,37,71,0),var(--berry))}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{transition:opacity .2s}.float.away{transform:none}}
 </style>
+<link rel="stylesheet" href="enhance.css">
+<style>
+:root{--sel:var(--berry2);--sel-ink:#fff;--mid:#9A8DD3;--mid-ink:#fff;--cal-radius:50%;--cell-inset:0px;--hint-ink:var(--berry2);--lb-bg:rgba(33,27,48,.95);--tgp-flash:rgba(91,75,138,.22)}
+.days .d.busy::before{display:none}
+.cal-sum b{font-family:Unbounded,sans-serif;font-size:20px;color:var(--berry2)}
+.season-sw{position:absolute;top:18px;right:18px;z-index:2;background:rgba(248,249,246,.9);border-radius:999px;color:var(--ink)}
+.season-sw button{border-radius:999px}
+.season-sw button[aria-pressed=true]{background:var(--berry2);color:#fff}
+.owner{margin-top:28px;display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:24px;align-items:center}
+.owner .tgp-l{color:#C9BEEB;font-size:15px}
+.revs blockquote{background:#fff;border-radius:26px;padding:26px}
+.revs blockquote p{font-size:17px}
+.revs blockquote p::before{content:"";display:block;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#A9A6E6,#5B4B8A 60%,#3E3180);margin-bottom:12px}
+.revs cite{display:block;margin-top:12px;color:var(--muted);font-style:normal;font-size:14px}
+.revs-nav button{width:46px;height:46px;border-radius:50%;border:0;background:var(--berry2);color:#fff;font:700 22px/1 Onest,sans-serif}
+.go{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.go address{font:600 clamp(19px,2vw,24px)/1.35 Onest,sans-serif;font-style:normal}
+.go p{color:var(--muted);margin-top:10px}
+.go .map img{border-radius:22px;aspect-ratio:4/3;object-fit:cover;width:100%}
+@media (max-width:860px){.owner,.go{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <i class="bgb" aria-hidden="true"></i>
@@ -133,7 +154,8 @@ section{position:relative}
  </div>
  <figure class="hero-r">
   <img src="img/p19.jpg" alt="Дом усадьбы Черничка и собака Машка на траве">
-  <figcaption>Машка встречает гостей</figcaption>
+  <figcaption id="hcap">Машка встречает гостей</figcaption>
+  <div class="season-sw" data-season=".hero-r>img" data-cap="#hcap" role="group" aria-label="Время года"><button type="button" aria-pressed="true" data-src="img/p19.jpg" data-alt="Дом усадьбы Черничка и собака Машка на траве" data-caption="Машка встречает гостей">Лето</button><button type="button" aria-pressed="false" data-src="img/p5.jpg" data-alt="Река зимой" data-caption="Зима на хуторе">Зима</button></div>
  </figure>
 </header>
 
@@ -202,6 +224,31 @@ section{position:relative}
  </div>
 </section>
 
+<section id="reviews" data-bg="#EEE8F4">
+ <div class="wrap">
+  <h2>Что пишут гости</h2>
+  <div class="revs">
+   <div class="revs-track">
+    <blockquote><p>«Тишина. Уникальная природа, родники, река, лес. Комфортабельный домик с каминным залом. Баня с родниковой водой.»</p><cite>Отзыв на Яндекс Картах</cite></blockquote>
+    <blockquote><p>«Встретили нас очень приветливо, угостили хлебом и сыром домашнего изготовления. Домой мы привезли родниковой воды и хорошее настроение.»</p><cite>Отзыв на Яндекс Картах</cite></blockquote>
+    <blockquote><p>«Усадьба находится на хуторе в лесу, и это огромный плюс, когда хочется побыть только в кругу семьи без лишней суеты.»</p><cite>Отзыв на Яндекс Картах</cite></blockquote>
+   </div>
+   <div class="revs-nav"><button class="revs-p" type="button" aria-label="Предыдущий отзыв">‹</button><button class="revs-n" type="button" aria-label="Следующий отзыв">›</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="go" data-bg="#E0ECF0">
+ <div class="wrap go">
+  <div>
+   <h2>Как добраться</h2>
+   <address>д. Черничка, Тумиловичский сельсовет,<br>Докшицкий район</address>
+   <p>Хутор стоит в лесу. Если навигатор ведёт странно, позвоните или напишите, хозяева подскажут дорогу.</p>
+   <div class="go-btns"><a class="pill" href="https://yandex.by/maps/org/agrousadba_chernichka/165320310355/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a><a class="pill ghost" style="color:var(--ink);box-shadow:inset 0 0 0 2px var(--berry2)" href="https://t.me/Chernichka_Agro" target="_blank" rel="noopener">Написать в Telegram</a><a class="pill ghost" style="color:var(--ink);box-shadow:inset 0 0 0 2px var(--berry2)" href="tel:+375298555077">Позвонить</a></div>
+  </div>
+  <div class="map"><img src="img/p17.jpg" alt="Указатель «Черничка агроусадьба»" loading="lazy"></div>
+ </div>
+</section>
 </main>
 <div class="dusk" aria-hidden="true"></div>
 <section id="book" class="book">
@@ -224,6 +271,19 @@ section{position:relative}
     <div class="ok" id="ok" role="status">Заявка отправлена. Это демо‑версия: на готовом сайте она сразу придёт хозяевам в Telegram.</div>
    </form>
   </div>
+  <div class="owner">
+   <div class="tgp" aria-live="polite">
+    <div class="tgp-from">Бот «Черничка»</div>
+    <p><b>Новая заявка с сайта</b></p>
+    <p>Даты: <span data-f="dates" data-ph="не выбраны"></span></p>
+    <p>Гостей: <span data-f="guests"></span></p>
+    <p>Пожелания: <span data-f="extra"></span></p>
+    <p>Гость: <span data-f="name" data-ph="имя"></span>, <span data-f="phone" data-ph="телефон"></span></p>
+    <div class="tgp-btns"><button type="button" data-say="Гость получит подтверждение, даты закроются в календаре">Подтвердить</button><button type="button" data-say="Гость получит вежливый отказ, даты останутся свободными">Отказать</button></div>
+    <div class="tgp-status" role="status"></div>
+   </div>
+   <p class="tgp-l">Так заявка придёт хозяевам в Telegram. Заполните форму, и карточка обновится вместе с ней.</p>
+  </div>
  </div>
 </section>
 
@@ -237,30 +297,8 @@ section{position:relative}
 <a class="pill float" href="#book"><svg class="berry" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="bg2" cx=".36" cy=".34" r=".75"><stop offset="0" stop-color="#A9A6E6"/><stop offset=".45" stop-color="#6E5FC0"/><stop offset="1" stop-color="#3E3180"/></radialGradient></defs><path d="M31 19C27 10 19 7 10 9c4 8 12 12 21 10z" fill="#8FA05A"/><path d="M33 18c5-8 13-11 21-8-4 8-12 11-21 8z" fill="#74844A"/><path d="M32 18v6" stroke="#5E6C38" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="41" r="19" fill="url(#bg2)"/><ellipse cx="25" cy="34" rx="6" ry="3.6" fill="#fff" opacity=".28" transform="rotate(-30 25 34)"/><path d="M38 44l1.6 3.4 3.4-1.6-1.6 3.4 3.4 1.6-3.4 1.6 1.6 3.4-3.4-1.6-1.6 3.4-1.6-3.4-3.4 1.6 1.6-3.4-3.4-1.6 3.4-1.6-1.6-3.4 3.4 1.6z" fill="#2A2150" opacity=".85"/></svg>Забронировать</a>
 
 <script>
-const BUSY=[['2026-12-19','2026-12-22'],['2026-12-30','2027-01-04']].map(([a,b])=>[new Date(a),new Date(b)]);
-const M=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
-const today=new Date();today.setHours(0,0,0,0);
-let cur=new Date();cur.setDate(1);let a=null,b=null;
-const busy=d=>BUSY.some(([s,e])=>d>=s&&d<e);
-const rangeBusy=(s,e)=>BUSY.some(([x,y])=>x<e&&s<y);
-const f=x=>x.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
-function draw(){
- document.getElementById('month').textContent=M[cur.getMonth()]+' '+cur.getFullYear();
- const box=document.getElementById('days');box.innerHTML='';
- ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(h=>box.insertAdjacentHTML('beforeend','<div class="h">'+h+'</div>'));
- const off=(cur.getDay()+6)%7;for(let i=0;i<off;i++)box.insertAdjacentHTML('beforeend','<div></div>');
- const n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
- for(let i=1;i<=n;i++){const d=new Date(cur.getFullYear(),cur.getMonth(),i);const el=document.createElement('div');el.textContent=i;el.className='d';
-  if(d<today)el.classList.add('past');else if(busy(d))el.classList.add('busy');else{
-   if(a&&+d===+a||b&&d>=a&&d<=b)el.classList.add('sel');
-   el.onclick=()=>{if(a&&(+d===+a||b&&+d===+b)){a=b=null}else if(!a||b){a=d;b=null}else if(d>a&&!rangeBusy(a,d))b=d;else{a=d;b=null}
-    document.getElementById('dates').value=!a?'':b?f(a)+' – '+f(b):'Заезд '+f(a);draw()}}
-  box.appendChild(el)}
-}
-document.getElementById('prev').onclick=()=>{cur.setMonth(cur.getMonth()-1);draw()};
-document.getElementById('next').onclick=()=>{cur.setMonth(cur.getMonth()+1);draw()};
+window.BUSY_RANGES=[['2026-12-19','2026-12-22'],['2026-12-30','2027-01-04'],['2027-01-23','2027-01-25'],['2027-02-13','2027-02-16']];
 document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block'};
-draw();
 const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
 document.querySelectorAll('a[href^="tel:"]').forEach(l=>l.addEventListener('click',e=>{
  const n=l.getAttribute('href').slice(4);const touch=matchMedia('(pointer:coarse)').matches;if(!touch)e.preventDefault();
@@ -295,5 +333,6 @@ if(fl&&bk&&'IntersectionObserver'in window)new IntersectionObserver(([e])=>fl.cl
  let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;paint()})}},{passive:true});
  const re=()=>{measure();paint()};re();addEventListener('resize',re);addEventListener('load',re);new ResizeObserver(re).observe(document.body)})();
 </script>
+<script src="enhance.js"></script>
 </body>
 </html>

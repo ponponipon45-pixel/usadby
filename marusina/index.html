@@ -135,12 +135,31 @@ footer b{color:#fff;font:italic 500 22px Alegreya,serif}
 @media (max-width:820px){.sew{height:78px}.zorka{width:160px;height:160px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sew path{transition:none;opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="enhance.css">
+<style>
+:root{--sel:var(--poppy);--sel-ink:#fff;--mid:rgba(192,57,43,.6);--mid-ink:#fff;--cal-radius:0;--cell-inset:1px;--pop:cubic-bezier(.2,.8,.2,1);--edge-line:1.5px dashed rgba(255,255,255,.75);--hint-ink:#F4C2BA;--lb-bg:rgba(16,36,44,.95);--lb-btn-radius:0;--tgp-flash:rgba(192,57,43,.25)}
+.days .d{transition:color .3s ease,background-color .15s ease}
+.cal-sum b{font-family:Alegreya,serif}
+.season-sw{position:absolute;right:clamp(20px,5vw,64px);bottom:clamp(40px,8vh,80px);z-index:2;background:rgba(22,50,61,.55);color:#fff;backdrop-filter:blur(6px)}
+.season-sw button[aria-pressed=true]{background:var(--poppy)}
+.tgp-l{margin:22px 0 10px;font-size:14px;color:#B9CBD0}
+.revs blockquote{background:rgba(255,255,255,.72);padding:26px 26px 22px;border-top:3px solid var(--poppy)}
+.revs blockquote p{font:italic 500 19px/1.45 Alegreya,serif}
+.revs cite{display:block;margin-top:14px;font:400 14px "Golos Text";font-style:normal;color:var(--muted)}
+.revs-nav button{width:48px;height:48px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:22px}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.go address{font-style:normal;font:500 clamp(22px,2.4vw,30px)/1.3 Alegreya,serif}
+.go p{color:var(--muted);margin-top:10px}
+.go .map{aspect-ratio:4/3;overflow:hidden}.go .map img{width:100%;height:100%;object-fit:cover}
+@media (max-width:820px){.season-sw{top:76px;bottom:auto;right:20px}.go{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <i class="side l" aria-hidden="true"></i><i class="side r" aria-hidden="true"></i>
 
 <header class="hero">
  <img src="img/p15.jpg" alt="Лесное озеро с кувшинками у Замошья">
+ <div class="season-sw" data-season=".hero>img" role="group" aria-label="Время года"><button type="button" aria-pressed="true" data-src="img/p15.jpg" data-alt="Лесное озеро с кувшинками у Замошья">Лето</button><button type="button" aria-pressed="false" data-src="img/p14.jpg" data-alt="Дом зимой">Зима</button></div>
  <div class="top">
   <a class="logo" href="#">Марусина хата</a>
   <nav><a href="#houses">Дома</a><a href="#banya">Баня</a><a href="#gallery">Фото</a><a href="#book">Бронь</a></nav>
@@ -223,6 +242,32 @@ footer b{color:#fff;font:italic 500 22px Alegreya,serif}
  </div>
 </section>
 
+<section id="reviews" class="revs-s" data-bg="#EFE7DD">
+ <div class="wrap">
+  <h2 style="font-size:clamp(34px,4.4vw,56px);margin-bottom:28px">Что пишут гости</h2>
+  <div class="revs">
+   <div class="revs-track">
+    <blockquote><p>«Пятый год подряд бронирую Марусину хату, так как нужна безбарьерная среда. Дом просторный, тёплый. Особенно прекрасен вид с террасы на озеро.»</p><cite>Отзыв на Яндекс Картах</cite></blockquote>
+    <blockquote><p>«Баня это вообще отдельный вид удовольствия, на берегу озера, я в восторге! Муж наловил рыбы.»</p><cite>Отзыв на Яндекс Картах</cite></blockquote>
+    <blockquote><p>«Отдыхали в конце октября с женой и собакой. В доме Солнечный все удобства: душ, туалет, стиральная машина, интернет, ТВ, мангал, качели.»</p><cite>Отзыв на Яндекс Картах</cite></blockquote>
+    <blockquote><p>«Классно отдохнули: зимняя рыбалка, банька, первозданная тишина, чистый уютный дом, очень доброжелательные хозяева.»</p><cite>Отзыв на Яндекс Картах</cite></blockquote>
+   </div>
+   <div class="revs-nav"><button class="revs-p" type="button" aria-label="Предыдущий отзыв">‹</button><button class="revs-n" type="button" aria-label="Следующий отзыв">›</button></div>
+  </div>
+ </div>
+</section>
+
+<section id="go" data-bg="#E4ECEE">
+ <div class="wrap go">
+  <div>
+   <h2 style="font-size:clamp(34px,4.4vw,56px);margin-bottom:16px">Как добраться</h2>
+   <address>д. Замошье, 12<br>Ушачский район, Витебская область</address>
+   <p>Если навигатор ведёт не туда, позвоните, Жанна подскажет дорогу.</p>
+   <div class="go-btns"><a class="btn" href="https://yandex.by/maps/org/agrousadba_marusina_khata/97356494635/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a><a class="btn plain" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%97%D0%B0%D0%BC%D0%BE%D1%88%D1%8C%D0%B5%2C+%D0%A3%D1%88%D0%B0%D1%87%D1%81%D0%BA%D0%B8%D0%B9+%D1%80%D0%B0%D0%B9%D0%BE%D0%BD" target="_blank" rel="noopener">Google Maps</a><a class="btn plain" href="tel:+375296162635">Позвонить</a></div>
+  </div>
+  <div class="map"><img src="img/p20.jpg" alt="Табличка Марусина хата на заборе" loading="lazy"></div>
+ </div>
+</section>
 <div class="dusk" aria-hidden="true"></div>
 <section id="book" class="book">
  <div class="wrap">
@@ -232,7 +277,19 @@ footer b{color:#fff;font:italic 500 22px Alegreya,serif}
    <div class="cal">
     <div class="cal-h"><button id="prev" aria-label="Предыдущий месяц">‹</button><span id="month"></span><button id="next" aria-label="Следующий месяц">›</button></div>
     <div class="days" id="days"></div>
-    <div class="legend"><span>12 занято</span><span><span style="background:var(--poppy);padding:0 6px">12</span> ваш выбор</span></div>
+    <div class="legend"><span style="text-decoration:line-through;opacity:.6">12</span>&nbsp;занято<span style="margin-left:14px;background:var(--poppy);padding:0 6px">12</span>&nbsp;ваш выбор</div>
+    <p class="tgp-l">Так заявка придёт Жанне в Telegram</p>
+    <div class="tgp" aria-live="polite">
+     <div class="tgp-from">Бот «Марусина хата»</div>
+     <p><b>Новая заявка с сайта</b></p>
+     <p>Дом: <span data-f="house"></span></p>
+     <p>Баня: <span data-f="banya"></span></p>
+     <p>Даты: <span data-f="dates" data-ph="не выбраны"></span></p>
+     <p>Гостей: <span data-f="guests"></span></p>
+     <p>Гость: <span data-f="name" data-ph="имя"></span>, <span data-f="phone" data-ph="телефон"></span></p>
+     <div class="tgp-btns"><button type="button" data-say="Гость получит подтверждение, даты закроются в календаре">Подтвердить</button><button type="button" data-say="Гость получит вежливый отказ, даты останутся свободными">Отказать</button></div>
+     <div class="tgp-status" role="status"></div>
+    </div>
    </div>
    <form id="f">
     <label>Дом<select id="house"><option>Марусина хата</option><option>Солнечный дом</option><option>Прованс</option><option>Брусничный</option></select></label>
@@ -257,30 +314,8 @@ footer b{color:#fff;font:italic 500 22px Alegreya,serif}
 </footer>
 
 <script>
-const BUSY=[['2026-12-12','2026-12-15'],['2026-12-24','2026-12-28'],['2026-12-30','2027-01-03']].map(([a,b])=>[new Date(a),new Date(b)]);
-const M=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
-const today=new Date();today.setHours(0,0,0,0);
-let cur=new Date();cur.setDate(1);let a=null,b=null;
-const busy=d=>BUSY.some(([s,e])=>d>=s&&d<e);
-const rangeBusy=(s,e)=>BUSY.some(([x,y])=>x<e&&s<y);
-const f=x=>x.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
-function draw(){
- document.getElementById('month').textContent=M[cur.getMonth()]+' '+cur.getFullYear();
- const box=document.getElementById('days');box.innerHTML='';
- ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(h=>box.insertAdjacentHTML('beforeend','<div class="h">'+h+'</div>'));
- const off=(cur.getDay()+6)%7;for(let i=0;i<off;i++)box.insertAdjacentHTML('beforeend','<div></div>');
- const n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
- for(let i=1;i<=n;i++){const d=new Date(cur.getFullYear(),cur.getMonth(),i);const el=document.createElement('div');el.textContent=i;el.className='d';
-  if(d<today)el.classList.add('past');else if(busy(d))el.classList.add('busy');else{
-   if(a&&+d===+a||b&&d>=a&&d<=b)el.classList.add('sel');
-   el.onclick=()=>{if(a&&(+d===+a||b&&+d===+b)){a=b=null}else if(!a||b){a=d;b=null}else if(d>a&&!rangeBusy(a,d))b=d;else{a=d;b=null}
-    document.getElementById('dates').value=!a?'':b?f(a)+' – '+f(b):'Заезд '+f(a);draw()}}
-  box.appendChild(el)}
-}
-document.getElementById('prev').onclick=()=>{cur.setMonth(cur.getMonth()-1);draw()};
-document.getElementById('next').onclick=()=>{cur.setMonth(cur.getMonth()+1);draw()};
+window.BUSY_RANGES=[['2026-12-12','2026-12-15'],['2026-12-24','2026-12-28'],['2026-12-30','2027-01-03'],['2027-01-16','2027-01-18'],['2027-02-06','2027-02-09']];
 document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').style.display='block'};
-draw();
 document.querySelectorAll('[data-banya]').forEach(l=>l.addEventListener('click',()=>{document.getElementById("banyaOpt").value='1'}));
 const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
 document.querySelectorAll('a[href^="tel:"]').forEach(l=>l.addEventListener('click',e=>{
@@ -317,5 +352,6 @@ const svgUrl=s=>'url("data:image/svg+xml,'+encodeURIComponent(s)+'")';
  let q=0;addEventListener('scroll',()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;paint()})}},{passive:true});
  const re=()=>{measure();paint()};re();addEventListener('resize',re);addEventListener('load',re);new ResizeObserver(re).observe(document.body)})();
 </script>
+<script src="enhance.js"></script>
 </body>
 </html>
