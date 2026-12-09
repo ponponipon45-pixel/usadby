@@ -3,311 +3,427 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Пузыри · два домика на берегу озера Дривяты, Браслав</title>
-<meta name="description" content="Агроусадьба «Пузыри» на берегу озера Дривяты: два двухэтажных дома на 5 и 6 гостей, свой пляж и пирс, мангал, сауна. От 110 BYN за домик в сутки.">
+<title>Пузыри · два дома на берегу озера Дривяты, Браслав</title>
+<meta name="description" content="Агроусадьба «Пузыри» на берегу озера Дривяты: два двухэтажных дома на 5 и 6 гостей, свой пляж и пирс, мангал, сауна. От 110 BYN за дом в сутки.">
+<meta property="og:title" content="Пузыри · два дома на берегу Дривят">
+<meta property="og:description" content="Свой пляж и пирс, камин, сауна. 9 минут от Браслава.">
+<meta property="og:image" content="img/lake.jpg">
+<meta name="theme-color" content="#eef3f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* Тихое озеро: вода, туман, песок пляжа */
 :root{
-  --deep:#123a4f; --lake:#2c6a86; --mist:#e8f0f2; --sand:#f4ede2; --reed:#5d7d4e; --ink:#1d2a30; --soft:#5b6b72;
-  --r:14px;
+  --water:#1d4b5e; --lake:#3f7f92; --mist:#eef3f2; --sand:#e9dfcd;
+  --ink:#16262d; --soft:#5a6a70; --line:#d5dfdf;
+  --ease:cubic-bezier(.22,.61,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:400 17px/1.6 "Golos Text",system-ui,sans-serif;color:var(--ink);
-  background:linear-gradient(180deg,#f7fafb 0%,var(--mist) 40%,var(--sand) 100%);}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.62 Onest,system-ui,sans-serif;color:var(--ink);background:var(--mist)}
 img{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.15;color:var(--deep)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
-.lead{color:var(--soft);max-width:60ch;margin-bottom:32px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.04;color:var(--water);letter-spacing:-.01em}
+h2{font-size:clamp(38px,5.4vw,64px);margin-bottom:18px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:112px 0}
+.lead{color:var(--soft);max-width:56ch;font-size:18px}
+:focus-visible{outline:3px solid #8cc3d3;outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:8px;z-index:50}
+.skip:focus{left:8px}
 
-/* hero */
-.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,42,.15) 30%,rgba(10,30,42,.72) 100%)}
-.hero .wrap{position:relative;z-index:1;padding-bottom:64px;width:100%}
-.hero h1{color:#fff;font-size:clamp(44px,8vw,88px);margin-bottom:10px;opacity:0;transform:translateY(14px);animation:up .9s .1s ease forwards}
-.hero p{font-size:clamp(18px,2.2vw,22px);max-width:34ch;opacity:0;transform:translateY(14px);animation:up .9s .3s ease forwards}
-.hero .btns{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:up .9s .5s ease forwards}
-@keyframes up{to{opacity:1;transform:none}}
-.btn{display:inline-block;padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font:600 16px Onest,sans-serif;text-decoration:none;border:0;cursor:pointer;
+  transition:transform .25s var(--ease),background-color .25s var(--ease),box-shadow .25s var(--ease)}
 .btn:hover{transform:translateY(-2px)}
-.btn.main{background:#fff;color:var(--deep)}
-.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(4px)}
-.btn.dark{background:var(--deep);color:#fff}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8fc1d6;outline-offset:2px}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.solid{background:var(--water);color:#fff}
+.btn.solid:hover{background:#163c4c;box-shadow:0 8px 20px rgba(29,75,94,.22)}
+.btn.light{background:#fff;color:var(--water)}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.btn.line:hover{background:rgba(255,255,255,.12)}
 
-/* facts strip */
-.strip{display:flex;flex-wrap:wrap;gap:10px 28px;padding:22px 0;color:var(--soft);font-size:15px;border-bottom:1px solid #d7e2e6}
-.strip b{color:var(--deep);font-weight:600}
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100svh;min-height:600px;color:#fff;overflow:hidden;background:#2a5a6b}
+.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:settle 2.4s var(--ease) forwards}
+@keyframes settle{to{transform:scale(1)}}
+/* живая вода: блики медленно скользят только по нижней части кадра, где озеро */
+.glint{position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;
+  -webkit-mask:linear-gradient(180deg,transparent 0,#000 30%,#000 100%);mask:linear-gradient(180deg,transparent 0,#000 30%,#000 100%);mix-blend-mode:soft-light;opacity:.55}
+.glint i{position:absolute;inset:0 -50%;background:repeating-linear-gradient(176deg,transparent 0 10px,rgba(255,255,255,.35) 14px,transparent 18px 31px);
+  animation:drift 14s linear infinite;will-change:transform;filter:blur(1.5px)}
+.glint i:nth-child(2){background:repeating-linear-gradient(183deg,transparent 0 18px,rgba(255,255,255,.28) 23px,transparent 28px 47px);animation-duration:22s;animation-direction:reverse;opacity:.7}
+@keyframes drift{to{transform:translateX(-12%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,38,48,.28) 0%,rgba(14,38,48,0) 30%,rgba(14,38,48,0) 52%,rgba(14,38,48,.66) 100%)}
+.hero .top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:24px;max-width:1160px;margin:0 auto}
+.mark{font:600 22px "Cormorant Garamond",serif;text-decoration:none;color:#fff}
+.hero .top nav{display:flex;gap:28px;font-size:15px}
+.hero .top nav a{text-decoration:none;opacity:.9;padding:10px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 1px no-repeat;transition:background-size .3s var(--ease)}
+.hero .top nav a:hover{background-size:100% 1px}
+.hero .body{position:absolute;z-index:2;left:0;right:0;bottom:0}
+.hero .body .wrap{padding-bottom:clamp(40px,8vh,84px)}
+.hero h1{color:#fff;font-size:clamp(68px,13vw,168px);line-height:.88;font-weight:500}
+.hero .sub{font-size:clamp(18px,2.1vw,22px);max-width:30ch;margin-top:20px;line-height:1.45}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+[data-enter]>*{opacity:0;transform:translateY(18px);animation:enter .9s var(--ease) forwards}
+[data-enter]>*:nth-child(2){animation-delay:.12s}[data-enter]>*:nth-child(3){animation-delay:.24s}
+@keyframes enter{to{opacity:1;transform:none}}
+@media(max-width:720px){.hero .top nav{display:none}.hero .acts .btn{flex:1;padding:0 14px}}
+.btn{white-space:nowrap}
 
-/* houses */
-.houses{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.house{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 #dbe5e8}
-.house img{aspect-ratio:4/3;object-fit:cover;width:100%}
-.house .in{padding:22px 22px 24px}
-.house h3{font-size:26px;margin-bottom:6px}
-.house ul{list-style:none;color:var(--soft);font-size:15.5px;margin:10px 0 18px}
-.house li{padding:3px 0}
-.house li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lake);margin:0 10px 2px 0}
-.price{font-size:15px;color:var(--soft)}
-.price b{font:600 24px Lora,serif;color:var(--deep)}
+/* ---------- ХОЗЯИН ---------- */
+.host{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.host p+p{margin-top:16px}
+.host .quote{font:500 clamp(28px,2.6vw,32px)/1.25 "Cormorant Garamond",serif;color:var(--water);margin-bottom:24px}
+.host .sign{margin-top:28px;color:var(--soft);font-size:15px}
+.frame{overflow:hidden;border-radius:4px}
+.frame img{width:100%;height:100%;object-fit:cover}
+.host .frame{aspect-ratio:4/5}
+@media(max-width:860px){.host{grid-template-columns:1fr;gap:36px}.host .frame{aspect-ratio:4/3}}
 
-/* gallery */
-.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:170px;gap:10px}
-.gal img{width:100%;height:100%;object-fit:cover;border-radius:10px}
-.gal .w2{grid-column:span 2}.gal .w3{grid-column:span 3}.gal .h2{grid-row:span 2}
-@media(max-width:700px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}.gal .w3,.gal .w2{grid-column:span 1}.gal .wide{grid-column:span 2}}
+/* ---------- ДОМА ---------- */
+.houses-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.houses{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.house .frame{aspect-ratio:4/3;margin-bottom:24px}
+.house h3{font-size:36px}
+.house .meta{display:flex;gap:20px;color:var(--soft);font-size:15px;margin:8px 0 16px}
+.house .meta b{color:var(--water);font-weight:600}
+.house p{color:var(--soft);max-width:46ch}
+.house .pick{margin-top:14px;font:600 15px Onest;color:var(--water);background:none;border:0;cursor:pointer;padding:12px 0;
+  background-image:linear-gradient(currentColor,currentColor);background-size:100% 1px;background-repeat:no-repeat;background-position:0 calc(100% - 8px);transition:background-size .3s var(--ease)}
+.house .pick:hover{background-size:0 1px;background-position:100% calc(100% - 8px)}
+@media(max-width:760px){.houses{grid-template-columns:1fr;gap:56px}}
 
-/* around */
-.around{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
-.around img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.tags span{background:#fff;border:1px solid #d7e2e6;border-radius:999px;padding:6px 14px;font-size:15px}
-.note{margin-top:18px;color:var(--soft);font-size:15.5px}
-@media(max-width:800px){.around{grid-template-columns:1fr}}
+/* ---------- ГАЛЕРЕЯ ---------- */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,14vw,190px);gap:12px}
+.gal .frame:nth-child(1){grid-column:span 7;grid-row:span 2}
+.gal .frame:nth-child(2){grid-column:span 5;grid-row:span 2}
+.gal .frame:nth-child(n+3){grid-column:span 4;grid-row:span 2}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.gal .frame:nth-child(n){grid-column:span 1;grid-row:span 1}.gal .frame:nth-child(1){grid-column:span 2;grid-row:span 2}}
 
-/* reviews */
-.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.rev{background:#fff;border-radius:var(--r);padding:22px}
-.rev p{font-family:Lora,serif;font-style:italic;font-size:17px;line-height:1.55;margin-bottom:14px}
-.rev small{color:var(--soft)}
+/* ---------- ДОРОГА: типографский момент ---------- */
+.road{background:var(--water);color:#dbe8ea}
+.road h2{color:#fff}
+.road .lead{color:#a9c4ca}
+.dist{margin-top:52px;border-top:1px solid rgba(255,255,255,.16)}
+.dist div{display:grid;grid-template-columns:1fr auto auto;gap:28px;align-items:baseline;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.dist .city{font:500 clamp(34px,5vw,64px)/1 "Cormorant Garamond",serif;color:#fff}
+.dist .t{font:600 clamp(18px,2vw,22px) Onest;color:#fff}
+.dist .km{color:#a9c4ca;font-size:15px;min-width:7ch;text-align:right}
+.road .addr{display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin-top:40px;color:#a9c4ca}
+.road .addr a{color:#fff;padding:10px 0}
+@media(max-width:600px){.dist div{grid-template-columns:1fr auto;row-gap:2px}.dist .km{grid-column:2}}
 
-/* booking */
-.book{background:var(--deep);color:#e9f2f5;border-radius:22px;padding:44px;display:grid;grid-template-columns:1fr 1.15fr;gap:40px}
-.book h2{color:#fff}
-.book .lead{color:#b8cfd8}
-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#b8cfd8}
-label.full{grid-column:1/-1}
-input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid #3d6478;background:#18485f;color:#fff}
-input::placeholder,textarea::placeholder{color:#86a6b4}
-select option{color:#000}
+/* ---------- У ВОДЫ ---------- */
+.water{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+.water .frame{aspect-ratio:1/1}
+.list{columns:2;column-gap:32px;margin-top:28px;list-style:none}
+.list li{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.water .note{margin-top:24px;color:var(--soft);font-size:15.5px;max-width:52ch}
+@media(max-width:860px){.water{grid-template-columns:1fr;gap:36px}.water .frame{aspect-ratio:4/3}.list{columns:1}}
+
+/* ---------- ОТЗЫВЫ ---------- */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:44px}
+.rev blockquote{font:500 24px/1.32 "Cormorant Garamond",serif;color:var(--water)}
+.rev cite{display:block;font-style:normal;color:var(--soft);font-size:14.5px;margin-top:14px}
+@media(max-width:860px){.revs{grid-template-columns:1fr;gap:30px}}
+
+/* ---------- РАСЧЁТ И БРОНЬ ---------- */
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+.calc{background:#fff;border-radius:6px;padding:32px;box-shadow:0 1px 0 var(--line)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+label,.fs-l{display:flex;flex-direction:column;gap:7px;font-size:14px;color:var(--soft)}
+input,select,textarea{font:inherit;font-size:16px;padding:13px 14px;border-radius:8px;border:1px solid var(--line);background:#fbfcfc;color:var(--ink);transition:border-color .2s}
+input:hover,textarea:hover{border-color:#b3c6c9}
+fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:block}
+.chip input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.chip span{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-size:15px;color:var(--ink);transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
+.chip:hover span{border-color:#9fb6ba}
+.chip input:checked+span{background:var(--water);border-color:var(--water);color:#fff}
+.chip input:focus-visible+span{outline:3px solid #8cc3d3;outline-offset:2px}
+.total{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0 4px;border-top:1px solid var(--line);margin-top:6px}
+.total .sum{font:600 44px/1 "Cormorant Garamond",serif;color:var(--water);white-space:nowrap}
+.total .sum small{font:500 16px Onest;color:var(--soft)}
+.total .why{font-size:14px;color:var(--soft);text-align:right;max-width:26ch}
 .hp{position:absolute;left:-9999px}
-.err{color:#ffb4a8;font-size:14px;min-height:20px;grid-column:1/-1}
-form .btn{grid-column:1/-1;justify-self:start}
-@media(max-width:860px){.book{grid-template-columns:1fr;padding:28px 20px}form{grid-template-columns:1fr}}
+.err{color:#b4442f;font-size:14px;min-height:20px;grid-column:1/-1}
+form .btn{grid-column:1/-1}
+@media(max-width:900px){.book{grid-template-columns:1fr;gap:36px}}
+@media(max-width:520px){form{grid-template-columns:1fr}.calc{padding:22px 18px}.total{flex-direction:column;align-items:flex-start}.total .why{text-align:left}}
 
-/* demo telegram card */
-.tg{margin-top:22px;max-width:380px;background:#fff;color:#111;border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.25);font-size:15px;
-  opacity:0;transform:translateY(16px) scale(.98);transition:opacity .5s ease,transform .5s ease;pointer-events:none;height:0;overflow:hidden;padding-top:0;padding-bottom:0}
-.tg.on{opacity:1;transform:none;height:auto;padding:14px 16px;pointer-events:auto}
+/* карточка «так придёт в Telegram» */
+.tg{margin-top:28px;max-width:380px;background:#fff;color:#111;border-radius:16px;box-shadow:0 22px 44px rgba(22,38,45,.18);font-size:15px;
+  display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(14px);transition:grid-template-rows .5s var(--ease),opacity .45s var(--ease),transform .5s var(--ease)}
+.tg>div{overflow:hidden;padding:0 16px}
+.tg.on{grid-template-rows:1fr;opacity:1;transform:none}
+.tg.on>div{padding:14px 16px}
 .tg .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:600}
-.tg .av{width:34px;height:34px;border-radius:50%;background:#2aabee;color:#fff;display:grid;place-items:center;font-size:16px}
+.tg .av{width:34px;height:34px;border-radius:50%;background:#2aabee;color:#fff;display:grid;place-items:center}
 .tg pre{font:inherit;white-space:pre-wrap;line-height:1.45}
 .tg .kb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 .tg .kb span{background:#eef4f8;color:#2a7bb0;text-align:center;padding:8px;border-radius:8px;font-weight:600;font-size:14px}
 .tg .cap{font-size:13px;color:#667;margin-top:10px}
 
-/* contacts */
-.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.contacts div{background:#fff;border-radius:var(--r);padding:20px}
-.contacts b{display:block;font-family:Lora,serif;color:var(--deep);font-size:19px;margin-bottom:4px}
-footer{padding:36px 0 48px;color:var(--soft);font-size:14px;text-align:center}
+footer{padding:40px 0 110px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{display:inline-block;padding:10px 0}
 
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1,.hero p,.hero .btns,.reveal{opacity:1;transform:none}}
+/* панель действий на телефоне */
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;gap:8px;padding:8px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 10px 30px rgba(22,38,45,.18);
+  transform:translateY(140%);transition:transform .45s var(--ease)}
+.bar.on{transform:none}
+.bar .btn{flex:1;min-height:46px}
+.bar .btn.light{box-shadow:inset 0 0 0 1.5px var(--line)}
+@media(max-width:720px){.bar{display:flex}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-enter]>*{opacity:1;transform:none}.hero .ph{transform:none}.glint{display:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">К содержанию</a>
 
 <header class="hero">
-  <img src="img/lake.jpg" alt="Озеро Дривяты летом, вид с берега усадьбы">
-  <div class="wrap">
-    <h1>Пузыри</h1>
-    <p>Два домика на берегу озера Дривяты. Свой пляж, пирс и тишина без соседей.</p>
-    <div class="btns">
-      <a class="btn main" href="#book">Выбрать даты</a>
-      <a class="btn ghost" href="tel:+375292920582">Позвонить</a>
+  <img class="ph" src="img/lake.jpg" alt="Озеро Дривяты летом, вид с берега усадьбы" fetchpriority="high">
+  <div class="glint" aria-hidden="true"><i></i><i></i></div>
+  <div class="top">
+    <a class="mark" href="#">Пузыри</a>
+    <nav aria-label="Разделы"><a href="#houses">Дома</a><a href="#road">Дорога</a><a href="#book">Расчёт и бронь</a></nav>
+  </div>
+  <div class="body">
+    <div class="wrap" data-enter>
+      <h1>Пузыри</h1>
+      <p class="sub">Два дома на самом берегу Дривят. Свой пляж и пирс, до Браслава 9 минут.</p>
+      <div class="acts">
+        <a class="btn light" href="#book">Посчитать отдых</a>
+        <a class="btn line" href="tel:+375292920582">Позвонить</a>
+      </div>
     </div>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="strip">
-    <span><b>2 дома</b> на 5 и 6 гостей</span>
-    <span><b>от 110 BYN</b> за дом в сутки</span>
-    <span>Заезд <b>с 15:00</b>, выезд <b>до 12:00</b></span>
-    <span>Принимаем <b>круглый год</b></span>
-  </div>
-</div>
+<main id="main">
 
-<section id="houses">
+<section id="host">
+  <div class="wrap host">
+    <div>
+      <h2>Тихо, как и должно быть у озера</h2>
+      <p class="quote">«Никакой суеты, шума, назойливых соседей и нервных рыбаков».</p>
+      <p>У нас два дома, у каждого свой участок в 10 соток и выход к воде. Пляж с мелким песком, пирс, лодка и катамаран для гостей.</p>
+      <p>С нашего двора можем дать к столу мясо кролика, баранину и свежие яйца: куриные, утиные, перепелиные. Принимаем круглый год, зимой в доме топится камин.</p>
+      <p class="sign">Евгений, хозяин усадьбы</p>
+    </div>
+    <div class="frame"><img src="img/winter.jpg" alt="Усадьба зимней ночью, в окнах свет" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="houses" style="padding-top:0">
   <div class="wrap">
-    <h2 class="reveal">Домики</h2>
-    <p class="lead reveal">Оба двухэтажные, у каждого свой участок 10 соток, кухня, душ и горячая вода. Внизу гостиная, наверху спальни.</p>
+    <div class="houses-head">
+      <h2 style="margin:0">Два дома на выбор</h2>
+      <p class="lead">Оба в два этажа: внизу гостиная и кухня, наверху спальни. Душ, горячая вода, Wi-Fi.</p>
+    </div>
     <div class="houses">
-      <article class="house reveal">
-        <img src="img/house6.jpg" alt="Деревянный двухэтажный дом на 6 гостей с верандой" loading="lazy">
-        <div class="in">
-          <h3>Дом с камином</h3>
-          <p class="price">до 6 гостей · <b>от 110 BYN</b> / сутки</p>
-          <ul>
-            <li>Гостиная с камином и обеденным столом</li>
-            <li>Две спальни: двуспальная и односпальная кровать в каждой</li>
-            <li>Веранда и вид на озеро</li>
-            <li>Без питомцев</li>
-          </ul>
-          <a class="btn dark" href="#book" data-house="Дом с камином (до 6)">Забронировать</a>
-        </div>
+      <article class="house">
+        <div class="frame"><img src="img/house6.jpg" alt="Деревянный дом с камином на 6 гостей, веранда и шезлонги" loading="lazy"></div>
+        <h3>Дом с камином</h3>
+        <div class="meta"><span>до <b>6</b> гостей</span><span>от <b>110 BYN</b> в сутки</span></div>
+        <p>Гостиная с камином, две спальни, в каждой двуспальная и односпальная кровать. Веранда с видом на озеро.</p>
+        <button class="pick" data-house="6">Посчитать этот дом</button>
       </article>
-      <article class="house reveal">
-        <img src="img/house5.jpg" alt="Тёмный двухэтажный дом на 5 гостей с террасой" loading="lazy">
-        <div class="in">
-          <h3>Дом с террасой</h3>
-          <p class="price">до 5 гостей · <b>от 110 BYN</b> / сутки</p>
-          <ul>
-            <li>Гостиная с диваном, кухня полностью оборудована</li>
-            <li>Две спальни наверху</li>
-            <li>Терраса с шезлонгами</li>
-            <li>С питомцами по договорённости</li>
-          </ul>
-          <a class="btn dark" href="#book" data-house="Дом с террасой (до 5)">Забронировать</a>
-        </div>
+      <article class="house">
+        <div class="frame"><img src="img/house5.jpg" alt="Дом с террасой на 5 гостей" loading="lazy"></div>
+        <h3>Дом с террасой</h3>
+        <div class="meta"><span>до <b>5</b> гостей</span><span>от <b>110 BYN</b> в сутки</span></div>
+        <p>Гостиная с диваном, две спальни наверху, терраса с шезлонгами. С питомцем можно, если договориться заранее.</p>
+        <button class="pick" data-house="5">Посчитать этот дом</button>
       </article>
     </div>
   </div>
 </section>
 
-<section id="photos" style="padding-top:0">
+<section id="photos" style="padding-top:0" aria-label="Фотографии">
   <div class="wrap">
-    <div class="gal reveal">
-      <img class="w3 h2 wide" src="img/inside-stairs.jpg" alt="Гостиная с лестницей на второй этаж" loading="lazy">
-      <img class="w3" src="img/beach.jpg" alt="Песчаный пляж у озера" loading="lazy">
-      <img class="w2" src="img/inside-living.jpg" alt="Гостиная и кухня" loading="lazy">
-      <img src="img/bedroom.jpg" alt="Спальня в мансарде" loading="lazy">
-      <img class="w2" src="img/house5-night.jpg" alt="Дом вечером с подсветкой" loading="lazy">
-      <img class="w2" src="img/veranda.jpg" alt="Выход на веранду" loading="lazy">
-      <img class="w2 wide" src="img/winter.jpg" alt="Усадьба зимой ночью" loading="lazy">
+    <div class="gal">
+      <div class="frame"><img src="img/inside-stairs.jpg" alt="Гостиная с лестницей на второй этаж и подвесным креслом" loading="lazy"></div>
+      <div class="frame"><img src="img/beach.jpg" alt="Песчаный пляж у озера" loading="lazy"></div>
+      <div class="frame"><img src="img/inside-living.jpg" alt="Гостиная с обеденным столом" loading="lazy"></div>
+      <div class="frame"><img src="img/bedroom.jpg" alt="Спальня в мансарде" loading="lazy"></div>
+      <div class="frame"><img src="img/house5-night.jpg" alt="Дом вечером с подсветкой" loading="lazy"></div>
     </div>
   </div>
 </section>
 
-<section id="around">
-  <div class="wrap around">
-    <div class="reveal">
-      <h2>Что есть у воды и во дворе</h2>
-      <p class="lead" style="margin-bottom:0">Дривяты самое большое из Браславских озёр. Дома стоят прямо на берегу, рядом лес.</p>
-      <div class="tags">
-        <span>Свой пляж и пирс</span><span>Лодка и катамаран</span><span>Рыбалка</span><span>Мангал и дрова</span>
-        <span>Беседка</span><span>Сауна, за доплату</span><span>Качели и песочница</span><span>Батут</span>
-        <span>Гамаки</span><span>Грибы и ягоды</span><span>Wi-Fi</span><span>Парковка</span>
-      </div>
-      <p class="note">Домашние продукты с нашего двора по запросу: мясо кролика, баранина, яйца куриные, утиные и перепелиные.</p>
+<section id="road" class="road">
+  <div class="wrap">
+    <h2>Дорога до Дривят</h2>
+    <p class="lead">Время на машине, по данным карт. Последний отрезок через деревню Пузыри прямо к воде.</p>
+    <div class="dist" role="list">
+      <div role="listitem"><span class="city">Браслав</span><span class="t">9 мин</span><span class="km">6,6 км</span></div>
+      <div role="listitem"><span class="city">Полоцк</span><span class="t">1 ч 47 мин</span><span class="km">131 км</span></div>
+      <div role="listitem"><span class="city">Витебск</span><span class="t">3 ч 08 мин</span><span class="km">237 км</span></div>
+      <div role="listitem"><span class="city">Минск</span><span class="t">3 ч 17 мин</span><span class="km">239 км</span></div>
     </div>
-    <img class="reveal" src="img/aerial.jpg" alt="Остров на озере Дривяты с высоты" loading="lazy">
+    <div class="addr">
+      <span>Браславский район, деревня Пузыри</span>
+      <a href="https://yandex.by/maps/?rtext=~55.62548,26.95963&rtt=auto" target="_blank" rel="noopener">Построить маршрут</a>
+    </div>
   </div>
 </section>
 
-<section id="reviews" style="padding-top:20px">
+<section id="water">
+  <div class="wrap water">
+    <div class="frame"><img src="img/aerial.jpg" alt="Остров на озере Дривяты с высоты" loading="lazy"></div>
+    <div>
+      <h2>Чем заняться у воды</h2>
+      <p class="lead">Дривяты самое большое из Браславских озёр. Рядом лес, грибы и ягоды.</p>
+      <ul class="list">
+        <li>Свой пляж и пирс</li><li>Лодка и катамаран</li><li>Рыбалка</li><li>Сауна, за доплату</li>
+        <li>Мангал, шампуры, дрова</li><li>Беседка и большой стол</li><li>Гамаки и шезлонги</li><li>Качели, песочница, батут</li>
+      </ul>
+      <p class="note">Гости приезжают и на фестиваль Viva Braslav: до города рукой подать, а вечером снова тишина.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" style="padding-top:0">
   <div class="wrap">
-    <h2 class="reveal">Гости пишут</h2>
-    <p class="lead reveal">10 из 10 на Белкрае, 4.5 на картах.</p>
+    <h2>Что пишут гости</h2>
+    <p class="lead">10 из 10 на Белкрае, 4,5 на картах.</p>
     <div class="revs">
-      <div class="rev reveal"><p>«Расчищенный пляж засыпан меленьким, очень приятным на ощупь песочком. К услугам отдыхающих лодка и катамаран.»</p><small>Евгений и Татьяна, август 2017, Белкрай</small></div>
-      <div class="rev reveal"><p>«Отдыхали неделю и она пролетела как один день! Очень уютный маленький домик и прекрасный вид из окна.»</p><small>Антонина, июнь 2018, Белкрай</small></div>
-      <div class="rev reveal"><p>«Отдыхали в ноябре неделю. Замечательное красивое место, отзывчивые люди.»</p><small>Сергей, декабрь 2017, Белкрай</small></div>
+      <figure class="rev"><blockquote>«Расчищенный пляж засыпан меленьким, очень приятным на ощупь песочком».</blockquote><cite>Евгений и Татьяна, август 2017</cite></figure>
+      <figure class="rev"><blockquote>«Отдыхали неделю, и она пролетела как один день!»</blockquote><cite>Антонина, июнь 2018</cite></figure>
+      <figure class="rev"><blockquote>«Уютный деревянный дом, всё сделано руками хозяев».</blockquote><cite>Александр, июль 2017</cite></figure>
     </div>
   </div>
 </section>
 
-<section id="book">
-  <div class="wrap">
-    <div class="book reveal">
-      <div>
-        <h2>Свободные даты</h2>
-        <p class="lead">Оставьте даты, и Евгений свяжется с Вами, чтобы подтвердить бронь.</p>
-        <div class="tg" id="tg" aria-live="polite">
-          <div class="hd"><div class="av">П</div>Бот «Пузыри»</div>
-          <pre id="tgText"></pre>
-          <div class="kb"><span>✅ Подтвердить</span><span>❌ Занято</span></div>
-          <div class="cap">Так заявка придёт хозяину в Telegram. Это демо, заявка никуда не отправлена.</div>
-        </div>
-      </div>
+<section id="book" style="padding-top:0">
+  <div class="wrap book">
+    <div>
+      <h2>Расчёт и бронь</h2>
+      <p class="lead">Выберите дом и даты, и сразу увидите, во сколько обойдётся. Евгений получит заявку и свяжется, чтобы подтвердить.</p>
+      <div class="tg" id="tg" aria-live="polite"><div>
+        <div class="hd"><div class="av">П</div>Бот «Пузыри»</div>
+        <pre id="tgText"></pre>
+        <div class="kb"><span>✅ Подтвердить</span><span>❌ Занято</span></div>
+        <div class="cap">Так заявка придёт хозяину в Telegram. Это демо, заявка никуда не отправлена.</div>
+      </div></div>
+    </div>
+    <div class="calc">
       <form id="f" novalidate>
+        <div class="full fs-l" id="houseLbl">Дом
+          <fieldset aria-labelledby="houseLbl">
+            <label class="chip"><input type="radio" name="house" value="6" checked><span>С камином, до 6</span></label>
+            <label class="chip"><input type="radio" name="house" value="5"><span>С террасой, до 5</span></label>
+            <label class="chip"><input type="radio" name="house" value="both"><span>Оба дома, до 11</span></label>
+          </fieldset>
+        </div>
         <label>Заезд<input type="date" name="from" required></label>
         <label>Выезд<input type="date" name="to" required></label>
-        <label>Домик
-          <select name="house" id="house">
-            <option>Любой свободный</option>
-            <option>Дом с камином (до 6)</option>
-            <option>Дом с террасой (до 5)</option>
-            <option>Оба дома</option>
-          </select>
-        </label>
         <label>Гостей<input type="number" name="guests" min="1" max="11" value="4" required></label>
+        <div class="fs-l" id="extraLbl">Добавить
+          <fieldset aria-labelledby="extraLbl">
+            <label class="chip"><input type="checkbox" name="sauna"><span>Сауна</span></label>
+            <label class="chip"><input type="checkbox" name="boat"><span>Лодка</span></label>
+          </fieldset>
+        </div>
+        <div class="total" aria-live="polite">
+          <div class="sum" id="sum">от 110 <small>BYN</small></div>
+          <div class="why" id="why">за 1 ночь, один дом</div>
+        </div>
         <label>Имя<input name="name" autocomplete="name" placeholder="Как к Вам обращаться" required></label>
         <label>Телефон<input name="phone" id="phone" inputmode="tel" autocomplete="tel" placeholder="+375 (29) 123-45-67" required></label>
-        <label class="full">Пожелания<textarea name="comment" rows="2" placeholder="Сауна, лодка, едем с собакой…"></textarea></label>
+        <label class="full">Пожелания<textarea name="comment" rows="2" placeholder="Едем с ребёнком, нужна детская кроватка…"></textarea></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="err" id="err"></div>
-        <button class="btn main" type="submit">Отправить заявку</button>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn solid" type="submit">Отправить заявку</button>
       </form>
     </div>
   </div>
 </section>
 
-<section id="contacts" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="reveal">Как нас найти</h2>
-    <div class="contacts">
-      <div class="reveal"><b>Адрес</b>Браславский район, д. Пузыри, 12. Около 3 км от Злото.<br><a href="https://yandex.by/maps/?pt=26.95963,55.62548&z=14&l=map" target="_blank" rel="noopener">Открыть на карте</a></div>
-      <div class="reveal"><b>Телефон</b><a href="tel:+375292920582">+375 29 292-05-82</a>, Евгений<br>Viber, Telegram</div>
-      <div class="reveal"><b>Instagram</b><a href="https://www.instagram.com/evgenliniov/" target="_blank" rel="noopener">@evgenliniov</a></div>
-    </div>
-  </div>
-</section>
+</main>
 
-<footer>Агроусадьба «Пузыри», озеро Дривяты · Браславские озёра</footer>
+<footer>
+  <div class="wrap">
+    <span>Агроусадьба «Пузыри», озеро Дривяты, Браславский район</span>
+    <span><a href="tel:+375292920582">+375 29 292-05-82</a> · <a href="https://www.instagram.com/evgenliniov/" target="_blank" rel="noopener">Instagram</a></span>
+  </div>
+</footer>
+
+<div class="bar" id="bar"><a class="btn solid" href="#book">Посчитать</a><a class="btn light" href="tel:+375292920582">Позвонить</a></div>
 
 <script>
-const BOT=''; // пусто = демо-режим
-// плавное появление
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-// кнопки домиков подставляют домик
-document.querySelectorAll('[data-house]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('house').value=a.dataset.house}));
-// даты по умолчанию
-const f=document.getElementById('f'),today=new Date().toISOString().slice(0,10);
-f.from.min=f.to.min=today;
-f.from.addEventListener('change',()=>{f.to.min=f.from.value;if(f.to.value&&f.to.value<=f.from.value)f.to.value=''});
+const BOT=''; // пусто = демо-режим, заявка не уходит
+const PRICE=110; // от 110 BYN за дом в сутки (eduhub); точную цену называет хозяин
+const f=document.getElementById('f'),$=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+f.from.min=f.to.min=new Date().toISOString().slice(0,10);
+
+// панель на телефоне: после первого экрана, прячется у формы
+const bar=$('bar');let pastHero=false,atBook=false;
+const sync=()=>bar.classList.toggle('on',pastHero&&!atBook);
+new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting;sync()}).observe(document.querySelector('.hero'));
+new IntersectionObserver(([e])=>{atBook=e.isIntersecting;sync()},{threshold:.15}).observe($('book'));
+
+const houseName={6:'Дом с камином (до 6)',5:'Дом с террасой (до 5)',both:'Оба дома (до 11)'};
+const cap={6:6,5:5,both:11};
+const nightsOf=()=>f.from.value&&f.to.value&&f.to.value>f.from.value?Math.round((new Date(f.to.value)-new Date(f.from.value))/864e5):0;
+const plural=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m>1&&m<5?b:m===1?a:c};
+
+// сумма плавно доезжает до нового значения
+let shown=PRICE,raf;
+function animateTo(v){cancelAnimationFrame(raf);const from=shown,t0=performance.now();shown=v;
+  const node=$('sum').firstChild;if(reduce){node.nodeValue='от '+v+' ';return}
+  (function step(t){const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);node.nodeValue='от '+Math.round(from+(v-from)*e)+' ';if(k<1)raf=requestAnimationFrame(step)})(t0)}
+function calc(){
+  const h=f.house.value,n=nightsOf()||1,houses=h==='both'?2:1;
+  f.guests.max=cap[h];if(+f.guests.value>cap[h])f.guests.value=cap[h];
+  animateTo(PRICE*n*houses);
+  let w=(nightsOf()?'за '+n+' '+plural(n,'ночь','ночи','ночей'):'за 1 ночь')+(houses>1?', два дома':', один дом');
+  const extra=[f.sauna.checked&&'сауна',f.boat.checked&&'лодка'].filter(Boolean);
+  if(extra.length)w+='. '+extra.join(' и ').replace(/^./,c=>c.toUpperCase())+': цену назовёт хозяин';
+  $('why').textContent=w;
+}
+f.addEventListener('input',e=>{if(e.target.name!=='phone')calc()});
+f.from.addEventListener('change',()=>{f.to.min=f.from.value;if(f.to.value&&f.to.value<=f.from.value)f.to.value='';calc()});
+document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{
+  f.querySelector(`input[name=house][value="${b.dataset.house}"]`).checked=true;calc();$('book').scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+
 // маска телефона
-const ph=document.getElementById('phone');
+const ph=$('phone');
 ph.addEventListener('focus',()=>{if(!ph.value)ph.value='+375 ('});
 ph.addEventListener('input',()=>{
   let d=ph.value.replace(/\D/g,'');if(d.startsWith('375'))d=d.slice(3);d=d.slice(0,9);
-  let s='+375 ('+d.slice(0,2);if(d.length>=2)s+=') '+d.slice(2,5);if(d.length>=5)s+='-'+d.slice(5,7);if(d.length>=7)s+='-'+d.slice(7,9);
-  ph.value=s;
-});
-const fmt=v=>v?v.split('-').reverse().slice(0,2).join('.'):'';
+  let s='+375 ('+d.slice(0,2);if(d.length>=2)s+=') '+d.slice(2,5);if(d.length>=5)s+='-'+d.slice(5,7);if(d.length>=7)s+='-'+d.slice(7,9);ph.value=s});
+
+const fmt=v=>v.split('-').reverse().slice(0,2).join('.');
 f.addEventListener('submit',async e=>{
-  e.preventDefault();const err=document.getElementById('err');err.textContent='';
+  e.preventDefault();const err=$('err');err.textContent='';
   if(f.website.value)return;
   const d=Object.fromEntries(new FormData(f));
   if(!d.from||!d.to)return err.textContent='Укажите даты заезда и выезда.';
   if(d.to<=d.from)return err.textContent='Выезд должен быть позже заезда.';
   if(!d.name.trim())return err.textContent='Напишите, как к Вам обращаться.';
-  if(!/^\+375 \((25|29|33|44)\) \d{3}-\d{2}-\d{2}$/.test(d.phone))return err.textContent='Проверьте номер: +375 (25, 29, 33 или 44) и 7 цифр.';
-  const nights=Math.round((new Date(d.to)-new Date(d.from))/864e5);
-  if(BOT){
-    try{const r=await fetch(BOT+'/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'stay',...d})});if(!r.ok)throw 0}
-    catch{return err.textContent='Не получилось отправить. Позвоните нам: +375 29 292-05-82.'}
-  }
-  document.getElementById('tgText').textContent=
+  if(!/^\+375 \((25|29|33|44)\) \d{3}-\d{2}-\d{2}$/.test(d.phone))return err.textContent='Проверьте номер: +375, код 25, 29, 33 или 44 и 7 цифр.';
+  const n=nightsOf(),houses=d.house==='both'?2:1,extra=[d.sauna&&'сауна',d.boat&&'лодка'].filter(Boolean);
+  if(BOT){try{const r=await fetch(BOT+'/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'stay',...d,nights:n})});if(!r.ok)throw 0}
+    catch{return err.textContent='Не получилось отправить. Позвоните: +375 29 292-05-82.'}}
+  $('tgText').textContent=
 `🏡 Новая заявка
-${d.house}
-📅 ${fmt(d.from)} → ${fmt(d.to)} (${nights} ноч.)
-👥 Гостей: ${d.guests}
+${houseName[d.house]}
+📅 ${fmt(d.from)} → ${fmt(d.to)}, ${n} ${plural(n,'ночь','ночи','ночей')}
+👥 Гостей: ${d.guests}`+(extra.length?`\n➕ ${extra.join(', ')}`:'')+`
+💰 По сайту: от ${PRICE*n*houses} BYN
 🙋 ${d.name.trim()}
 📞 ${d.phone}`+(d.comment.trim()?`\n💬 ${d.comment.trim()}`:'');
-  document.getElementById('tg').classList.add('on');
-  f.querySelector('button').textContent='Заявка отправлена ✓';
+  $('tg').classList.add('on');
+  f.querySelector('[type=submit]').textContent='Заявка отправлена ✓';
+  if(innerWidth<900)$('tg').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
 });
+calc();
 </script>
 </body>
 </html>
