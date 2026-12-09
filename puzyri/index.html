@@ -303,12 +303,12 @@ footer a{display:inline-block;padding:10px 0}
   <div class="wrap book">
     <div>
       <h2>Расчёт и бронь</h2>
-      <p class="lead">Выберите дом и даты, и сразу увидите, во сколько обойдётся. Евгений получит заявку и свяжется, чтобы подтвердить.</p>
+      <p class="lead">Выберите дом и даты, и сразу увидите, во сколько обойдётся. Заявка придёт нам, и мы свяжемся, чтобы подтвердить даты.</p>
       <div class="tg" id="tg" aria-live="polite"><div>
         <div class="hd"><div class="av">П</div>Бот «Пузыри»</div>
         <pre id="tgText"></pre>
         <div class="kb"><span>✅ Подтвердить</span><span>❌ Занято</span></div>
-        <div class="cap">Так заявка придёт хозяину в Telegram. Это демо, заявка никуда не отправлена.</div>
+        <div class="cap">Так заявка придёт Вам в Telegram. Это демо, заявка никуда не отправлена.</div>
       </div></div>
     </div>
     <div class="calc">
@@ -384,7 +384,7 @@ function calc(){
   animateTo(PRICE*n*houses);
   let w=(nightsOf()?'за '+n+' '+plural(n,'ночь','ночи','ночей'):'за 1 ночь')+(houses>1?', два дома':', один дом');
   const extra=[f.sauna.checked&&'сауна',f.boat.checked&&'лодка'].filter(Boolean);
-  if(extra.length)w+='. '+extra.join(' и ').replace(/^./,c=>c.toUpperCase())+': цену назовёт хозяин';
+  if(extra.length)w+='. '+extra.join(' и ').replace(/^./,c=>c.toUpperCase())+': цену скажем при подтверждении';
   $('why').textContent=w;
 }
 f.addEventListener('input',e=>{if(e.target.name!=='phone')calc()});
