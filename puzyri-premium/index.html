@@ -61,6 +61,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" async></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" async></script>
 <script src="js/site.js" defer></script>
+<script src="js/life.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
@@ -77,21 +78,25 @@
       <a href="#reviews">Отзывы</a>
     </nav>
     <a class="btn btn--small nav__cta" href="#book">Забронировать</a>
-    <button class="nav__burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><span></span><span></span></button>
+    <button class="nav__burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><span></span><span></span><span></span></button>
   </div>
 </header>
 
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" tabindex="-1" hidden>
   <nav aria-label="Меню">
-    <a href="#houses">Дома</a>
-    <a href="#info">Условия</a>
-    <a href="#gallery">Фото</a>
-    <a href="#lake">Озеро</a>
-    <a href="#road">Дорога</a>
-    <a href="#reviews">Отзывы</a>
-    <a href="#book">Расчёт и бронь</a>
+    <a style="--i:1" href="#houses">Дома</a>
+    <a style="--i:2" href="#info">Условия</a>
+    <a style="--i:3" href="#gallery">Фото</a>
+    <a style="--i:4" href="#lake">Озеро</a>
+    <a style="--i:5" href="#road">Дорога</a>
+    <a style="--i:6" href="#reviews">Отзывы</a>
+    <a style="--i:7" href="#book">Расчёт и бронь</a>
   </nav>
-  <a class="menu__tel" href="tel:+375292920582">+375 29 292-05-82</a>
+  <div class="menu__foot">
+    <p>Браславский район, озеро Дривяты</p>
+    <a class="menu__tel" href="tel:+375292920582">+375 29 292-05-82</a>
+    <a class="menu__tel" href="https://www.instagram.com/evgenliniov/" target="_blank" rel="noopener">Instagram</a>
+  </div>
 </div>
 
 <!-- 1. HERO -->
@@ -113,7 +118,7 @@
     </div>
     <p class="hero__price" data-hero><span>от 110 BYN</span> за дом в сутки</p>
   </div>
-  <a class="hero__scroll" href="#houses" aria-label="Листать вниз"><span></span></a>
+  <a class="hero__scroll" href="#houses" aria-label="Листать к домам"><svg viewBox="0 0 24 72" aria-hidden="true"><path class="hs-line" d="M12 2 V64"/><path class="hs-head" d="M5 57 L12 65 L19 57"/></svg></a>
 </section>
 
 <main id="main">

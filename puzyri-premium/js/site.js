@@ -38,8 +38,12 @@
     document.body.style.overflow = open ? 'hidden' : '';
     [$('main'), $('footer'), hero, mbar].forEach(el => { el.inert = open; });
     if (!open) syncBars();
-    if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open')); $('a', menu).focus(); }
-    else { menu.classList.remove('is-open'); setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 350); }
+    if (open) {
+      const r = burger.getBoundingClientRect();
+      menu.style.setProperty('--cx', (r.left + r.width / 2) + 'px'); menu.style.setProperty('--cy', (r.top + r.height / 2) + 'px');
+      menu.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
+      menu.focus({ preventScroll: true }); // фокус на само меню: без рамки вокруг первого пункта
+    } else { menu.classList.remove('is-open'); setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, reduce ? 0 : 700); }
   };
   burger.addEventListener('click', () => setMenu(!menuOpen()));
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
@@ -48,7 +52,8 @@
     if (e.key === 'Escape') { setMenu(false); burger.focus(); return; }
     if (e.key !== 'Tab') return;
     const loop = [burger, ...$$('a', menu)];
-    const i = loop.indexOf(document.activeElement);
+    const i = document.activeElement === menu ? -1 : loop.indexOf(document.activeElement);
+    if (document.activeElement === menu && !e.shiftKey) { e.preventDefault(); loop[1].focus(); return; }
     if (e.shiftKey && i <= 0) { e.preventDefault(); loop[loop.length - 1].focus(); }
     else if (!e.shiftKey && (i === loop.length - 1 || i === -1)) { e.preventDefault(); loop[0].focus(); }
   });
