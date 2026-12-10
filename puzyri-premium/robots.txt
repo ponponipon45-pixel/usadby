@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ponponipon45-pixel.github.io/usadby/puzyri-premium/sitemap.xml
