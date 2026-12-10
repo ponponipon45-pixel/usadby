@@ -9,6 +9,7 @@
      При запуске сюда ставится адрес Cloudflare Worker (POST /book), токен бота живёт только в воркере. */
   const BOT = '';
   const PRICE = 110; // от 110 BYN за дом в сутки, цена зависит от сезона
+  const MAX_NIGHTS = 30;
   const HOUSES = {
     '6': { name: 'Дом с камином', cap: 6, count: 1 },
     '5': { name: 'Дом с террасой', cap: 5, count: 1 },
@@ -20,36 +21,68 @@
   let pastHero = false, atBook = false;
   const syncBars = () => {
     nav.classList.toggle('is-solid', pastHero);
-    mbar.classList.toggle('is-on', pastHero && !atBook);
+    const on = pastHero && !atBook;
+    mbar.classList.toggle('is-on', on);
+    mbar.inert = !on;
   };
-  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; syncBars(); }, { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; syncBars(); }, { rootMargin: '-110px 0px 0px 0px' }).observe(hero);
   new IntersectionObserver(([e]) => { atBook = e.isIntersecting; syncBars(); }, { threshold: 0.05 }).observe(book);
 
-  /* ---------- меню на телефоне ---------- */
+  /* ---------- меню на телефоне: фокус не уходит из меню ---------- */
   const burger = $('#burger'), menu = $('#menu');
+  const menuOpen = () => burger.getAttribute('aria-expanded') === 'true';
   const setMenu = (open) => {
     burger.setAttribute('aria-expanded', String(open));
     burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
     nav.classList.toggle('is-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
+    [$('main'), $('footer'), hero, mbar].forEach(el => { el.inert = open; });
+    if (!open) syncBars();
     if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open')); $('a', menu).focus(); }
     else { menu.classList.remove('is-open'); setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 350); }
   };
-  burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+  burger.addEventListener('click', () => setMenu(!menuOpen()));
   $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { setMenu(false); burger.focus(); } });
+  addEventListener('keydown', e => {
+    if (!menuOpen()) return;
+    if (e.key === 'Escape') { setMenu(false); burger.focus(); return; }
+    if (e.key !== 'Tab') return;
+    const loop = [burger, ...$$('a', menu)];
+    const i = loop.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); loop[loop.length - 1].focus(); }
+    else if (!e.shiftKey && (i === loop.length - 1 || i === -1)) { e.preventDefault(); loop[0].focus(); }
+  });
 
-  /* ---------- галерея: фильтр ---------- */
-  const masonry = $('#masonry');
-  const items = $$('.g-item', masonry);
+  /* ---------- галерея: отбор, фильтр, «показать все» ---------- */
+  const grid = $('#masonry'), moreBtn = $('#galMore');
+  const items = $$('.g-item', grid);
+  const LIMIT = () => (innerWidth < 700 ? 6 : 9);
+  let filter = 'all', expanded = false, swapping = false;
+  const inFilter = it => filter === 'all' || it.dataset.group === filter;
+  const layout = () => {
+    const list = items.filter(inFilter);
+    items.forEach(it => { it.hidden = !inFilter(it); it.classList.remove('is-more'); });
+    if (!expanded) list.slice(LIMIT()).forEach(it => it.classList.add('is-more'));
+    moreBtn.parentElement.hidden = expanded || list.length <= LIMIT();
+    moreBtn.textContent = `Показать все фото (${list.length})`;
+  };
   $$('.chip[data-filter]').forEach(chip => chip.addEventListener('click', () => {
-    const f = chip.dataset.filter;
+    if (chip.dataset.filter === filter) return;
+    filter = chip.dataset.filter; expanded = false;
     $$('.chip[data-filter]').forEach(c => { const on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', String(on)); });
-    const apply = () => items.forEach(it => { it.hidden = f !== 'all' && it.dataset.group !== f; });
-    if (reduce) return apply();
-    masonry.classList.add('is-swap');
-    setTimeout(() => { apply(); masonry.classList.remove('is-swap'); if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 250);
+    if (reduce) { layout(); return; }
+    swapping = true; grid.classList.add('is-swap');
+    setTimeout(() => { layout(); grid.classList.remove('is-swap'); swapping = false; if (window.ScrollTrigger) ScrollTrigger.refresh(); }, 250);
   }));
+  moreBtn.addEventListener('click', () => {
+    const first = items.filter(inFilter)[LIMIT()];
+    expanded = true; layout();
+    if (first) first.focus({ preventScroll: true });
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+  });
+  let lastW = innerWidth;
+  addEventListener('resize', () => { if ((lastW < 700) !== (innerWidth < 700)) layout(); lastW = innerWidth; });
+  layout();
 
   /* ---------- лайтбокс: клавиши, свайп, стрелки ---------- */
   const lb = $('#lb'), lbImg = $('#lbImg'), lbCount = $('#lbCount');
@@ -68,8 +101,8 @@
     lbCount.textContent = `${idx + 1} / ${set.length}`;
     [1, -1].forEach(d => { const n = set[(idx + d + set.length) % set.length]; if (n) new Image().src = n.getAttribute('href'); });
   };
-  const openLb = (group, start, from) => {
-    set = items.filter(it => !group || group === 'all' || it.dataset.group === group);
+  const openLb = (list, start, from) => {
+    set = list;
     if (!set.length) return;
     opener = from || document.activeElement;
     lb.showModal();
@@ -83,15 +116,15 @@
   };
   items.forEach(it => it.addEventListener('click', e => {
     e.preventDefault();
-    const visible = items.filter(x => !x.hidden);
-    const activeGroup = $('.chip.is-on').dataset.filter;
-    openLb(activeGroup, visible.indexOf(it), it);
+    if (swapping) return; // во время смены фильтра не открываем чужое фото
+    const list = items.filter(inFilter); // весь отбор, включая свёрнутые, в порядке сетки
+    openLb(list, list.indexOf(it), it);
   }));
   $$('[data-open-group]').forEach(b => b.addEventListener('click', () => {
     const g = b.dataset.openGroup, name = b.dataset.openName;
-    const groupItems = items.filter(it => it.dataset.group === g);
-    const start = name ? groupItems.findIndex(it => it.getAttribute('href').includes(`/${name}-`)) : 0;
-    openLb(g, start, b);
+    const list = items.filter(it => it.dataset.group === g);
+    const start = name ? list.findIndex(it => it.getAttribute('href').includes(`/${name}-`)) : 0;
+    openLb(list, start, b);
   }));
   $('#lbClose').addEventListener('click', closeLb);
   $('#lbPrev').addEventListener('click', () => show(idx - 1, -1));
@@ -112,205 +145,290 @@
   });
   fig.addEventListener('pointercancel', () => { swiping = false; });
 
-  /* ---------- карта: грузим только по нажатию (не ловит прокрутку и не тормозит страницу) ---------- */
-  const map = $('#map'), cover = $('#mapCover'), frame = $('iframe', map);
-  cover.addEventListener('click', () => { frame.src = frame.dataset.src; map.classList.add('is-live'); frame.focus(); });
+  /* ---------- карта: iframe появляется только по нажатию ---------- */
+  const map = $('#map'), cover = $('#mapCover');
+  cover.addEventListener('click', () => {
+    if (!$('iframe', map)) {
+      const fr = document.createElement('iframe');
+      fr.title = 'Карта: усадьба Пузыри на озере Дривяты';
+      fr.src = map.dataset.src; fr.allowFullscreen = true;
+      map.prepend(fr);
+    }
+    map.classList.add('is-live');
+    cover.tabIndex = -1;
+    $('iframe', map).focus();
+  });
 
   /* ---------- расчёт и бронь ---------- */
   const form = $('#bookForm'), done = $('#done');
   const f = form.elements;
+  const DAY = 864e5;
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
-  f.from.min = iso(today); f.to.min = iso(new Date(today.getTime() + 864e5));
-  const nights = () => {
-    if (!f.from.value || !f.to.value) return 0;
-    const n = Math.round((new Date(f.to.value) - new Date(f.from.value)) / 864e5);
-    return n > 0 ? n : 0;
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const parse = v => { const d = v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(v + 'T00:00:00') : null; return d && !isNaN(d) ? d : null; };
+  const maxDate = addDays(today, 730);
+  f.from.min = iso(today); f.from.max = iso(maxDate);
+  const resetToMin = () => { f.to.min = iso(addDays(today, 1)); };
+  resetToMin(); f.to.max = iso(addDays(maxDate, MAX_NIGHTS));
+
+  /* Даты: ok только если обе в разумных пределах и выезд позже заезда */
+  const dateState = () => {
+    const a = parse(f.from.value), b = parse(f.to.value);
+    if (!a || !b) return { ok: false, why: 'empty' };
+    if (a < today || a > maxDate) return { ok: false, why: 'from' };
+    const n = Math.round((b - a) / DAY);
+    if (n <= 0) return { ok: false, why: 'order' };
+    if (n > MAX_NIGHTS) return { ok: false, why: 'long', n };
+    return { ok: true, n };
   };
   const plural = (n, a, b, c) => { const m = n % 100, k = n % 10; return m > 10 && m < 20 ? c : k > 1 && k < 5 ? b : k === 1 ? a : c; };
-  const fmt = v => new Date(v).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+  const nightsWord = n => `${n} ${plural(n, 'ночь', 'ночи', 'ночей')}`;
+  const fmt = v => parse(v).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
   const extras = () => $$('input[name=extra]:checked', form).map(x => x.value);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  const setErr = (field, msg) => {
-    const el = typeof field === 'string' ? f[field] : field;
-    const box = $('#' + el.id + '-err');
+  const setErr = (name, msg) => {
+    const el = f[name], box = $('#' + el.id + '-err');
     el.setAttribute('aria-invalid', msg ? 'true' : 'false');
     if (box) box.textContent = msg || '';
   };
 
-  const guestsBox = $('#guests-err');
-  const checkCapacity = () => {
-    const h = HOUSES[f.house.value], g = +f.guests.value || 0;
-    $('.guest-fix', form)?.remove();
-    if (g > h.cap) {
-      setErr('guests', f.house.value === 'both' ? `В двух домах до ${h.cap} гостей.` : `${h.name} вмещает до ${h.cap} гостей.`);
-      if (f.house.value !== 'both' && g <= 11) {
-        const b = document.createElement('button');
-        b.type = 'button'; b.className = 'guest-fix'; b.textContent = 'Выбрать оба дома';
-        b.addEventListener('click', () => { form.querySelector('input[name=house][value=both]').checked = true; update(); f.guests.focus(); });
-        guestsBox.after(b);
-      }
+  /* Гости: только целое от 1 до 11 */
+  const guestsVal = () => { const g = Number(f.guests.value); return f.guests.value !== '' && Number.isInteger(g) ? g : NaN; };
+  const fixBtn = $('#guestFix');
+  const checkCapacity = (strict = false) => {
+    const h = HOUSES[f.house.value], g = guestsVal();
+    fixBtn.hidden = true;
+    if (!(g >= 1 && g <= 11)) {
+      setErr('guests', strict || f.guests.value !== '' ? 'Укажите число гостей от 1 до 11.' : '');
       return false;
     }
-    if (f.guests.getAttribute('aria-invalid') === 'true') setErr('guests', '');
+    if (g > h.cap) {
+      setErr('guests', f.house.value === 'both' ? `В двух домах до ${h.cap} гостей.` : `${h.name} вмещает до ${h.cap} гостей.`);
+      if (f.house.value !== 'both') fixBtn.hidden = false;
+      return false;
+    }
+    setErr('guests', '');
     return true;
   };
+  fixBtn.addEventListener('click', () => {
+    form.querySelector('input[name=house][value=both]').checked = true;
+    update(); f.guests.focus();
+  });
+  f.guests.addEventListener('blur', () => {
+    const g = Math.round(Number(f.guests.value));
+    if (f.guests.value !== '' && Number.isFinite(g)) f.guests.value = Math.min(11, Math.max(1, g));
+    update();
+  });
 
-  let shown = PRICE, raf = 0;
-  const totalEl = $('#sumTotal');
+  /* Итог: число плавно доезжает от того, что сейчас на экране; скринридер слышит только конечное значение */
+  const totalEl = $('#sumTotal'), barTotal = $('#sumbarTotal'), live = $('#sumLive');
+  let cur = PRICE, target = PRICE, raf = 0, liveT = 0;
+  const money = v => new Intl.NumberFormat('ru-RU').format(Math.round(v));
+  const paint = v => { const t = `от ${money(v)} BYN`; totalEl.textContent = t; barTotal.textContent = t; };
   const tween = v => {
-    cancelAnimationFrame(raf);
-    const from = shown; shown = v;
-    if (reduce || from === v) { totalEl.textContent = `от ${v} BYN`; return; }
-    const t0 = performance.now();
+    target = v; cancelAnimationFrame(raf);
+    if (reduce || cur === v) { cur = v; paint(v); return; }
+    const from = cur, t0 = performance.now();
     const step = t => {
-      const k = Math.min(1, (t - t0) / 500), e = 1 - Math.pow(1 - k, 3);
-      totalEl.textContent = `от ${Math.round(from + (v - from) * e)} BYN`;
-      if (k < 1) raf = requestAnimationFrame(step);
+      const k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3);
+      cur = from + (target - from) * e; paint(cur);
+      if (k < 1) raf = requestAnimationFrame(step); else cur = target;
     };
     raf = requestAnimationFrame(step);
   };
 
   const update = () => {
-    const h = HOUSES[f.house.value], n = nights(), g = +f.guests.value || 0;
+    const h = HOUSES[f.house.value], ds = dateState(), g = guestsVal();
     $('#sumHouse').textContent = h.name;
-    $('#sumDates').textContent = n ? `${fmt(f.from.value)} – ${fmt(f.to.value)}, ${n} ${plural(n, 'ночь', 'ночи', 'ночей')}` : 'Выберите даты заезда и выезда';
-    const nn = n || 1, sum = PRICE * nn * h.count;
+    $('#sumDates').textContent =
+      ds.ok ? `${fmt(f.from.value)} – ${fmt(f.to.value)}, ${nightsWord(ds.n)}`
+      : ds.why === 'order' ? 'Выезд должен быть позже заезда'
+      : ds.why === 'long' ? `Больше ${MAX_NIGHTS} ночей обсудим лично`
+      : ds.why === 'from' ? 'Проверьте дату заезда'
+      : 'Выберите даты заезда и выезда';
+    const n = ds.ok ? ds.n : 1;
+    const sum = PRICE * n * h.count;
     const lines = [
-      [`Проживание: ${PRICE} BYN × ${nn} ${plural(nn, 'ночь', 'ночи', 'ночей')}${h.count > 1 ? ' × 2 дома' : ''}`, `${sum} BYN`],
-      ['Гостей', `${g} из ${h.cap}`],
+      [ds.ok ? `Проживание: ${PRICE} BYN × ${nightsWord(n)}${h.count > 1 ? ' × 2 дома' : ''}` : `Проживание: ${PRICE} BYN за ночь${h.count > 1 ? ' × 2 дома' : ''}`, `${money(sum)} BYN`],
+      ['Гостей', g >= 1 && g <= 11 ? `${g} из ${h.cap}` : `до ${h.cap}`],
       ...extras().map(x => [x, 'по запросу']),
     ];
-    $('#sumLines').innerHTML = lines.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+    $('#sumLines').innerHTML = lines.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
     tween(sum);
+    clearTimeout(liveT);
+    liveT = setTimeout(() => { live.textContent = `Итого от ${money(sum)} BYN ${ds.ok ? 'за ' + nightsWord(n) : 'за ночь'}`; }, 700);
     checkCapacity();
   };
 
-  form.addEventListener('change', update);
-  form.addEventListener('input', e => { if (e.target.name === 'guests' || e.target.name === 'from' || e.target.name === 'to') update(); });
-  f.from.addEventListener('change', () => {
-    if (!f.from.value) return;
-    const next = new Date(new Date(f.from.value).getTime() + 864e5);
-    f.to.min = iso(next);
-    if (!f.to.value || f.to.value <= f.from.value) f.to.value = iso(next);
-    setErr('from', ''); update();
+  const validateDates = () => {
+    setErr('from', ''); setErr('to', '');
+    const a = parse(f.from.value), b = parse(f.to.value), ds = dateState();
+    let ok = true;
+    if (!a) { setErr('from', 'Выберите дату заезда.'); ok = false; }
+    else if (a < today) { setErr('from', 'Эта дата уже прошла.'); ok = false; }
+    else if (a > maxDate) { setErr('from', 'Бронируем не дальше чем на два года вперёд.'); ok = false; }
+    if (!b) { setErr('to', 'Выберите дату выезда.'); ok = false; }
+    else if (a && ds.why === 'order') { setErr('to', 'Выезд должен быть позже заезда.'); ok = false; }
+    else if (a && ds.why === 'long') { setErr('to', `Больше ${MAX_NIGHTS} ночей обсудим лично, позвоните нам.`); ok = false; }
+    return ok;
+  };
+
+  form.addEventListener('change', e => {
+    if (e.target.name === 'from' && parse(f.from.value)) {
+      const next = addDays(parse(f.from.value), 1);
+      f.to.min = iso(next);
+      if (!parse(f.to.value) || f.to.value <= f.from.value) f.to.value = iso(next);
+    }
+    if ((e.target.name === 'from' || e.target.name === 'to') &&
+        (f.from.getAttribute('aria-invalid') === 'true' || f.to.getAttribute('aria-invalid') === 'true')) validateDates();
+    update();
   });
+  form.addEventListener('input', e => { if (['guests', 'from', 'to'].includes(e.target.name)) update(); });
   $$('[data-step]', form).forEach(b => b.addEventListener('click', () => {
-    f.guests.value = Math.min(11, Math.max(1, (+f.guests.value || 1) + +b.dataset.step)); update();
+    const g = guestsVal();
+    f.guests.value = Math.min(11, Math.max(1, (Number.isInteger(g) ? g : 1) + Number(b.dataset.step))); update();
   }));
   $$('[data-pick]').forEach(a => a.addEventListener('click', () => {
     const r = form.querySelector(`input[name=house][value="${a.dataset.pick}"]`); if (r) { r.checked = true; update(); }
   }));
 
-  /* телефон: белорусский номер форматируем как +375 29 123-45-67, остальные страны пропускаем как есть */
+  /* Телефон: вводится свободно, приводим к виду на выходе из поля.
+     Беларусь: +375 29 123-45-67 (в том числе набранный как 8029… или 29…), Россия: 8 999… → +7 999…, остальные с «+» и кодом страны. */
   const phone = f.phone;
-  phone.addEventListener('focus', () => { if (!phone.value) phone.value = '+375 '; });
-  phone.addEventListener('blur', () => { if (phone.value.trim() === '+375') phone.value = ''; });
-  phone.addEventListener('input', () => {
-    let d = phone.value.replace(/\D/g, '');
-    if (d.startsWith('80') && d.length > 2) d = '375' + d.slice(2);
-    if (!d.startsWith('375')) { phone.value = (phone.value.trim().startsWith('+') ? '+' : '') + d; return; }
-    d = d.slice(3, 12);
-    let s = '+375 ' + d.slice(0, 2);
-    if (d.length > 2) s += ' ' + d.slice(2, 5);
-    if (d.length > 5) s += '-' + d.slice(5, 7);
-    if (d.length > 7) s += '-' + d.slice(7, 9);
-    phone.value = s;
-    if (phone.getAttribute('aria-invalid') === 'true') validatePhone();
-  });
+  const normPhone = raw => {
+    const plus = raw.trim().startsWith('+');
+    let d = raw.replace(/\D/g, '');
+    if (!plus && d.startsWith('80') && d.length === 11) d = '375' + d.slice(2);
+    else if (!plus && d.length === 9 && /^(25|29|33|44)/.test(d)) d = '375' + d;
+    else if (!plus && d.startsWith('8') && d.length === 11) d = '7' + d.slice(1);
+    if (d.startsWith('375') && d.length === 12) return { ok: /^375[1-4]/.test(d), text: `+375 ${d.slice(3, 5)} ${d.slice(5, 8)}-${d.slice(8, 10)}-${d.slice(10)}` };
+    if (d.startsWith('7') && d.length === 11 && (plus || raw.replace(/\D/g, '').length === 11)) return { ok: /^7[3-9]/.test(d), text: `+7 ${d.slice(1, 4)} ${d.slice(4, 7)}-${d.slice(7, 9)}-${d.slice(9)}` };
+    return { ok: plus && d.length >= 10 && d.length <= 15 && !d.startsWith('375') && !d.startsWith('0'), text: d ? '+' + d : '' };
+  };
   const validatePhone = () => {
-    const v = phone.value.trim(), digits = v.replace(/\D/g, '');
-    const by = /^\+375 (25|29|33|44) \d{3}-\d{2}-\d{2}$/.test(v);
-    const other = v.startsWith('+') && !v.startsWith('+375') && digits.length >= 10 && digits.length <= 15;
-    setErr('phone', by || other ? '' : 'Укажите номер полностью, например +375 29 123-45-67.');
-    return by || other;
+    if (!phone.value.trim()) { setErr('phone', 'Укажите телефон, чтобы мы могли подтвердить бронь.'); return false; }
+    const r = normPhone(phone.value);
+    if (r.ok) phone.value = r.text;
+    setErr('phone', r.ok ? '' : 'Проверьте номер. Нужен код страны, например +375 29 123-45-67.');
+    return r.ok;
   };
-  phone.addEventListener('blur', () => { if (phone.value) validatePhone(); });
+  phone.addEventListener('blur', () => { if (phone.value.trim()) validatePhone(); });
+  phone.addEventListener('input', () => { if (phone.getAttribute('aria-invalid') === 'true' && normPhone(phone.value).ok) setErr('phone', ''); });
+  f.name.addEventListener('input', () => { if (/\p{L}.*\p{L}/u.test(f.name.value)) setErr('name', ''); });
 
+  form.addEventListener('input', () => { if (!$('[aria-invalid="true"]', form)) $('#formErr').textContent = ''; });
+  form.addEventListener('change', () => { if (!$('[aria-invalid="true"]', form)) $('#formErr').textContent = ''; });
   const validate = () => {
-    let ok = true, first = null;
-    const bad = (el, msg) => { setErr(el, msg); ok = false; first = first || (typeof el === 'string' ? f[el] : el); };
-    ['from', 'to', 'name'].forEach(k => setErr(k, ''));
-    if (!f.from.value) bad('from', 'Выберите дату заезда.');
-    else if (f.from.value < iso(today)) bad('from', 'Дата заезда уже прошла.');
-    if (!f.to.value) bad('to', 'Выберите дату выезда.');
-    else if (f.from.value && f.to.value <= f.from.value) bad('to', 'Выезд должен быть позже заезда.');
-    else if (nights() > 30) bad('to', 'Больше 30 ночей обсудим лично, позвоните нам.');
-    if (!checkCapacity()) { ok = false; first = first || f.guests; }
-    if (f.name.value.trim().length < 2) bad('name', 'Напишите, как к Вам обращаться.');
-    if (!validatePhone()) { ok = false; first = first || phone; }
-    if (first) first.focus();
-    return ok;
+    const order = [];
+    if (!validateDates()) order.push(f.from.getAttribute('aria-invalid') === 'true' ? f.from : f.to);
+    if (!checkCapacity(true)) order.push(f.guests);
+    if (!/\p{L}.*\p{L}/u.test(f.name.value)) { setErr('name', 'Напишите, как к Вам обращаться.'); order.push(f.name); } else setErr('name', '');
+    if (!validatePhone()) order.push(phone);
+    if (order.length) order[0].focus();
+    return !order.length;
   };
 
+  /* Плашка итога на телефоне прячется, когда видна полная карточка расчёта */
+  const sumbar = $('#sumbar');
+  let sumSeen = false, typing = false;
+  const syncSumbar = () => sumbar.classList.toggle('is-off', sumSeen || typing);
+  new IntersectionObserver(([e]) => { sumSeen = e.isIntersecting; syncSumbar(); }, { threshold: 0.2 }).observe($('.sum__card'));
+  form.addEventListener('focusin', e => { typing = e.target.matches('input:not([type=radio]):not([type=checkbox]),textarea'); syncSumbar(); });
+  form.addEventListener('focusout', () => { typing = false; setTimeout(syncSumbar, 150); });
+
+  let sending = false;
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sending) return;
     const err = $('#formErr'); err.textContent = '';
     if (f.website.value) return;
-    if (!validate()) { err.textContent = 'Проверьте поля, отмеченные выше.'; return; }
-    const h = HOUSES[f.house.value], n = nights(), ex = extras();
+    if (!validate()) { err.textContent = 'Проверьте поля с ошибками.'; return; }
+    const h = HOUSES[f.house.value], n = dateState().n, ex = extras();
     const payload = {
-      kind: 'stay', house: h.name, from: f.from.value, to: f.to.value, nights: n, guests: +f.guests.value,
-      extras: ex, name: f.name.value.trim(), phone: phone.value.trim(), via: f.via.value,
-      comment: f.comment.value.trim(), estimate: PRICE * n * h.count, website: f.website.value,
+      kind: 'stay', house: h.name, from: f.from.value, to: f.to.value, nights: n, guests: guestsVal(),
+      extras: ex, name: f.name.value.trim().slice(0, 60), phone: phone.value.trim(), via: f.via.value,
+      comment: f.comment.value.trim().slice(0, 500), estimate: PRICE * n * h.count, website: f.website.value,
     };
-    const btn = $('#submitBtn');
+    const btns = $$('button[type=submit]', form);
+    sending = true;
     if (BOT) {
-      btn.disabled = true; btn.textContent = 'Отправляем…';
+      btns.forEach(b => { b.disabled = true; }); $('#submitBtn').textContent = 'Отправляем…';
       try {
         const r = await fetch(BOT + '/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         if (!r.ok) throw new Error(r.status);
       } catch {
-        btn.disabled = false; btn.textContent = 'Отправить заявку';
+        btns.forEach(b => { b.disabled = false; }); $('#submitBtn').textContent = 'Отправить заявку'; sending = false;
         err.textContent = 'Не получилось отправить. Позвоните нам: +375 29 292-05-82.';
         return;
       }
     }
     $('#tgMsg').textContent =
-      `Новая заявка с сайта\n${h.name}\n${fmt(payload.from)} – ${fmt(payload.to)}, ${n} ${plural(n, 'ночь', 'ночи', 'ночей')}\nГостей: ${payload.guests}` +
+      `Новая заявка с сайта\n${h.name}\n${fmt(payload.from)} – ${fmt(payload.to)}, ${nightsWord(n)}\nГостей: ${payload.guests}` +
       (ex.length ? `\nДополнительно: ${ex.join(', ')}` : '') +
-      `\nПо сайту: от ${payload.estimate} BYN\n${payload.name}, ${payload.phone}\nСвязаться: ${payload.via}` +
+      `\nПо сайту: от ${money(payload.estimate)} BYN\n${payload.name}, ${payload.phone}\nСвязаться: ${payload.via}` +
       (payload.comment ? `\n${payload.comment}` : '');
-    form.hidden = true; done.hidden = false; done.focus();
+    form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
     done.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     if (window.gsap && !reduce) gsap.from(done.children, { y: 16, autoAlpha: 0, duration: .6, stagger: .08, ease: 'power3.out' });
   });
   $('#again').addEventListener('click', () => {
-    form.reset(); done.hidden = true; form.hidden = false;
-    $('#submitBtn').disabled = false; $('#submitBtn').textContent = 'Отправить заявку';
-    $$('[aria-invalid]', form).forEach(el => setErr(el, ''));
+    form.reset(); sending = false;
+    done.hidden = true; form.hidden = false;
+    $$('button[type=submit]', form).forEach(b => { b.disabled = false; }); $('#submitBtn').textContent = 'Отправить заявку';
+    ['from', 'to', 'guests', 'name', 'phone'].forEach(k => setErr(k, ''));
+    $('#formErr').textContent = ''; fixBtn.hidden = true; resetToMin();
     update(); f.from.focus();
   });
   update();
 
   /* ---------- анимации: вход героя, проявление фото, параллакс озера, расстояния ---------- */
-  const motion = () => {
-    const root = document.documentElement;
-    if (reduce || !window.gsap || !window.ScrollTrigger) { root.classList.remove('js-motion'); return; }
+  const root = document.documentElement;
+  const motion = (late) => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.fromTo('.hero__img', { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'power2.out' }, 0)
-      .fromTo('[data-hero-line]', { yPercent: 105, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.1, stagger: .12 }, .2)
-      .fromTo('[data-hero]', { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, stagger: .1 }, .55)
-      .add(() => root.classList.remove('js-motion'));
+    if (!late) {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.fromTo('.hero__img', { scale: 1.12 }, { scale: 1, duration: 2.2, ease: 'power2.out' }, 0)
+        .fromTo('[data-hero-line]', { yPercent: 105, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.1, stagger: .12 }, .2)
+        .fromTo('[data-hero]', { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, stagger: .1 }, .55)
+        .add(() => root.classList.remove('js-motion'));
+    }
 
     gsap.to('.hero__img', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-    $$('.reveal').forEach(fig => {
-      const img = $('img', fig);
-      gsap.fromTo(fig, { clipPath: 'inset(14% 0% 14% 0%)' }, {
+    $$('.reveal').forEach(figEl => {
+      const img = $('img', figEl);
+      gsap.fromTo(figEl, { clipPath: 'inset(14% 0% 14% 0%)' }, {
         clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power3.inOut',
-        scrollTrigger: { trigger: fig, start: 'top 85%', once: true },
+        scrollTrigger: { trigger: figEl, start: 'top 85%', once: true },
       });
-      gsap.fromTo(img, { scale: 1.14 }, { scale: 1, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: fig, start: 'top 85%', once: true } });
+      gsap.fromTo(img, { scale: 1.14 }, { scale: 1, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: figEl, start: 'top 85%', once: true } });
     });
 
-    gsap.fromTo('.parallax img', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.lake__media', start: 'top bottom', end: 'bottom top', scrub: true } });
+    if (getComputedStyle($('.lake__media')).display !== 'none') {
+      gsap.fromTo('.parallax img', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.lake__media', start: 'top bottom', end: 'bottom top', scrub: true } });
+    }
 
     gsap.from('#dist li', { y: 24, autoAlpha: 0, duration: .8, stagger: .1, ease: 'power3.out', scrollTrigger: { trigger: '#dist', start: 'top 82%', once: true } });
 
     addEventListener('load', () => ScrollTrigger.refresh());
   };
-  try { motion(); } catch (e) { document.documentElement.classList.remove('js-motion'); }
+  /* GSAP грузится асинхронно и сайт его не ждёт. Пришёл быстро: полный вход героя. Опоздал: только анимации при прокрутке. */
+  if (reduce) root.classList.remove('js-motion');
+  else {
+    const t0 = performance.now();
+    const tryStart = () => {
+      if (window.gsap && window.ScrollTrigger) {
+        const late = performance.now() - t0 > 2200 || !root.classList.contains('js-motion');
+        if (late) root.classList.remove('js-motion');
+        try { motion(late); } catch (e) { root.classList.remove('js-motion'); }
+        return true;
+      }
+      if (performance.now() - t0 > 10000) { root.classList.remove('js-motion'); return true; }
+      return false;
+    };
+    if (!tryStart()) { const iv = setInterval(() => { if (tryStart()) clearInterval(iv); }, 80); }
+  }
 })();

@@ -14,12 +14,17 @@
 <meta property="og:description" content="Свой пляж и пирс, камин и сауна. Круглый год, 9 минут от Браслава.">
 <meta property="og:url" content="https://ponponipon45-pixel.github.io/usadby/puzyri-premium/">
 <meta property="og:image" content="https://ponponipon45-pixel.github.io/usadby/puzyri-premium/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Озеро Дривяты, вид с берега усадьбы «Пузыри»">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2333'/%3E%3Ccircle cx='12' cy='19' r='5' fill='none' stroke='%23c9b487' stroke-width='2'/%3E%3Ccircle cx='21' cy='12' r='3' fill='none' stroke='%23c9b487' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/lake-l.webp" imagesrcset="img/lake-s.webp 640w, img/lake-l.webp 1200w" imagesizes="100vw">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="js/site.js" as="script">
+<link rel="preload" as="image" media="(min-width:701px) and (orientation:landscape), (min-width:1101px)" href="img/lake-l.webp" imagesrcset="img/lake-s.webp 640w, img/lake-l.webp 1200w" imagesizes="100vw">
+<link rel="preload" as="image" media="(max-width:700px), (max-width:1100px) and (orientation:portrait)" href="img/night-dark-l.webp" imagesrcset="img/night-dark-s.webp 640w, img/night-dark-l.webp 1200w" imagesizes="100vw">
 <link rel="stylesheet" href="css/site.css">
 <script>
   /* прячем текст героя до старта анимации; если GSAP не загрузится, через 3 с всё покажется само */
@@ -41,7 +46,7 @@
   "currenciesAccepted": "BYN",
   "checkinTime": "15:00",
   "checkoutTime": "12:00",
-  "address": {"@type": "PostalAddress", "streetAddress": "д. Пузыри, 12", "addressLocality": "Браславский район", "addressRegion": "Витебская область", "addressCountry": "BY"},
+  "address": {"@type": "PostalAddress", "streetAddress": "д. 12", "addressLocality": "д. Пузыри, Браславский район", "addressRegion": "Витебская область", "addressCountry": "BY"},
   "geo": {"@type": "GeoCoordinates", "latitude": 55.62548, "longitude": 26.95963},
   "sameAs": ["https://www.instagram.com/evgenliniov/"],
   "amenityFeature": [
@@ -53,18 +58,19 @@
   ]
 }
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" async></script>
 <script src="js/site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Перейти к содержанию</a>
+<a class="skip" href="#main">Перейти к содержанию</a>
 
 <header class="nav" id="nav">
   <div class="nav__in">
     <a class="nav__logo" href="#top" aria-label="Пузыри, на главную">Пузыри</a>
     <nav class="nav__links" aria-label="Разделы">
       <a href="#houses">Дома</a>
+      <a href="#info">Условия</a>
       <a href="#gallery">Фото</a>
       <a href="#lake">Озеро</a>
       <a href="#road">Дорога</a>
@@ -75,7 +81,7 @@
   </div>
 </header>
 
-<div class="menu" id="menu" hidden>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Меню" hidden>
   <nav aria-label="Меню">
     <a href="#houses">Дома</a>
     <a href="#info">Условия</a>
@@ -83,68 +89,56 @@
     <a href="#lake">Озеро</a>
     <a href="#road">Дорога</a>
     <a href="#reviews">Отзывы</a>
-    <a href="#book">Расчёт и бронь</a>
+    <a href="#book">Расчёт и бронь</a>
   </nav>
-  <a class="menu__tel" href="tel:+375292920582">+375 29 292-05-82</a>
+  <a class="menu__tel" href="tel:+375292920582">+375 29 292-05-82</a>
 </div>
 
 <!-- 1. HERO -->
 <section class="hero" id="top" aria-label="Пузыри">
   <div class="hero__media">
-    <img class="hero__img" src="img/lake-l.webp" srcset="img/lake-s.webp 640w, img/lake-l.webp 1200w" sizes="100vw" width="1200" height="675" alt="Озеро Дривяты летним днём, вид с берега усадьбы" decoding="async" fetchpriority="high">
+    <picture>
+      <source media="(max-width:700px), (max-width:1100px) and (orientation:portrait)" srcset="img/night-dark-s.webp 640w, img/night-dark-l.webp 1200w" sizes="100vw" width="1200" height="1600">
+      <img class="hero__img" src="img/lake-l.webp" srcset="img/lake-s.webp 640w, img/lake-l.webp 1200w" sizes="100vw" width="1200" height="675" alt="Озеро Дривяты летним днём, вид с берега усадьбы" decoding="async" fetchpriority="high">
+    </picture>
     <div class="hero__glint" aria-hidden="true"><i></i><i></i></div>
   </div>
   <div class="hero__body wrap">
-    <p class="hero__meta" data-hero>Агроусадьба на Браславских озёрах</p>
-    <h1 class="hero__title"><span class="ln"><span data-hero-line>Два дома</span></span> <span class="ln"><span data-hero-line>на берегу Дривят</span></span></h1>
-    <p class="hero__sub" data-hero>Свой пляж и пирс, камин и сауна. Принимаем круглый год, до Браслава 9 минут.</p>
+    <p class="hero__meta" data-hero>Агроусадьба на Браславских озёрах</p>
+    <h1 class="hero__title"><span class="ln"><span data-hero-line>Два дома</span></span> <span class="ln"><span data-hero-line>на берегу Дривят</span></span></h1>
+    <p class="hero__sub" data-hero>Свой пляж и пирс, камин и сауна. Принимаем круглый год, до Браслава 9 минут.</p>
     <div class="hero__acts" data-hero>
       <a class="btn btn--light" href="#houses">Выбрать дом</a>
-      <a class="btn btn--ghost" href="#about">Посмотреть усадьбу</a>
+      <a class="btn btn--ghost" href="#gallery">Посмотреть усадьбу</a>
     </div>
+    <p class="hero__price" data-hero><span>от 110 BYN</span> за дом в сутки</p>
   </div>
-  <p class="hero__price" data-hero><span>от 110 BYN</span> за дом в сутки</p>
-  <a class="hero__scroll" href="#about" aria-label="Листать вниз"><span></span></a>
+  <a class="hero__scroll" href="#houses" aria-label="Листать вниз"><span></span></a>
 </section>
 
 <main id="main">
-
-<!-- 2. ABOUT -->
-<section class="about" id="about">
-  <div class="wrap about__grid">
-    <div class="about__text">
-      <h2>Тишина у самой воды</h2>
-      <blockquote class="about__quote">«Никакой суеты, шума, назойливых соседей и нервных рыбаков».</blockquote>
-      <p>У нас два двухэтажных дома, у каждого свой участок в 10 соток и выход к озеру. Песчаный пляж и пирс, лодка и катамаран, мангал с дровами.</p>
-      <p>С нашего двора можем дать к столу мясо кролика, баранину и свежие яйца: куриные, утиные, перепелиные. Зимой в доме топится камин, а утром над озером стоит туман.</p>
-      <p class="about__sign">Евгений, хозяин усадьбы</p>
-    </div>
-    <figure class="about__main reveal"><img src="img/winter-l.webp" srcset="img/winter-s.webp 640w, img/winter-l.webp 1200w" sizes="(min-width:900px) 46vw, 100vw" width="1200" height="1045" alt="Дом с камином зимней ночью, в окнах свет" decoding="async" loading="lazy"></figure>
-    <figure class="about__small reveal"><img src="img/yard-l.webp" srcset="img/yard-s.webp 640w, img/yard-l.webp 1200w" sizes="(min-width:900px) 22vw, 60vw" width="1200" height="1200" alt="Лужайка с качелями и старой яблоней" decoding="async" loading="lazy"></figure>
-  </div>
-</section>
 
 <!-- 3. HOUSES -->
 <section class="houses" id="houses">
   <div class="wrap">
     <div class="sec-head">
       <h2>Выберите свой дом</h2>
-      <p class="lead">Оба в два этажа: внизу гостиная и кухня, наверху спальни. У каждого свой участок, душ, горячая вода и Wi-Fi.</p>
+      <p class="lead">Оба в два этажа: внизу гостиная и кухня, наверху спальни. У каждого свой участок, душ, горячая вода и Wi-Fi.</p>
     </div>
 
     <article class="house house--a" id="house-6">
-      <figure class="house__main reveal"><img src="img/h6-house-l.webp" srcset="img/h6-house-s.webp 640w, img/h6-house-l.webp 1200w" sizes="(min-width:900px) 52vw, 100vw" width="1200" height="1600" alt="Деревянный дом с камином и беседкой" decoding="async" loading="lazy"></figure>
+      <figure class="house__main reveal"><img src="img/h6-hammock-l.webp" srcset="img/h6-hammock-s.webp 640w, img/h6-hammock-l.webp 1200w" sizes="(min-width:900px) 52vw, 100vw" width="1200" height="1600" alt="Деревянный дом с камином, гамак на лужайке" decoding="async" loading="lazy"></figure>
       <div class="house__body">
         <p class="house__kicker">Деревянный дом</p>
-        <h3>Дом с камином</h3>
-        <p>Классический деревянный дом. Внизу гостиная с камином, обеденным столом и телевизором, кухня и душевая. Наверху две спальни. С веранды видно озеро.</p>
+        <h3>Дом с камином</h3>
+        <p>Классический деревянный дом. Внизу гостиная с камином, обеденным столом и телевизором, кухня и душевая. Наверху две спальни. Из окон видно озеро.</p>
         <dl class="specs">
-          <div><dt>Гостей</dt><dd>до 6</dd></div>
-          <div><dt>Спальни</dt><dd>2, в каждой двуспальная и односпальная кровать</dd></div>
-          <div><dt>Камин</dt><dd>в гостиной</dd></div>
-          <div><dt>Веранда</dt><dd>с видом на озеро</dd></div>
+          <div><dt>Гостей</dt><dd>до 6</dd></div>
+          <div><dt>Спальни</dt><dd>2, в каждой двуспальная и односпальная кровать</dd></div>
+          <div><dt>Камин</dt><dd>в гостиной</dd></div>
+          <div><dt>Веранда</dt><dd>есть</dd></div>
           <div><dt>Питомцы</dt><dd>нельзя</dd></div>
-          <div><dt>Цена</dt><dd class="specs__price">от 110 BYN в сутки</dd></div>
+          <div><dt>Цена</dt><dd class="specs__price">от 110 BYN в сутки</dd></div>
         </dl>
         <div class="house__acts">
           <a class="btn" href="#book" data-pick="6">Забронировать этот дом</a>
@@ -154,22 +148,22 @@
       <div class="house__strip">
         <button type="button" data-open-group="h6" data-open-name="h6-fire" aria-label="Фото: гостиная с камином"><img src="img/h6-fire-l.webp" srcset="img/h6-fire-s.webp 640w, img/h6-fire-l.webp 720w" sizes="(min-width:900px) 16vw, 33vw" width="720" height="960" alt="Гостиная с камином и диваном" decoding="async" loading="lazy"></button>
         <button type="button" data-open-group="h6" data-open-name="h6-bed1" aria-label="Фото: спальня"><img src="img/h6-bed1-l.webp" srcset="img/h6-bed1-s.webp 640w, img/h6-bed1-l.webp 1200w" sizes="(min-width:900px) 16vw, 33vw" width="1200" height="1600" alt="Спальня с видом в сад" decoding="async" loading="lazy"></button>
-        <button type="button" data-open-group="h6" data-open-name="h6-kitchen" aria-label="Фото: кухня"><img src="img/h6-kitchen-l.webp" srcset="img/h6-kitchen-s.webp 640w, img/h6-kitchen-l.webp 690w" sizes="(min-width:900px) 16vw, 33vw" width="690" height="690" alt="Кухня с холодильником" decoding="async" loading="lazy"></button>
+        <button type="button" data-open-group="h6" data-open-name="h6-cover" aria-label="Фото: дом на закате"><img src="img/h6-cover-l.webp" srcset="img/h6-cover-s.webp 640w, img/h6-cover-l.webp 920w" sizes="(min-width:900px) 16vw, 33vw" width="920" height="690" alt="Дом с камином на закате" decoding="async" loading="lazy"></button>
       </div>
     </article>
 
     <article class="house house--b" id="house-5">
       <div class="house__body">
-        <p class="house__kicker">Дом с окнами в пол</p>
-        <h3>Дом с террасой</h3>
-        <p>Светлый дом с большими окнами. Внизу гостиная с диваном и полностью оборудованная кухня, наверху две спальни. Терраса с шезлонгами выходит на лужайку.</p>
+        <p class="house__kicker">Дом с окнами в пол</p>
+        <h3>Дом с террасой</h3>
+        <p>Светлый дом с большими окнами. Внизу гостиная с диваном и полностью оборудованная кухня, наверху две спальни. Терраса с шезлонгами выходит на лужайку.</p>
         <dl class="specs">
-          <div><dt>Гостей</dt><dd>до 5</dd></div>
-          <div><dt>Спальни</dt><dd>2, плюс диван в гостиной</dd></div>
-          <div><dt>Терраса</dt><dd>с шезлонгами</dd></div>
+          <div><dt>Гостей</dt><dd>до 5</dd></div>
+          <div><dt>Спальни</dt><dd>2, плюс диван в гостиной</dd></div>
+          <div><dt>Терраса</dt><dd>с шезлонгами</dd></div>
           <div><dt>Ванная</dt><dd>душевая кабина, горячая вода</dd></div>
-          <div><dt>Питомцы</dt><dd>по договорённости</dd></div>
-          <div><dt>Цена</dt><dd class="specs__price">от 110 BYN в сутки</dd></div>
+          <div><dt>Питомцы</dt><dd>по договорённости</dd></div>
+          <div><dt>Цена</dt><dd class="specs__price">от 110 BYN в сутки</dd></div>
         </dl>
         <div class="house__acts">
           <a class="btn" href="#book" data-pick="5">Забронировать этот дом</a>
@@ -187,34 +181,35 @@
   </div>
 </section>
 
+<!-- 2. ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about__grid">
+    <div class="about__text">
+      <h2>Тишина у самой воды</h2>
+      <p class="about__lead">У нас два двухэтажных дома, у каждого свой участок в 10 соток и выход к озеру Дривяты. Без суеты и шумных соседей.</p>
+      <p>Песчаный пляж и пирс, лодка и катамаран, мангал с дровами. С нашего двора можем дать к столу мясо кролика, баранину и свежие яйца: куриные, утиные, перепелиные.</p>
+      <p>Принимаем круглый год. Зимой в доме с камином особенно хорошо.</p>
+      <p class="about__sign">Евгений, хозяин усадьбы</p>
+    </div>
+    <figure class="about__main reveal"><img src="img/winter-l.webp" srcset="img/winter-s.webp 640w, img/winter-l.webp 1200w" sizes="(min-width:900px) 46vw, 100vw" width="1200" height="1045" alt="Дом с камином зимней ночью, в окнах свет" decoding="async" loading="lazy"></figure>
+    <figure class="about__small reveal"><img src="img/yard-l.webp" srcset="img/yard-s.webp 640w, img/yard-l.webp 1200w" sizes="(min-width:900px) 22vw, 60vw" width="1200" height="1200" alt="Лужайка с качелями и старой яблоней" decoding="async" loading="lazy"></figure>
+  </div>
+</section>
+
 <!-- 4. INFO -->
 <section class="info" id="info">
   <div class="wrap info__grid">
     <div>
       <h2>Условия проживания</h2>
-      <p class="lead">Цена зависит от сезона и дня недели. Если едете надолго в межсезонье, договоримся отдельно.</p>
-    </div>
-    <div class="info__table" role="region" aria-label="Сравнение домов" tabindex="0">
-      <table>
-        <thead><tr><th scope="col"><span class="sr">Параметр</span></th><th scope="col">Дом с камином</th><th scope="col">Дом с террасой</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Гостей</th><td>до 6</td><td>до 5</td></tr>
-          <tr><th scope="row">Спальни</th><td>2</td><td>2 + диван</td></tr>
-          <tr><th scope="row">Камин</th><td>есть</td><td>нет</td></tr>
-          <tr><th scope="row">Веранда или терраса</th><td>веранда</td><td>терраса</td></tr>
-          <tr><th scope="row">Кухня</th><td>плита, холодильник, микроволновка, посуда</td><td>плита, холодильник, микроволновка, посуда</td></tr>
-          <tr><th scope="row">Питомцы</th><td>нельзя</td><td>по договорённости</td></tr>
-          <tr><th scope="row">Цена</th><td>от 110 BYN</td><td>от 110 BYN</td></tr>
-        </tbody>
-      </table>
+      <p class="lead">Цена зависит от сезона и дня недели. Если едете надолго в межсезонье, договоримся отдельно.</p>
     </div>
     <ul class="rules">
-      <li><strong>Заезд с 15:00</strong>, выезд до 12:00</li>
+      <li><strong>Заезд с 15:00</strong>, выезд до 12:00</li>
       <li><strong>Дети</strong> любого возраста</li>
-      <li><strong>Курить</strong> можно только на улице</li>
-      <li><strong>Мероприятия</strong> и шумные праздники не проводим</li>
-      <li><strong>Предоплата</strong> при бронировании, остаток при заселении</li>
-      <li><strong>Оплата картой</strong> и отчётные документы</li>
+      <li><strong>Курить</strong> можно только на улице</li>
+      <li><strong>Мероприятия</strong> и шумные праздники не проводим</li>
+      <li><strong>Предоплата</strong> онлайн, условия подтвердим вместе с датами</li>
+      <li><strong>Можно оплатить картой</strong>, даём отчётные документы</li>
     </ul>
   </div>
 </section>
@@ -226,39 +221,40 @@
       <h2>Фото усадьбы</h2>
       <div class="filters" role="group" aria-label="Показать фото">
         <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">Все</button>
-        <button type="button" class="chip" data-filter="h6" aria-pressed="false">Дом с камином</button>
-        <button type="button" class="chip" data-filter="h5" aria-pressed="false">Дом с террасой</button>
-        <button type="button" class="chip" data-filter="lake" aria-pressed="false">Озеро и участок</button>
+        <button type="button" class="chip" data-filter="h6" aria-pressed="false">Дом с камином</button>
+        <button type="button" class="chip" data-filter="h5" aria-pressed="false">Дом с террасой</button>
+        <button type="button" class="chip" data-filter="lake" aria-pressed="false">Участок и озеро</button>
       </div>
     </div>
-    <div class="masonry" id="masonry">
-      <a class="g-item" href="img/beach-l.webp" data-group="lake" data-w="1200" data-h="675" aria-label="Открыть фото: Песчаный пляж у озера"><img src="img/beach-l.webp" srcset="img/beach-s.webp 640w, img/beach-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="675" alt="Песчаный пляж у озера" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h6-cover-l.webp" data-group="h6" data-w="920" data-h="690" aria-label="Открыть фото: Дом с камином на закате, шезлонги на лужайке"><img src="img/h6-cover-l.webp" srcset="img/h6-cover-s.webp 640w, img/h6-cover-l.webp 920w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="920" height="690" alt="Дом с камином на закате, шезлонги на лужайке" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h6-fire-l.webp" data-group="h6" data-w="720" data-h="960" aria-label="Открыть фото: Гостиная с камином и диваном"><img src="img/h6-fire-l.webp" srcset="img/h6-fire-s.webp 640w, img/h6-fire-l.webp 720w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="720" height="960" alt="Гостиная с камином и диваном" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h5-living-l.webp" data-group="h5" data-w="1200" data-h="1600" aria-label="Открыть фото: Гостиная и обеденный стол у окон в пол"><img src="img/h5-living-l.webp" srcset="img/h5-living-s.webp 640w, img/h5-living-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="1600" alt="Гостиная и обеденный стол у окон в пол" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h6-bed1-l.webp" data-group="h6" data-w="1200" data-h="1600" aria-label="Открыть фото: Спальня с видом в сад"><img src="img/h6-bed1-l.webp" srcset="img/h6-bed1-s.webp 640w, img/h6-bed1-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="1600" alt="Спальня с видом в сад" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h6-bed2-l.webp" data-group="h6" data-w="1200" data-h="1600" aria-label="Открыть фото: Спальня с окном на два света"><img src="img/h6-bed2-l.webp" srcset="img/h6-bed2-s.webp 640w, img/h6-bed2-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="1600" alt="Спальня с окном на два света" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h5-cover-l.webp" data-group="h5" data-w="1200" data-h="1600" aria-label="Открыть фото: Тёмный дом с террасой"><img src="img/h5-cover-l.webp" srcset="img/h5-cover-s.webp 640w, img/h5-cover-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="1600" alt="Тёмный дом с террасой" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h6-kitchen-l.webp" data-group="h6" data-w="690" data-h="690" aria-label="Открыть фото: Кухня"><img src="img/h6-kitchen-l.webp" srcset="img/h6-kitchen-s.webp 640w, img/h6-kitchen-l.webp 690w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="690" height="690" alt="Кухня" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h6-hammock-l.webp" data-group="h6" data-w="1200" data-h="1600" aria-label="Открыть фото: Дом с гамаком на лужайке"><img src="img/h6-hammock-l.webp" srcset="img/h6-hammock-s.webp 640w, img/h6-hammock-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="1600" alt="Дом с гамаком на лужайке" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h5-stairs-l.webp" data-group="h5" data-w="1200" data-h="1600" aria-label="Открыть фото: Лестница на второй этаж и подвесное кресло"><img src="img/h5-stairs-l.webp" srcset="img/h5-stairs-s.webp 640w, img/h5-stairs-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="1600" alt="Лестница на второй этаж и подвесное кресло" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h5-veranda-l.webp" data-group="h5" data-w="1200" data-h="1200" aria-label="Открыть фото: Двери в пол и выход на террасу"><img src="img/h5-veranda-l.webp" srcset="img/h5-veranda-s.webp 640w, img/h5-veranda-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="1200" alt="Двери в пол и выход на террасу" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h5-bed1-l.webp" data-group="h5" data-w="1200" data-h="1200" aria-label="Открыть фото: Спальня в мансарде"><img src="img/h5-bed1-l.webp" srcset="img/h5-bed1-s.webp 640w, img/h5-bed1-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="1200" alt="Спальня в мансарде" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/lake-view-l.webp" data-group="lake" data-w="690" data-h="690" aria-label="Открыть фото: Вид с участка на озеро"><img src="img/lake-view-l.webp" srcset="img/lake-view-s.webp 640w, img/lake-view-l.webp 690w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="690" height="690" alt="Вид с участка на озеро" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h6-hall-l.webp" data-group="h6" data-w="690" data-h="690" aria-label="Открыть фото: Прихожая и лестница"><img src="img/h6-hall-l.webp" srcset="img/h6-hall-s.webp 640w, img/h6-hall-l.webp 690w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="690" height="690" alt="Прихожая и лестница" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h5-bed2-l.webp" data-group="h5" data-w="1200" data-h="1200" aria-label="Открыть фото: Спальня с двуспальной кроватью"><img src="img/h5-bed2-l.webp" srcset="img/h5-bed2-s.webp 640w, img/h5-bed2-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="1200" alt="Спальня с двуспальной кроватью" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h5-twin-l.webp" data-group="h5" data-w="690" data-h="690" aria-label="Открыть фото: Спальня с двумя кроватями"><img src="img/h5-twin-l.webp" srcset="img/h5-twin-s.webp 640w, img/h5-twin-l.webp 690w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="690" height="690" alt="Спальня с двумя кроватями" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h5-kitchen-l.webp" data-group="h5" data-w="690" data-h="690" aria-label="Открыть фото: Кухня"><img src="img/h5-kitchen-l.webp" srcset="img/h5-kitchen-s.webp 640w, img/h5-kitchen-l.webp 690w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="690" height="690" alt="Кухня" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h5-window-l.webp" data-group="h5" data-w="690" data-h="690" aria-label="Открыть фото: Вид из окна на озеро"><img src="img/h5-window-l.webp" srcset="img/h5-window-s.webp 640w, img/h5-window-l.webp 690w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="690" height="690" alt="Вид из окна на озеро" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h5-bath-l.webp" data-group="h5" data-w="1200" data-h="1200" aria-label="Открыть фото: Ванная с душем"><img src="img/h5-bath-l.webp" srcset="img/h5-bath-s.webp 640w, img/h5-bath-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="1200" alt="Ванная с душем" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h5-sauna-l.webp" data-group="h5" data-w="690" data-h="690" aria-label="Открыть фото: Сауна с дровяной печью"><img src="img/h5-sauna-l.webp" srcset="img/h5-sauna-s.webp 640w, img/h5-sauna-l.webp 690w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="690" height="690" alt="Сауна с дровяной печью" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h6-gazebo-l.webp" data-group="h6" data-w="518" data-h="690" aria-label="Открыть фото: Дом и беседка"><img src="img/h6-gazebo-l.webp" srcset="img/h6-gazebo-l.webp 518w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="518" height="690" alt="Дом и беседка" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h6-living-l.webp" data-group="h6" data-w="690" data-h="690" aria-label="Открыть фото: Гостиная"><img src="img/h6-living-l.webp" srcset="img/h6-living-s.webp 640w, img/h6-living-l.webp 690w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="690" height="690" alt="Гостиная" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/h5-side-l.webp" data-group="h5" data-w="518" data-h="690" aria-label="Открыть фото: Дом с террасой сбоку"><img src="img/h5-side-l.webp" srcset="img/h5-side-l.webp 518w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="518" height="690" alt="Дом с террасой сбоку" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/night-dark-l.webp" data-group="h5" data-w="1200" data-h="1600" aria-label="Открыть фото: Дом с террасой вечером"><img src="img/night-dark-l.webp" srcset="img/night-dark-s.webp 640w, img/night-dark-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="1600" alt="Дом с террасой вечером" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/night-wood-l.webp" data-group="lake" data-w="1200" data-h="709" aria-label="Открыть фото: Усадьба вечером, беседка с подсветкой"><img src="img/night-wood-l.webp" srcset="img/night-wood-s.webp 640w, img/night-wood-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="709" alt="Усадьба вечером, беседка с подсветкой" decoding="async" loading="lazy"></a>
-      <a class="g-item" href="img/yard2-l.webp" data-group="lake" data-w="1200" data-h="1200" aria-label="Открыть фото: Участок у дома"><img src="img/yard2-l.webp" srcset="img/yard2-s.webp 640w, img/yard2-l.webp 1200w" sizes="(min-width:1100px) 25vw, (min-width:700px) 33vw, 50vw" width="1200" height="1200" alt="Участок у дома" decoding="async" loading="lazy"></a>
+    <div class="pgrid" id="masonry">
+      <a class="g-item" href="img/night-dark-l.webp" data-group="h5" data-w="1200" data-h="1600" aria-label="Открыть фото: Дом с террасой вечером, свет в окнах"><img src="img/night-dark-l.webp" srcset="img/night-dark-s.webp 640w, img/night-dark-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="1600" alt="Дом с террасой вечером, свет в окнах" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/beach-l.webp" data-group="lake" data-w="1200" data-h="675" aria-label="Открыть фото: Песчаный пляж у озера"><img src="img/beach-l.webp" srcset="img/beach-s.webp 640w, img/beach-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="675" alt="Песчаный пляж у озера" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h5-living-l.webp" data-group="h5" data-w="1200" data-h="1600" aria-label="Открыть фото: Гостиная и обеденный стол у окон в пол"><img src="img/h5-living-l.webp" srcset="img/h5-living-s.webp 640w, img/h5-living-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="1600" alt="Гостиная и обеденный стол у окон в пол" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h6-fire-l.webp" data-group="h6" data-w="720" data-h="960" aria-label="Открыть фото: Гостиная с камином и диваном"><img src="img/h6-fire-l.webp" srcset="img/h6-fire-s.webp 640w, img/h6-fire-l.webp 720w" sizes="(min-width:700px) 34vw, 50vw" width="720" height="960" alt="Гостиная с камином и диваном" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h5-stairs-l.webp" data-group="h5" data-w="1200" data-h="1600" aria-label="Открыть фото: Лестница на второй этаж и подвесное кресло"><img src="img/h5-stairs-l.webp" srcset="img/h5-stairs-s.webp 640w, img/h5-stairs-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="1600" alt="Лестница на второй этаж и подвесное кресло" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h6-cover-l.webp" data-group="h6" data-w="920" data-h="690" aria-label="Открыть фото: Дом с камином на закате, шезлонги на лужайке"><img src="img/h6-cover-l.webp" srcset="img/h6-cover-s.webp 640w, img/h6-cover-l.webp 920w" sizes="(min-width:700px) 34vw, 50vw" width="920" height="690" alt="Дом с камином на закате, шезлонги на лужайке" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h5-veranda-l.webp" data-group="h5" data-w="1200" data-h="1200" aria-label="Открыть фото: Двери в пол и выход на террасу"><img src="img/h5-veranda-l.webp" srcset="img/h5-veranda-s.webp 640w, img/h5-veranda-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="1200" alt="Двери в пол и выход на террасу" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h6-bed1-l.webp" data-group="h6" data-w="1200" data-h="1600" aria-label="Открыть фото: Спальня с видом в сад"><img src="img/h6-bed1-l.webp" srcset="img/h6-bed1-s.webp 640w, img/h6-bed1-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="1600" alt="Спальня с видом в сад" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/night-wood-l.webp" data-group="h6" data-w="1200" data-h="709" aria-label="Открыть фото: Дом с камином вечером, беседка с подсветкой"><img src="img/night-wood-l.webp" srcset="img/night-wood-s.webp 640w, img/night-wood-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="709" alt="Дом с камином вечером, беседка с подсветкой" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h5-cover-l.webp" data-group="h5" data-w="1200" data-h="1600" aria-label="Открыть фото: Тёмный дом с террасой"><img src="img/h5-cover-l.webp" srcset="img/h5-cover-s.webp 640w, img/h5-cover-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="1600" alt="Тёмный дом с террасой" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h6-bed2-l.webp" data-group="h6" data-w="1200" data-h="1600" aria-label="Открыть фото: Спальня с окном на два света"><img src="img/h6-bed2-l.webp" srcset="img/h6-bed2-s.webp 640w, img/h6-bed2-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="1600" alt="Спальня с окном на два света" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h5-bed1-l.webp" data-group="h5" data-w="1200" data-h="1200" aria-label="Открыть фото: Спальня в мансарде"><img src="img/h5-bed1-l.webp" srcset="img/h5-bed1-s.webp 640w, img/h5-bed1-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="1200" alt="Спальня в мансарде" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h5-bed2-l.webp" data-group="h5" data-w="1200" data-h="1200" aria-label="Открыть фото: Спальня с двуспальной кроватью"><img src="img/h5-bed2-l.webp" srcset="img/h5-bed2-s.webp 640w, img/h5-bed2-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="1200" alt="Спальня с двуспальной кроватью" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h6-hammock-l.webp" data-group="h6" data-w="1200" data-h="1600" aria-label="Открыть фото: Дом с гамаком на лужайке"><img src="img/h6-hammock-l.webp" srcset="img/h6-hammock-s.webp 640w, img/h6-hammock-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="1600" alt="Дом с гамаком на лужайке" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h5-twin-l.webp" data-group="h5" data-w="690" data-h="690" aria-label="Открыть фото: Спальня с двумя кроватями"><img src="img/h5-twin-l.webp" srcset="img/h5-twin-s.webp 640w, img/h5-twin-l.webp 690w" sizes="(min-width:700px) 34vw, 50vw" width="690" height="690" alt="Спальня с двумя кроватями" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h5-window-l.webp" data-group="h5" data-w="690" data-h="690" aria-label="Открыть фото: Вид из окна на озеро"><img src="img/h5-window-l.webp" srcset="img/h5-window-s.webp 640w, img/h5-window-l.webp 690w" sizes="(min-width:700px) 34vw, 50vw" width="690" height="690" alt="Вид из окна на озеро" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h6-kitchen-l.webp" data-group="h6" data-w="690" data-h="690" aria-label="Открыть фото: Кухня"><img src="img/h6-kitchen-l.webp" srcset="img/h6-kitchen-s.webp 640w, img/h6-kitchen-l.webp 690w" sizes="(min-width:700px) 34vw, 50vw" width="690" height="690" alt="Кухня" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h5-kitchen-l.webp" data-group="h5" data-w="690" data-h="690" aria-label="Открыть фото: Кухня"><img src="img/h5-kitchen-l.webp" srcset="img/h5-kitchen-s.webp 640w, img/h5-kitchen-l.webp 690w" sizes="(min-width:700px) 34vw, 50vw" width="690" height="690" alt="Кухня" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h5-bath-l.webp" data-group="h5" data-w="1200" data-h="1200" aria-label="Открыть фото: Ванная с душем"><img src="img/h5-bath-l.webp" srcset="img/h5-bath-s.webp 640w, img/h5-bath-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="1200" alt="Ванная с душем" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h6-gazebo-l.webp" data-group="h6" data-w="518" data-h="690" aria-label="Открыть фото: Дом и беседка"><img src="img/h6-gazebo-l.webp" srcset="img/h6-gazebo-l.webp 518w" sizes="(min-width:700px) 34vw, 50vw" width="518" height="690" alt="Дом и беседка" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h6-living-l.webp" data-group="h6" data-w="690" data-h="690" aria-label="Открыть фото: Гостиная"><img src="img/h6-living-l.webp" srcset="img/h6-living-s.webp 640w, img/h6-living-l.webp 690w" sizes="(min-width:700px) 34vw, 50vw" width="690" height="690" alt="Гостиная" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h6-hall-l.webp" data-group="h6" data-w="690" data-h="690" aria-label="Открыть фото: Прихожая и лестница"><img src="img/h6-hall-l.webp" srcset="img/h6-hall-s.webp 640w, img/h6-hall-l.webp 690w" sizes="(min-width:700px) 34vw, 50vw" width="690" height="690" alt="Прихожая и лестница" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h5-side-l.webp" data-group="h5" data-w="518" data-h="690" aria-label="Открыть фото: Дом с террасой сбоку"><img src="img/h5-side-l.webp" srcset="img/h5-side-l.webp 518w" sizes="(min-width:700px) 34vw, 50vw" width="518" height="690" alt="Дом с террасой сбоку" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/lake-view-l.webp" data-group="lake" data-w="690" data-h="690" aria-label="Открыть фото: Вид с участка на озеро"><img src="img/lake-view-l.webp" srcset="img/lake-view-s.webp 640w, img/lake-view-l.webp 690w" sizes="(min-width:700px) 34vw, 50vw" width="690" height="690" alt="Вид с участка на озеро" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/yard2-l.webp" data-group="lake" data-w="1200" data-h="1200" aria-label="Открыть фото: Участок у дома"><img src="img/yard2-l.webp" srcset="img/yard2-s.webp 640w, img/yard2-l.webp 1200w" sizes="(min-width:700px) 34vw, 50vw" width="1200" height="1200" alt="Участок у дома" decoding="async" loading="lazy"></a>
+      <a class="g-item" href="img/h5-sauna-l.webp" data-group="lake" data-w="690" data-h="690" aria-label="Открыть фото: Сауна с дровяной печью"><img src="img/h5-sauna-l.webp" srcset="img/h5-sauna-s.webp 640w, img/h5-sauna-l.webp 690w" sizes="(min-width:700px) 34vw, 50vw" width="690" height="690" alt="Сауна с дровяной печью" decoding="async" loading="lazy"></a>
     </div>
+    <div class="gallery__more"><button type="button" class="btn btn--ghost" id="galMore">Показать все фото</button></div>
   </div>
 </section>
 
@@ -266,36 +262,36 @@
 <section class="amen" id="amenities">
   <div class="wrap amen__grid">
     <div class="amen__head">
-      <h2>Что есть в доме и у воды</h2>
-      <figure class="amen__photo reveal"><img src="img/h5-sauna-l.webp" srcset="img/h5-sauna-s.webp 640w, img/h5-sauna-l.webp 690w" sizes="(min-width:900px) 30vw, 100vw" width="690" height="690" alt="Сауна с дровяной печью" decoding="async" loading="lazy"></figure>
+      <h2>Что есть в доме и у воды</h2>
+      <figure class="amen__photo reveal"><img src="img/h5-veranda-l.webp" srcset="img/h5-veranda-s.webp 640w, img/h5-veranda-l.webp 1200w" sizes="(min-width:900px) 30vw, 100vw" width="1200" height="1200" alt="Двери в пол и выход на террасу" decoding="async" loading="lazy"></figure>
     </div>
     <div class="amen__lists">
       <div>
-        <h3>В доме</h3>
+        <h3>В доме</h3>
         <ul class="ico-list">
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Камин в доме на 6 гостей</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Кухня с посудой и приборами</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6zM5 10h14M15 7v6"/></svg>Холодильник и микроволновка</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M4 12a8 8 0 0 0 16 0M12 2v3M8 3.5l1 2.5M16 3.5l-1 2.5"/></svg>Электрочайник и плита</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.68 3 4 3.68 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M10 5 8 7M2 12h20M7 19v2M17 19v2"/></svg>Душ и горячая вода</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Камин в доме на 6 гостей</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>Кухня с посудой и приборами</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6zM5 10h14M15 7v6"/></svg>Холодильник и микроволновка</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M4 12a8 8 0 0 0 16 0M12 2v3M8 3.5l1 2.5M16 3.5l-1 2.5"/></svg>Электрочайник и плита</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.68 3 4 3.68 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M10 5 8 7M2 12h20M7 19v2M17 19v2"/></svg>Душ и горячая вода</li>
           <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0"/></svg>Wi-Fi</li>
           <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="m17 2-5 5-5-5"/></svg>Телевизор</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Сетки от насекомых на окнах</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Сетки от насекомых на окнах</li>
         </ul>
       </div>
       <div>
-        <h3>На участке и у воды</h3>
+        <h3>На участке и у воды</h3>
         <ul class="ico-list">
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>Свой пляж и пирс</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M12 10v4M12 2v3"/></svg>Лодка и катамаран</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>Свой пляж и пирс</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M19.38 20A11.6 11.6 0 0 0 21 14l-9-4-9 4c0 2.9.94 5.34 2.81 7.76M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M12 10v4M12 2v3"/></svg>Лодка и катамаран</li>
           <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6zM18 12v.5M16 17.93a9.77 9.77 0 0 1 0-11.86M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/></svg>Рыбалка</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/></svg>Сауна, за доплату</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10h16M5 10a7 7 0 0 0 14 0M7 21l2-4M17 21l-2-4M12 3v3M9 4.5 10 6M15 4.5 14 6"/></svg>Мангал, шампуры и дрова</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7M5 10v11M19 10v11M3 21h18M9 21v-6h6v6"/></svg>Беседка и большой стол</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20M5 6c0 6 3 9 7 9s7-3 7-9M4 6v15M20 6v15"/></svg>Гамаки, шезлонги, качели</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22v-7l-2-2M17 8v.8A6 6 0 0 1 13.8 20H10A6.5 6.5 0 0 1 7 8a5 5 0 0 1 10 0zM14 14l-2 2"/></svg>Лес рядом: грибы и ягоды</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>Парковка на участке</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z"/></svg>Домашние продукты по запросу</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/></svg>Сауна с дровяной печью, за доплату</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10h16M5 10a7 7 0 0 0 14 0M7 21l2-4M17 21l-2-4M12 3v3M9 4.5 10 6M15 4.5 14 6"/></svg>Мангал, шампуры и дрова</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7M5 10v11M19 10v11M3 21h18M9 21v-6h6v6"/></svg>Беседка и большой стол</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20M5 6c0 6 3 9 7 9s7-3 7-9M4 6v15M20 6v15"/></svg>Гамаки, шезлонги, качели, песочница, батут</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22v-7l-2-2M17 8v.8A6 6 0 0 1 13.8 20H10A6.5 6.5 0 0 1 7 8a5 5 0 0 1 10 0zM14 14l-2 2"/></svg>Лес рядом: грибы и ягоды</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>Парковка на участке</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z"/></svg>Домашние продукты по запросу</li>
         </ul>
       </div>
     </div>
@@ -307,18 +303,18 @@
   <div class="lake__media parallax"><img src="img/aerial-l.webp" srcset="img/aerial-s.webp 640w, img/aerial-l.webp 1200w" sizes="100vw" width="1200" height="675" alt="Остров посреди озера Дривяты, вид с высоты" decoding="async" loading="lazy"></div>
   <div class="wrap lake__in">
     <div class="lake__card">
-      <h2>Дривяты, самое большое из Браславских озёр</h2>
-      <p>Шестое по величине озеро Беларуси и центр национального парка «Браславские озёра». Северный берег подходит к Браславу, южный пологий и лесной.</p>
+      <h2>Дривяты, самое большое из Браславских озёр</h2>
+      <p>Шестое по величине озеро Беларуси и центр национального парка «Браславские озёра». Северный берег подходит к Браславу, южный пологий и лесной.</p>
       <ul class="lake__facts">
-        <li><span>почти 10 км</span> в длину, в среднем 3,7 км в ширину</li>
-        <li><span>больше 20 видов</span> рыбы: угорь, судак, лещ, сазан</li>
-        <li><span>река Друйка</span> начинается здесь, по ней идёт водный маршрут по озёрам</li>
+        <li><span>почти 10 км</span> в длину, в среднем 3,7 км в ширину</li>
+        <li><span>больше 20 видов</span> рыбы: угорь, судак, лещ, сазан</li>
+        <li><span>река Друйка</span> начинается здесь, по ней идёт водный маршрут по озёрам</li>
       </ul>
     </div>
   </div>
   <div class="wrap lake__pair">
     <figure class="reveal"><img src="img/beach-l.webp" srcset="img/beach-s.webp 640w, img/beach-l.webp 1200w" sizes="(min-width:900px) 58vw, 100vw" width="1200" height="675" alt="Песчаный пляж усадьбы у воды" decoding="async" loading="lazy"></figure>
-    <figure class="reveal"><img src="img/lake-view-l.webp" srcset="img/lake-view-s.webp 640w, img/lake-view-l.webp 690w" sizes="(min-width:900px) 34vw, 100vw" width="690" height="690" alt="Вид с участка на озеро" decoding="async" loading="lazy"></figure>
+    <figure class="reveal"><img src="img/h5-window-l.webp" srcset="img/h5-window-s.webp 640w, img/h5-window-l.webp 690w" sizes="(min-width:900px) 34vw, 100vw" width="690" height="690" alt="Вид из окна дома на озеро" decoding="async" loading="lazy"></figure>
   </div>
 </section>
 
@@ -326,17 +322,17 @@
 <section class="reviews" id="reviews">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Что пишут гости</h2>
-      <p class="lead">10 из 10 на Белкрае по шести отзывам, 4,5 на картах.</p>
+      <h2>Что пишут гости</h2>
+      <p class="lead">Отзывы гостей с Белкрая.</p>
     </div>
-    <div class="reviews__grid">
+    <div class="reviews__grid" role="region" aria-label="Отзывы гостей" tabindex="0">
       <figure class="rev rev--big">
-        <blockquote>«Домик находится рядышком с пляжем, это окончательно нас подкупило. Уютные комнаты с большими удобными кроватями и невероятно красивым видом на озёра. Для гостей мангал, шампуры и дрова, а хозяева предлагают катамаран, лодки и трансфер».</blockquote>
-        <figcaption>Виктория, компания из 6 человек, август 2017</figcaption>
+        <blockquote>«А то, что домик находится рядышком с пляжем, окончательно нас подкупило. (…) Уютные комнаты с большими удобными кроватями и невероятно красивым видом на озёра».</blockquote>
+        <figcaption>Виктория, компания из 6 человек, август 2017</figcaption>
       </figure>
-      <figure class="rev"><blockquote>«Расчищенный пляж засыпан меленьким, очень приятным на ощупь песочком».</blockquote><figcaption>Евгений и Татьяна, август 2017</figcaption></figure>
-      <figure class="rev"><blockquote>«Отдыхали неделю, и она пролетела как один день!»</blockquote><figcaption>Антонина, июнь 2018</figcaption></figure>
-      <figure class="rev"><blockquote>«Отдыхали в ноябре неделю. Замечательное красивое место, отзывчивые люди».</blockquote><figcaption>Сергей, ноябрь 2017</figcaption></figure>
+      <figure class="rev"><blockquote>«Расчищенный пляж засыпан меленьким, очень приятным на ощупь песочком».</blockquote><figcaption>Евгений и Татьяна, август 2017</figcaption></figure>
+      <figure class="rev"><blockquote>«Отдыхали неделю, и она пролетела как один день!»</blockquote><figcaption>Антонина, июнь 2018</figcaption></figure>
+      <figure class="rev"><blockquote>«Отдыхали в ноябре неделю. Замечательное красивое место, отзывчивые люди».</blockquote><figcaption>Сергей, ноябрь 2017</figcaption></figure>
       <figure class="rev"><blockquote>«Уютный деревянный дом, всё сделано руками хозяев».</blockquote><figcaption>Александр, июль 2017</figcaption></figure>
       <figure class="rev"><blockquote>«Всё по-домашнему: песочница, мангал, крытая терраса, камин, катамаран».</blockquote><figcaption>Екатерина, июль 2017</figcaption></figure>
     </div>
@@ -347,23 +343,22 @@
 <section class="road" id="road">
   <div class="wrap road__grid">
     <div>
-      <h2>Как добраться</h2>
-      <p class="lead">Время на машине по данным карт. Последний отрезок через деревню Пузыри прямо к воде.</p>
+      <h2>Как добраться</h2>
+      <p class="lead">Время на машине по данным карт. Последний отрезок через деревню Пузыри прямо к воде.</p>
       <ol class="dist" id="dist">
-        <li><span class="dist__city">Браслав</span><span class="dist__t">9 мин</span><span class="dist__km">6,6 км</span></li>
-        <li><span class="dist__city">Полоцк</span><span class="dist__t">1 ч 47 мин</span><span class="dist__km">131 км</span></li>
-        <li><span class="dist__city">Витебск</span><span class="dist__t">3 ч 08 мин</span><span class="dist__km">237 км</span></li>
-        <li><span class="dist__city">Минск</span><span class="dist__t">3 ч 17 мин</span><span class="dist__km">239 км</span></li>
+        <li><span class="dist__city">Браслав</span><span class="dist__t">9 мин</span><span class="dist__km">6,6 км</span></li>
+        <li><span class="dist__city">Полоцк</span><span class="dist__t">1 ч 47 мин</span><span class="dist__km">131 км</span></li>
+        <li><span class="dist__city">Витебск</span><span class="dist__t">3 ч 08 мин</span><span class="dist__km">237 км</span></li>
+        <li><span class="dist__city">Минск</span><span class="dist__t">3 ч 17 мин</span><span class="dist__km">239 км</span></li>
       </ol>
-      <p class="road__addr">Браславский район, деревня Пузыри, 12. Около 3 км от Злото.</p>
+      <p class="road__addr">Браславский район, деревня Пузыри, 12. Около 3 км от Злото.</p>
       <div class="road__acts">
-        <a class="btn" href="https://yandex.by/maps/?rtext=~55.62548,26.95963&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в Яндекс Картах</a>
-        <a class="link-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=55.62548,26.95963" target="_blank" rel="noopener">Открыть в Google Картах</a>
+        <a class="btn" href="https://yandex.by/maps/?rtext=~55.62548,26.95963&amp;rtt=auto" target="_blank" rel="noopener">Маршрут в Яндекс Картах</a>
+        <a class="link-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=55.62548,26.95963" target="_blank" rel="noopener">Открыть в Google Картах</a>
       </div>
     </div>
-    <div class="map" id="map">
-      <iframe title="Карта: усадьба Пузыри на озере Дривяты" data-src="https://yandex.ru/map-widget/v1/?ll=26.995%2C55.628&amp;z=12&amp;pt=26.95963%2C55.62548%2Cpm2dgl" loading="lazy" allowfullscreen></iframe>
-      <button class="map__cover" type="button" id="mapCover"><span class="map__pin" aria-hidden="true"></span><span class="map__lbl">Показать карту</span><small>Яндекс Карты загрузятся по нажатию</small></button>
+    <div class="map" id="map" data-src="https://www.openstreetmap.org/export/embed.html?bbox=26.905%2C55.598%2C27.06%2C55.655&amp;layer=mapnik&amp;marker=55.62548%2C26.95963">
+      <button class="map__cover" type="button" id="mapCover"><span class="map__pin" aria-hidden="true"></span><span class="map__lbl">Показать карту</span><small>Карта загрузится по нажатию</small></button>
     </div>
   </div>
 </section>
@@ -372,8 +367,8 @@
 <section class="book" id="book">
   <div class="wrap">
     <div class="sec-head sec-head--light">
-      <h2>Расчёт и бронь</h2>
-      <p class="lead">Выберите дом и даты, и сразу увидите сумму. Заявка придёт нам, и мы свяжемся, чтобы подтвердить даты и предоплату.</p>
+      <h2>Расчёт и бронь</h2>
+      <p class="lead">Выберите дом и даты, и сразу увидите сумму. Заявка придёт нам, и мы свяжемся, чтобы подтвердить даты и предоплату.</p>
     </div>
 
     <form class="book__grid" id="bookForm" novalidate>
@@ -381,20 +376,20 @@
         <fieldset class="step">
           <legend><span class="step__n">1</span>Дом</legend>
           <div class="pick">
-            <label class="pick__item"><input type="radio" name="house" value="6" checked><span class="pick__card"><img src="img/h6-cover-l.webp" srcset="img/h6-cover-s.webp 640w, img/h6-cover-l.webp 920w" sizes="160px" width="920" height="690" alt="Дом с камином" decoding="async" loading="lazy"><span class="pick__txt"><b>Дом с камином</b><small>до 6 гостей</small></span></span></label>
-            <label class="pick__item"><input type="radio" name="house" value="5"><span class="pick__card"><img src="img/h5-cover-l.webp" srcset="img/h5-cover-s.webp 640w, img/h5-cover-l.webp 1200w" sizes="160px" width="1200" height="1600" alt="Дом с террасой" decoding="async" loading="lazy"><span class="pick__txt"><b>Дом с террасой</b><small>до 5 гостей</small></span></span></label>
-            <label class="pick__item"><input type="radio" name="house" value="both"><span class="pick__card"><img src="img/night-wood-l.webp" srcset="img/night-wood-s.webp 640w, img/night-wood-l.webp 1200w" sizes="160px" width="1200" height="709" alt="Оба дома" decoding="async" loading="lazy"><span class="pick__txt"><b>Оба дома</b><small>до 11 гостей</small></span></span></label>
+            <label class="pick__item"><input type="radio" name="house" value="6" checked><span class="pick__card"><img src="img/h6-cover-l.webp" srcset="img/h6-cover-s.webp 640w, img/h6-cover-l.webp 920w" sizes="160px" width="920" height="690" alt="Дом с камином" decoding="async" loading="lazy"><span class="pick__txt"><b>Дом с камином</b><small>до 6 гостей</small></span></span></label>
+            <label class="pick__item"><input type="radio" name="house" value="5"><span class="pick__card"><img src="img/h5-cover-l.webp" srcset="img/h5-cover-s.webp 640w, img/h5-cover-l.webp 1200w" sizes="160px" width="1200" height="1600" alt="Дом с террасой" decoding="async" loading="lazy"><span class="pick__txt"><b>Дом с террасой</b><small>до 5 гостей</small></span></span></label>
+            <label class="pick__item"><input type="radio" name="house" value="both"><span class="pick__card"><img src="img/night-wood-l.webp" srcset="img/night-wood-s.webp 640w, img/night-wood-l.webp 1200w" sizes="160px" width="1200" height="709" alt="Оба дома" decoding="async" loading="lazy"><span class="pick__txt"><b>Оба дома</b><small>до 11 гостей</small></span></span></label>
           </div>
         </fieldset>
 
         <fieldset class="step">
-          <legend><span class="step__n">2</span>Даты и гости</legend>
+          <legend><span class="step__n">2</span>Даты и гости</legend>
           <div class="row3">
             <div class="field"><label for="from">Заезд</label><input type="date" id="from" name="from" required aria-describedby="from-err"><p class="field__err" id="from-err"></p></div>
             <div class="field"><label for="to">Выезд</label><input type="date" id="to" name="to" required aria-describedby="to-err"><p class="field__err" id="to-err"></p></div>
             <div class="field"><label for="guests">Гостей</label>
-              <div class="stepper"><button type="button" data-step="-1" aria-label="Меньше гостей">−</button><input type="number" id="guests" name="guests" min="1" max="11" value="4" inputmode="numeric" aria-describedby="guests-err"><button type="button" data-step="1" aria-label="Больше гостей">+</button></div>
-              <p class="field__err" id="guests-err"></p>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Меньше гостей">−</button><input type="number" id="guests" name="guests" min="1" max="11" step="1" value="4" inputmode="numeric" aria-describedby="guests-err"><button type="button" data-step="1" aria-label="Больше гостей">+</button></div>
+              <p class="field__err" id="guests-err"></p><button type="button" class="guest-fix" id="guestFix" hidden>Выбрать оба дома</button>
             </div>
           </div>
         </fieldset>
@@ -403,37 +398,42 @@
           <legend><span class="step__n">3</span>Дополнительно</legend>
           <div class="extras">
             <label class="tick"><input type="checkbox" name="extra" value="Сауна"><span>Сауна</span></label>
-            <label class="tick"><input type="checkbox" name="extra" value="Лодка или катамаран"><span>Лодка или катамаран</span></label>
+            <label class="tick"><input type="checkbox" name="extra" value="Лодка или катамаран"><span>Лодка или катамаран</span></label>
             <label class="tick"><input type="checkbox" name="extra" value="Домашние продукты"><span>Домашние продукты</span></label>
           </div>
-          <p class="hint">Цену дополнительных услуг скажем при подтверждении.</p>
+          <p class="hint">Цену дополнительных услуг скажем при подтверждении.</p>
         </fieldset>
 
         <fieldset class="step">
           <legend><span class="step__n">4</span>Контакты</legend>
           <div class="row2">
-            <div class="field"><label for="name">Имя</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="field__err" id="name-err"></p></div>
-            <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+375 29 123-45-67" required aria-describedby="phone-err"><p class="field__err" id="phone-err"></p></div>
+            <div class="field"><label for="name">Имя</label><input id="name" name="name" autocomplete="name" maxlength="60" required aria-describedby="name-err"><p class="field__err" id="name-err"></p></div>
+            <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="+375 29 123-45-67" required aria-describedby="phone-err"><p class="field__err" id="phone-err"></p></div>
           </div>
-          <div class="field"><span class="field__label" id="via-l">Как удобнее связаться</span>
+          <div class="field"><span class="field__label" id="via-l">Как удобнее связаться</span>
             <div class="seg" role="radiogroup" aria-labelledby="via-l">
               <label><input type="radio" name="via" value="Звонок" checked><span>Звонок</span></label>
               <label><input type="radio" name="via" value="Telegram"><span>Telegram</span></label>
               <label><input type="radio" name="via" value="Viber"><span>Viber</span></label>
             </div>
           </div>
-          <div class="field"><label for="comment">Пожелания</label><textarea id="comment" name="comment" rows="3" placeholder="Едем с ребёнком, нужна детская кроватка"></textarea></div>
+          <div class="field"><label for="comment">Пожелания</label><textarea id="comment" name="comment" rows="3" maxlength="500" placeholder="Например: приедем поздно вечером"></textarea></div>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         </fieldset>
       </div>
 
+      <div class="sumbar" id="sumbar" aria-hidden="true">
+        <span class="sumbar__total" id="sumbarTotal">от 110 BYN</span>
+        <button class="btn btn--light" type="submit" tabindex="-1">Отправить заявку</button>
+      </div>
+      <p class="sr" aria-live="polite" id="sumLive"></p>
       <aside class="sum" aria-label="Расчёт">
         <div class="sum__card">
-          <p class="sum__house" id="sumHouse">Дом с камином</p>
+          <p class="sum__house" id="sumHouse">Дом с камином</p>
           <p class="sum__dates" id="sumDates">Выберите даты</p>
           <dl class="sum__lines" id="sumLines"></dl>
-          <div class="sum__total"><span>Итого</span><strong id="sumTotal" aria-live="polite">от 110 BYN</strong></div>
-          <p class="sum__note">Точная цена зависит от сезона и дня недели, подтвердим её в ответ на заявку.</p>
+          <div class="sum__total"><span>Итого</span><strong id="sumTotal">от 110 BYN</strong></div>
+          <p class="sum__note">Точная цена зависит от сезона и дня недели, подтвердим её в ответ на заявку.</p>
           <button class="btn btn--light btn--wide" type="submit" id="submitBtn">Отправить заявку</button>
           <p class="sum__err" id="formErr" role="alert"></p>
         </div>
@@ -442,13 +442,13 @@
 
     <div class="done" id="done" hidden tabindex="-1">
       <h3>Заявка отправлена</h3>
-      <p>Мы получили её и скоро свяжемся, чтобы подтвердить даты.</p>
+      <p>Мы получили её и скоро свяжемся, чтобы подтвердить даты.</p>
       <div class="tg">
         <div class="tg__hd"><span class="tg__av">П</span>Бот «Пузыри»</div>
         <pre class="tg__msg" id="tgMsg"></pre>
         <div class="tg__kb"><span>Подтвердить</span><span>Занято</span></div>
       </div>
-      <p class="done__demo">Это демо-версия: так заявка придёт Вам в Telegram. Сейчас она никуда не отправлена.</p>
+      <p class="done__demo">Это демо-версия: так заявка придёт Вам в Telegram. Сейчас она никуда не отправлена.</p>
       <button class="link-btn link-btn--light" type="button" id="again">Отправить ещё одну заявку</button>
     </div>
   </div>
@@ -462,22 +462,22 @@
     <p class="foot__mark">Пузыри</p>
     <div class="foot__cols">
       <div><h3>Адрес</h3><p>Витебская область, Браславский район, деревня Пузыри, 12</p></div>
-      <div><h3>Связаться</h3><p><a href="tel:+375292920582">+375 29 292-05-82</a><br>Евгений, Viber и Telegram</p></div>
-      <div><h3>Мы в сети</h3><p><a href="https://www.instagram.com/evgenliniov/" target="_blank" rel="noopener">Instagram</a></p></div>
-      <div><h3>Разделы</h3><p><a href="#houses">Дома</a><br><a href="#info">Условия</a><br><a href="#book">Расчёт и бронь</a></p></div>
+      <div><h3>Связаться</h3><p><a href="tel:+375292920582">+375 29 292-05-82</a><br>Евгений, звонок или Telegram</p></div>
+      <div><h3>Мы в сети</h3><p><a href="https://www.instagram.com/evgenliniov/" target="_blank" rel="noopener">Instagram</a></p></div>
+      <div><h3>Разделы</h3><p><a href="#houses">Дома</a><br><a href="#info">Условия</a><br><a href="#book">Расчёт и бронь</a></p></div>
     </div>
-    <p class="foot__credit">Демо-версия сайта. Фото и описания: усадьба «Пузыри» на eduhub.by и belkraj.by, отзывы с belkraj.by, факты об озере из Википедии.</p>
+    <p class="foot__credit">Демо-версия сайта. Фото и описания: усадьба «Пузыри» на eduhub.by и belkraj.by, отзывы с belkraj.by, факты об озере из Википедии.</p>
   </div>
 </footer>
 
-<div class="mbar" id="mbar">
-  <a class="btn btn--small" href="#book">Рассчитать</a>
+<div class="mbar" id="mbar" inert>
+  <a class="btn btn--small" href="#book">Выбрать даты</a>
   <a class="btn btn--small btn--outline" href="tel:+375292920582">Позвонить</a>
 </div>
 
 <dialog class="lb" id="lb" aria-label="Просмотр фото">
   <figure class="lb__fig"><img id="lbImg" alt=""></figure>
-  <p class="lb__count" id="lbCount"></p>
+  <p class="lb__count" id="lbCount" aria-live="polite"></p>
   <button class="lb__btn lb__close" type="button" id="lbClose" aria-label="Закрыть">×</button>
   <button class="lb__btn lb__prev" type="button" id="lbPrev" aria-label="Предыдущее фото">‹</button>
   <button class="lb__btn lb__next" type="button" id="lbNext" aria-label="Следующее фото">›</button>
