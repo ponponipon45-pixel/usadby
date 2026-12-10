@@ -82,7 +82,7 @@ section{position:relative}
 @media (min-width:1000px){.nav__links{display:flex}.nav__burger{display:none}}
 
 .menu{position:fixed;inset:0;z-index:45;color:var(--mist);display:flex;flex-direction:column;justify-content:safe center;gap:36px;padding:96px var(--pad) 40px;overflow-y:auto;overscroll-behavior:contain;outline:none;
-  background:radial-gradient(120% 80% at 100% 0%,#2b5d7a 0%,var(--midnight) 55%,var(--deep) 100%);
+  background:var(--midnight) url(../img/doodle-night.svg) 0 0/680px 680px;
   clip-path:circle(0px at var(--cx,90%) var(--cy,36px));transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
 .menu.is-open{clip-path:circle(160% at var(--cx,90%) var(--cy,36px))}
 .menu nav a,.menu__foot{opacity:0;transform:translateY(28px);transition:opacity .5s var(--ease),transform .6s var(--ease),color .3s}
@@ -497,4 +497,13 @@ h1,h2,h3,.hero__price span,.specs__price,.lake__facts span,.sum__total strong,.s
 @media (prefers-reduced-motion:reduce){.life,.ring{display:none!important}}
 
 /* обитатели не раздвигают страницу вбок */
-.about,.amen,.info,.reviews{overflow-x:clip}
+.houses,.about,.amen,.info,.lake,.reviews,.road{overflow-x:clip}
+
+/* едва заметные рисунки озера на светлых фонах, вместо однотонной заливки */
+.houses,.about,.info,.amen,.lake,.reviews,.road{position:relative;isolation:isolate}
+.houses::before,.about::before,.info::before,.amen::before,.lake::before,.reviews::before,.road::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url(../img/doodle-mist.svg) var(--dx,0) var(--dy,0)/760px 760px}
+.info::before,.reviews::before{background-image:url(../img/doodle-sand.svg)}
+.about::before{--dx:-250px;--dy:-380px}.amen::before{--dx:-430px;--dy:-120px}.info::before{--dx:-90px;--dy:-520px}.reviews::before{--dx:-560px;--dy:-300px}.road::before{--dx:-330px;--dy:-610px}.lake::before{--dx:-150px;--dy:-200px}
+@media (max-width:700px){.houses::before,.about::before,.info::before,.amen::before,.lake::before,.reviews::before,.road::before{background-size:560px 560px}}
