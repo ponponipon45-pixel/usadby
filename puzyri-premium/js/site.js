@@ -236,8 +236,8 @@
     target = v; cancelAnimationFrame(raf);
     if (reduce || cur === v) { cur = v; paint(v); return; }
     const from = cur, t0 = performance.now();
-    const step = t => {
-      const k = Math.min(1, (t - t0) / 450), e = 1 - Math.pow(1 - k, 3);
+    const step = () => {
+      const k = Math.max(0, Math.min(1, (performance.now() - t0) / 450)), e = 1 - Math.pow(1 - k, 3);
       cur = from + (target - from) * e; paint(cur);
       if (k < 1) raf = requestAnimationFrame(step); else cur = target;
     };
