@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Между пышек: пышечная, кофе и игровая комната в Молодечно</title>
+<meta name="description" content="Пышки, корндоги и кофе на Волынца, 12Б. Приватная комната «Нарния» с PlayStation и экраном 120 дюймов. Бронь онлайн.">
+<meta name="theme-color" content="#FAF8F6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sugar:#FAF8F6; --cocoa:#2A1D17; --cocoa-2:#6B5A50; --line:#E8E0DA;
+  --glaze:#C8486C; --glaze-ink:#fff; --glaze-soft:#F7DDE4; --dough:#C98A4B;
+  --night:#15132A; --night-2:#211E3F; --night-line:#35315E; --moon:#ECEAFF; --moon-2:#A9A5D6; --screen:#8D9BFF;
+  --r:18px; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sugar);color:var(--cocoa);font:400 17px/1.6 "Golos Text",system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--glaze);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid transparent;font:600 16px/1 "Golos Text",sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background-color .25s,color .25s,border-color .25s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--glaze);color:var(--glaze-ink)}
+.btn-main:hover{background:#B33C5E}
+.btn-ghost{border-color:var(--cocoa);color:var(--cocoa);background:transparent}
+.btn-ghost:hover{background:var(--cocoa);color:var(--sugar)}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,248,246,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:800 17px/1 Unbounded,sans-serif;text-decoration:none;white-space:nowrap}
+.logo svg{flex:none}
+.xs-hide{display:none}@media (min-width:420px){.xs-hide{display:inline}}
+.nav{display:none;gap:26px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:500;color:var(--cocoa-2);transition:color .2s}
+.nav a:hover{color:var(--cocoa)}
+.top .btn{white-space:nowrap;margin-left:auto;min-height:42px;padding:0 18px;font-size:15px}
+@media (min-width:860px){.nav{display:flex}.top .btn{margin-left:8px}}
+
+/* hero */
+.hero{padding:28px 0 64px}
+.hero .wrap{display:grid;gap:34px;align-items:center}
+.hero-kicker{margin:0 0 14px;color:var(--cocoa-2);font-weight:500}
+.hero h1{font-size:clamp(44px,11vw,96px);font-weight:800;letter-spacing:-.03em}
+.hero-lead{margin:20px 0 28px;max-width:30em;font-size:18px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:30px 0 0;padding:0;list-style:none;color:var(--cocoa-2);font-size:15px}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{color:var(--dough)}
+.hero-pic{position:relative;justify-self:center;width:min(100%,380px)}
+.hero-pic img{width:100%;aspect-ratio:390/560;object-fit:cover;object-position:50% 40%;border-radius:28px}
+.tag{position:absolute;left:-14px;bottom:34px;background:var(--sugar);border:2px solid var(--cocoa);border-radius:14px;padding:10px 14px 9px;transform:rotate(-5deg);box-shadow:4px 4px 0 var(--cocoa);font-size:14px;line-height:1.25}
+.tag b{display:block;font:800 22px/1.1 Unbounded,sans-serif}
+@media (min-width:860px){.hero{padding:56px 0 96px}.hero .wrap{grid-template-columns:1.15fr .85fr;gap:56px}.hero-pic{justify-self:end}}
+
+/* sections */
+section{scroll-margin-top:70px}
+.sec{padding:72px 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 30px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(32px,6vw,52px);font-weight:800}
+.sec-head p{margin:0;color:var(--cocoa-2);max-width:34em}
+
+/* menu */
+.menu{border-top:1px solid var(--line)}
+.cols{display:grid;gap:40px}
+@media (min-width:860px){.cols{grid-template-columns:1fr 1fr;gap:64px}}
+.cols h3{font-size:19px;font-weight:700;margin-bottom:10px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.list .n{flex:1;min-width:0}
+.list small{display:block;color:var(--cocoa-2);font-size:14px;line-height:1.4}
+.list .p{font:700 16px/1 Unbounded,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.combo{display:grid;gap:0;margin-top:46px;background:var(--glaze-soft);border-radius:var(--r);overflow:hidden}
+.combo img{width:100%;height:240px;object-fit:cover;object-position:50% 55%}
+.combo-body{padding:26px 24px 28px}
+.combo-body h3{font-size:clamp(26px,4vw,34px);font-weight:800;display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.combo-body h3 span{font-size:.8em;white-space:nowrap}
+.combo-body ul{margin:16px 0 0;padding-left:20px}
+.combo-body li{margin:4px 0}
+@media (min-width:760px){.combo{grid-template-columns:320px 1fr}.combo img{height:340px}.combo-body{padding:36px 40px;align-self:center}}
+
+/* narnia */
+.narnia{background:var(--night);color:var(--moon)}
+.narnia .sec-head p{color:var(--moon-2)}
+.narnia-grid{display:grid;gap:40px}
+@media (min-width:960px){.narnia-grid{grid-template-columns:1fr 1.05fr;gap:64px;align-items:start}}
+.feat{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:14px}
+.feat li{display:flex;gap:14px;align-items:flex-start}
+.feat svg{flex:none;color:var(--screen);margin-top:2px}
+.prices{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.prices caption{text-align:left;font:700 19px/1.2 Unbounded,sans-serif;margin-bottom:12px}
+.prices th,.prices td{padding:12px 10px;border-bottom:1px solid var(--night-line);text-align:right}
+.prices th:first-child,.prices td:first-child{text-align:left;padding-left:0}
+.prices thead th{font:500 14px/1.3 "Golos Text",sans-serif;color:var(--moon-2);vertical-align:bottom}
+.prices td{font:700 17px/1 Unbounded,sans-serif}
+.prices td:first-child{font:500 16px/1 "Golos Text",sans-serif;white-space:nowrap}
+.prices td.on{color:var(--screen)}
+.prices td{transition:color .3s}
+
+.book{background:var(--night-2);border:1px solid var(--night-line);border-radius:var(--r);padding:24px 20px}
+@media (min-width:600px){.book{padding:32px}}
+.book h3{font-size:22px;margin-bottom:6px}
+.book>p{margin:0 0 22px;color:var(--moon-2);font-size:15px}
+.row{display:grid;gap:14px}
+@media (min-width:520px){.row.two{grid-template-columns:1fr 1fr}}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f label,.f legend{font-size:14px;color:var(--moon-2);font-weight:500;padding:0}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--night-line);background:var(--night);color:var(--moon);font:400 16px/1.3 "Golos Text",sans-serif;transition:border-color .2s;color-scheme:dark}
+.f textarea{min-height:76px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--screen);outline:none}
+.f .err{font-size:13px;color:#FF9DB2;min-height:0;max-height:0;overflow:hidden;transition:max-height .25s var(--ease)}
+.f.bad input,.f.bad select{border-color:#FF9DB2}
+.f.bad .err{max-height:40px}
+fieldset.f{border:0;margin:0 0 14px;padding:0;min-width:0}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg{position:relative}
+.seg input{position:absolute;left:0;top:0;width:1px;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none}
+.seg label{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1.5px solid var(--night-line);cursor:pointer;color:var(--moon);font:600 16px/1 "Golos Text",sans-serif;transition:background-color .2s,border-color .2s,color .2s}
+.seg input:checked+label{background:var(--screen);border-color:var(--screen);color:var(--night)}
+.seg input:focus-visible+label{outline:3px solid var(--moon);outline-offset:2px}
+.total{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:8px 0 18px;padding-top:16px;border-top:1px solid var(--night-line)}
+.total span{color:var(--moon-2);font-size:14px}
+.total b{white-space:nowrap;font:800 30px/1 Unbounded,sans-serif;font-variant-numeric:tabular-nums}
+.book .btn-main{width:100%}
+.note{margin:12px 0 0;font-size:13px;color:var(--moon-2);text-align:center}
+.hp{position:absolute;left:-9999px}
+
+/* find */
+.find-grid{display:grid;gap:30px}
+@media (min-width:860px){.find-grid{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
+.addr{font:700 clamp(24px,4vw,34px)/1.2 Unbounded,sans-serif;margin:0 0 8px}
+.find p{margin:0 0 6px;color:var(--cocoa-2)}
+.find .addr{color:var(--cocoa)}
+.links{display:grid;gap:12px}
+.links .btn{justify-content:space-between}
+footer{padding:28px 0 40px;border-top:1px solid var(--line);color:var(--cocoa-2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* telegram demo */
+.tg-back{position:fixed;inset:0;z-index:40;background:rgba(21,19,42,.55);opacity:0;pointer-events:none;transition:opacity .35s}
+.tg-back.on{opacity:1;pointer-events:auto}
+.tg{position:fixed;z-index:41;left:50%;bottom:0;width:min(420px,100%);transform:translate(-50%,104%);transition:transform .45s var(--ease);background:#0E1621;color:#fff;border-radius:22px 22px 0 0;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.tg.on{transform:translate(-50%,0)}
+@media (min-width:600px){.tg{bottom:50%;border-radius:22px;transform:translate(-50%,calc(50% + 40px)) ;opacity:0;transition:transform .45s var(--ease),opacity .3s}.tg.on{transform:translate(-50%,50%);opacity:1}}
+.tg-cap{margin:0;padding:12px 18px;background:#fff;color:var(--cocoa);font-size:14px;line-height:1.4}
+.tg-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#17212B}
+.tg-ava{width:38px;height:38px;border-radius:50%;background:var(--glaze);display:grid;place-items:center;font:800 14px/1 Unbounded,sans-serif}
+.tg-head b{display:block;font-size:15px}
+.tg-head small{color:#7D8B99;font-size:13px}
+.tg-x{margin-left:auto;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#AAB6C2;font-size:24px;cursor:pointer}
+.tg-x:hover{background:#22303C}
+.tg-body{padding:16px 14px 18px;background:#0E1621;min-height:200px}
+.tg-msg{background:#182533;border-radius:14px 14px 14px 4px;padding:10px 13px 8px;font-size:15px;line-height:1.5;max-width:92%;position:relative}
+.tg-msg .t{font-weight:600;margin-bottom:4px}
+.tg-msg .k{color:#7D8B99}
+.tg-msg time{display:block;text-align:right;font-size:12px;color:#6D7F8F;margin-top:2px}
+.tg-kb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;max-width:92%}
+.tg-kb button{min-height:42px;border:0;border-radius:10px;background:#1F2F3F;color:#fff;font:500 15px/1 "Golos Text",sans-serif;cursor:pointer;transition:background-color .2s,opacity .3s}
+.tg-kb button:hover{background:#2A3E52}
+.tg-kb.done button{opacity:.35;pointer-events:none}
+.sys{margin:14px auto 0;width:max-content;max-width:100%;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-size:13px;color:#C9D4DE;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s var(--ease)}
+.sys.on{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Между пышек, наверх">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="11" fill="none" stroke="#C98A4B" stroke-width="7"/><path d="M6.5 11.5a9.5 9.5 0 0 1 17 0" fill="none" stroke="#C8486C" stroke-width="4" stroke-linecap="round"/></svg>
+      Между пышек
+    </a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#menu">Меню</a><a href="#narnia">Нарния</a><a href="#find">Как найти</a>
+    </nav>
+    <a class="btn btn-main" href="#book">Бронь<span class="xs-hide"> Нарнии</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="hero-kicker">Пышечная, кафе и игровая комната в Молодечно</p>
+      <h1>Между пышек</h1>
+      <p class="hero-lead">Горячие пышки в сахарной пудре, корндоги и кофе. А за дверью «Нарния»: своя комната с PlayStation и экраном 120 дюймов.</p>
+      <div class="hero-btns">
+        <a class="btn btn-main" href="#book">Забронировать Нарнию</a>
+        <a class="btn btn-ghost" href="#menu">Смотреть меню</a>
+      </div>
+      <ul class="facts">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>ул. Волынца, 12Б</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>11:00–23:00</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Есть доставка</li>
+      </ul>
+    </div>
+    <div class="hero-pic">
+      <img src="img/coffee.webp" width="390" height="690" alt="Пышки в сахарной пудре, корндоги «Сникерс» и два капучино на столе">
+      <div class="tag">Пышка классическая<b>1 BYN</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec menu" id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Меню</h2>
+      <p>Пышки жарим на месте. Цены в белорусских рублях.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Пышки и корндоги</h3>
+        <ul class="list">
+          <li><span class="n">Пышка классическая<small>40 г, сахарная пудра</small></span><span class="p">1</span></li>
+          <li><span class="n">Пышка «Баунти»<small>45 г, сироп и кокосовая стружка</small></span><span class="p">2,5</span></li>
+          <li><span class="n">Пышка глазированная</span><span class="p">2,5</span></li>
+          <li><span class="n">Пышка маковая</span><span class="p">2,9</span></li>
+          <li><span class="n">Пышка с сыром</span><span class="p">3</span></li>
+          <li><span class="n">Пышка с сыром и ветчиной<small>50 г, подплавленный сыр</small></span><span class="p">4</span></li>
+          <li><span class="n">Корндог с сосиской</span><span class="p">6,5</span></li>
+          <li><span class="n">Корндог «Сникерс»<small>сладкая паста и арахис</small></span><span class="p">6,5</span></li>
+          <li><span class="n">Топпинг к пышкам<small>30 г, хватает на 5–7 пышек</small></span><span class="p">1,5</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Напитки</h3>
+        <ul class="list">
+          <li><span class="n">Эспрессо</span><span class="p">2,9</span></li>
+          <li><span class="n">Американо</span><span class="p">3,5</span></li>
+          <li><span class="n">Капучино</span><span class="p">5</span></li>
+          <li><span class="n">Капучино халвичный</span><span class="p">6,5</span></li>
+          <li><span class="n">Латте</span><span class="p">7</span></li>
+          <li><span class="n">Бананчино</span><span class="p">6,5</span></li>
+          <li><span class="n">Матча</span><span class="p">6</span></li>
+          <li><span class="n">Клубничная матча</span><span class="p">7,5</span></li>
+          <li><span class="n">Какао из детства</span><span class="p">4</span></li>
+          <li><span class="n">Глинтвейн</span><span class="p">7</span></li>
+          <li><span class="n">Кислородный коктейль</span><span class="p">3,5</span></li>
+          <li><span class="n">Чай</span><span class="p">2,9</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="combo">
+      <img src="img/box.webp" width="388" height="690" loading="lazy" alt="Коробка пышек в сахарной пудре">
+      <div class="combo-body">
+        <h3>Комбо «Пышмил» <span>14,5 BYN</span></h3>
+        <ul>
+          <li>пышка с ветчиной и сыром</li>
+          <li>пышка «Баунти»</li>
+          <li>две классические пышки</li>
+          <li>натуральный сок</li>
+          <li>игрушка в подарок</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec narnia" id="narnia">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Нарния</h2>
+      <p>Отдельная приватная комната только для вашей компании.</p>
+    </div>
+    <div class="narnia-grid">
+      <div>
+        <ul class="feat">
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="14" r="1" fill="currentColor"/></svg><span>PlayStation и проектор на экран 120 дюймов</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span>Настольные игры уже на месте</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Пышки, корндоги и напитки прямо к столу</span></li>
+          <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21V11h14v10M3 11h18M12 11v10M12 11c-2-4-6-4-6-1.5S10 11 12 11zm0 0c2-4 6-4 6-1.5S14 11 12 11z"/></svg><span>Есть отдельная комната для праздников</span></li>
+        </ul>
+        <table class="prices" id="prices">
+          <caption>Цены за комнату, BYN</caption>
+          <thead><tr><th scope="col">Время</th><th scope="col">Будни до 17:00</th><th scope="col">После 17:00 и выходные</th></tr></thead>
+          <tbody>
+            <tr data-h="1"><td>1 час</td><td>12</td><td>20</td></tr>
+            <tr data-h="2"><td>2 часа</td><td>24</td><td>35</td></tr>
+            <tr data-h="3"><td>3 часа</td><td>35</td><td>45</td></tr>
+            <tr data-h="5"><td>5 часов</td><td>49</td><td>59</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <form class="book" id="book" novalidate>
+        <h3>Забронировать комнату</h3>
+        <p>Заявка сразу придёт администратору, он перезвонит и подтвердит.</p>
+        <div class="row two">
+          <div class="f" id="f-date"><label for="date">Дата</label><input type="date" id="date" name="date" required><span class="err">Выберите дату не раньше сегодняшней</span></div>
+          <div class="f" id="f-time"><label for="time">Начало</label><select id="time" name="time" required></select><span class="err">Выберите время</span></div>
+        </div>
+        <fieldset class="f">
+          <legend>Сколько часов</legend>
+          <div class="seg">
+            <input type="radio" name="hours" id="h1" value="1"><label for="h1">1</label>
+            <input type="radio" name="hours" id="h2" value="2" checked><label for="h2">2</label>
+            <input type="radio" name="hours" id="h3" value="3"><label for="h3">3</label>
+            <input type="radio" name="hours" id="h5" value="5"><label for="h5">5</label>
+          </div>
+        </fieldset>
+        <div class="row two">
+          <div class="f" id="f-name"><label for="name">Имя</label><input id="name" name="name" autocomplete="given-name" required><span class="err">Напишите, как к вам обращаться</span></div>
+          <div class="f" id="f-phone"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+375 (29) 123-45-67" required><span class="err">Номер вида +375 (29) 123-45-67</span></div>
+        </div>
+        <div class="f"><label for="comment">Комментарий</label><textarea id="comment" name="comment" placeholder="Например: день рождения, будет 6 человек"></textarea></div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="total" aria-live="polite"><span id="tariff">Будни до 17:00</span><b id="sum">24 BYN</b></div>
+        <button class="btn btn-main" type="submit" id="send">Отправить заявку</button>
+        <p class="note">Тариф считается по времени начала. Итог подтвердит администратор.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sec find" id="find">
+  <div class="wrap find-grid">
+    <div>
+      <h2 class="sec-head" style="font-size:clamp(32px,6vw,52px);font-weight:800;margin-bottom:24px">Как найти</h2>
+      <p class="addr">Молодечно, ул. Волынца, 12Б</p>
+      <p>Открыто с 11:00 до 23:00</p>
+    </div>
+    <div class="links">
+      <a class="btn btn-ghost" href="https://yandex.by/maps/?text=%D0%9C%D0%BE%D0%BB%D0%BE%D0%B4%D0%B5%D1%87%D0%BD%D0%BE%2C%20%D1%83%D0%BB.%20%D0%92%D0%BE%D0%BB%D1%8B%D0%BD%D1%86%D0%B0%2C%2012%D0%91" target="_blank" rel="noopener">Открыть на карте <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="https://clck.ru/3QnhrV" target="_blank" rel="noopener">Заказать доставку <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-ghost" href="https://instagram.com/mezhdu_pyshek" target="_blank" rel="noopener">Instagram @mezhdu_pyshek <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Между пышек, Молодечно</span><span>Пышки, корндоги, кофе и «Нарния»</span></div></footer>
+
+<div class="tg-back" id="tgBack"></div>
+<div class="tg" id="tg" role="dialog" aria-modal="true" aria-labelledby="tgTitle" hidden>
+  <p class="tg-cap">Демо: так заявка придёт администратору в Telegram</p>
+  <div class="tg-head">
+    <div class="tg-ava" aria-hidden="true">МП</div>
+    <div><b id="tgTitle">Между пышек · брони</b><small>бот</small></div>
+    <button class="tg-x" id="tgClose" type="button" aria-label="Закрыть">×</button>
+  </div>
+  <div class="tg-body">
+    <div class="tg-msg" id="tgMsg"></div>
+    <div class="tg-kb" id="tgKb"><button type="button" data-a="ok">✅ Подтвердить</button><button type="button" data-a="no">✖️ Отказать</button></div>
+    <div class="sys" id="tgSys"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const BOT = '';
+  const DAY = {1:12,2:24,3:35,5:49}, EVE = {1:20,2:35,3:45,5:59};
+  const OPEN = 11, CLOSE = 23;
+  const DOW = ['вс','пн','вт','ср','чт','пт','сб'];
+  const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,'0');
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+  const top = $('top');
+  const onScroll = () => top.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  const form = $('book'), dateI = $('date'), timeS = $('time'), nameI = $('name'), phoneI = $('phone');
+  const today = new Date(); dateI.min = iso(today); dateI.value = iso(today);
+  const hours = () => +form.querySelector('[name=hours]:checked').value;
+
+  function fillTimes(){
+    const h = hours(), keep = timeS.value;
+    let first = OPEN;
+    if (dateI.value === iso(new Date())) first = Math.max(OPEN, new Date().getHours() + 1);
+    const opts = [];
+    for (let t = first; t + h <= CLOSE; t++) opts.push(`${pad(t)}:00`);
+    timeS.innerHTML = opts.length ? opts.map(o => `<option>${o}</option>`).join('') : '<option value="">Сегодня уже не успеть</option>';
+    if (opts.includes(keep)) timeS.value = keep;
+  }
+  const isEve = () => {
+    const d = new Date(dateI.value + 'T12:00:00'), wd = d.getDay();
+    return wd === 0 || wd === 6 || !timeS.value || parseInt(timeS.value) >= 17;
+  };
+  let shown = 24;
+  function update(){
+    const h = hours(), eve = isEve(), v = (eve ? EVE : DAY)[h];
+    $('tariff').textContent = eve ? 'После 17:00 и выходные' : 'Будни до 17:00';
+    document.querySelectorAll('#prices tbody tr').forEach(tr => {
+      const tds = tr.children, on = +tr.dataset.h === h;
+      tds[1].classList.toggle('on', on && !eve); tds[2].classList.toggle('on', on && eve);
+    });
+    const from = shown, t0 = performance.now(), sum = $('sum');
+    if (reduce || from === v){ sum.textContent = v + ' BYN'; shown = v; return; }
+    const step = () => {
+      const k = Math.max(0, Math.min(1, (performance.now() - t0) / 300)), e = 1 - Math.pow(1 - k, 3);
+      sum.textContent = Math.round(from + (v - from) * e) + ' BYN';
+      if (k < 1) requestAnimationFrame(step); else shown = v;
+    };
+    requestAnimationFrame(step);
+  }
+  dateI.addEventListener('change', () => { fillTimes(); update(); bad('f-date', false); });
+  timeS.addEventListener('change', update);
+  form.querySelectorAll('[name=hours]').forEach(r => r.addEventListener('change', () => { fillTimes(); update(); }));
+  fillTimes(); update();
+
+  function fmtPhone(v){
+    let d = v.replace(/\D/g,'');
+    if (d.startsWith('80')) d = '375' + d.slice(2);
+    if (!d.startsWith('375')) d = '375' + d;
+    d = d.slice(0,12);
+    const p = d.slice(3);
+    let s = '+375';
+    if (p.length) s += ' (' + p.slice(0,2);
+    if (p.length >= 2) s += ')';
+    if (p.length > 2) s += ' ' + p.slice(2,5);
+    if (p.length > 5) s += '-' + p.slice(5,7);
+    if (p.length > 7) s += '-' + p.slice(7,9);
+    return s;
+  }
+  phoneI.addEventListener('input', () => {
+    const raw = phoneI.value;
+    if (raw.replace(/\D/g,'').length === 0) { phoneI.value = ''; return; }
+    phoneI.value = fmtPhone(raw); bad('f-phone', false);
+  });
+  nameI.addEventListener('input', () => bad('f-name', false));
+  function bad(id, isBad){ $(id).classList.toggle('bad', isBad); return !isBad; }
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    let ok = bad('f-date', !dateI.value || dateI.value < iso(new Date()));
+    ok = bad('f-time', !timeS.value) && ok;
+    ok = bad('f-name', nameI.value.trim().length < 2) && ok;
+    ok = bad('f-phone', !/^\+375 \((25|29|33|44)\) \d{3}-\d{2}-\d{2}$/.test(phoneI.value)) && ok;
+    if (!ok){ const f = form.querySelector('.bad input, .bad select'); if (f) f.focus(); return; }
+    if (form.website.value) return;
+    const eve = isEve(), h = hours();
+    const data = { date: dateI.value, time: timeS.value, hours: h, sum: (eve ? EVE : DAY)[h], tariff: eve ? 'вечер/выходные' : 'будни до 17:00', name: nameI.value.trim(), phone: phoneI.value, comment: form.comment.value.trim() };
+    const btn = $('send');
+    if (BOT){
+      btn.disabled = true; btn.textContent = 'Отправляем…';
+      try { const r = await fetch(BOT + '/book', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)}); if (!r.ok) throw 0; btn.textContent = 'Заявка отправлена'; }
+      catch { btn.disabled = false; btn.textContent = 'Отправить заявку'; alert('Не получилось отправить. Напишите нам в Instagram @mezhdu_pyshek'); }
+    } else {
+      btn.textContent = 'Заявка отправлена'; btn.disabled = true;
+      setTimeout(() => { openTg(data, btn); }, reduce ? 100 : 600);
+    }
+  });
+
+  const tg = $('tg'), back = $('tgBack'), kb = $('tgKb'), sys = $('tgSys');
+  const page = [top, document.querySelector('main'), document.querySelector('footer')];
+  let opener = null, n = 17;
+  function openTg(d, from){
+    const dt = new Date(d.date + 'T12:00:00'), now = new Date();
+    const end = `${pad(parseInt(d.time) + d.hours)}:00`;
+    $('tgMsg').innerHTML =
+      `<div class="t">🎮 Бронь «Нарнии» №${++n}</div>` +
+      `<div><span class="k">Когда:</span> ${DOW[dt.getDay()]}, ${dt.getDate()} ${MONTHS[dt.getMonth()]}, ${d.time}–${end}</div>` +
+      `<div><span class="k">Часов:</span> ${d.hours}, ${d.sum} BYN (${d.tariff})</div>` +
+      `<div><span class="k">Имя:</span> ${esc(d.name)}</div>` +
+      `<div><span class="k">Телефон:</span> <u>${esc(d.phone)}</u></div>` +
+      (d.comment ? `<div><span class="k">Комментарий:</span> ${esc(d.comment)}</div>` : '') +
+      `<time>${pad(now.getHours())}:${pad(now.getMinutes())}</time>`;
+    kb.classList.remove('done'); sys.className = 'sys'; sys.textContent = '';
+    opener = from;
+    page.forEach(el => el.inert = true);
+    tg.hidden = false; back.classList.add('on');
+    requestAnimationFrame(() => requestAnimationFrame(() => tg.classList.add('on')));
+    setTimeout(() => $('tgClose').focus({preventScroll:true}), 50);
+  }
+  function closeTg(){
+    tg.classList.remove('on'); back.classList.remove('on');
+    page.forEach(el => el.inert = false);
+    setTimeout(() => { tg.hidden = true; }, reduce ? 0 : 450);
+    const b = $('send'); b.disabled = false; b.textContent = 'Отправить заявку';
+    if (opener) opener.focus({preventScroll:true});
+  }
+  kb.addEventListener('click', e => {
+    const a = e.target.closest('button')?.dataset.a; if (!a) return;
+    kb.classList.add('done');
+    sys.textContent = a === 'ok' ? 'Бронь подтверждена. Комната занята на это время' : 'Бронь отклонена. Время снова свободно';
+    requestAnimationFrame(() => sys.classList.add('on'));
+  });
+  $('tgClose').addEventListener('click', closeTg);
+  back.addEventListener('click', closeTg);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !tg.hidden) closeTg(); });
+})();
+</script>
+</body>
+</html>
