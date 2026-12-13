@@ -1,5 +1,5 @@
 'use strict';
-// Живность и движение: спил и колесо катятся от прокрутки, птицы над крышей, светлячки, лампы у брони.
+// Живность и движение: небо и сумерки, спил и колесо катятся от прокрутки, птицы над крышей, светлячки, лампы у брони.
 (() => {
 const sl = (a, b) => a + Math.random() * (b - a), spat = t => new Promise(r => setTimeout(r, t));
 
@@ -31,10 +31,15 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); z
 if (tiho.matches) return;
 
 /* ---------- что катится и качается от прокрутки ---------- */
+let geroyH = $('#geroy').offsetHeight; addEventListener('resize', () => geroyH = $('#geroy').offsetHeight);
 const kat = $$('[data-kat]').map(el => ({ el, r: el.parentElement, vpravo: el.dataset.kat === 'prav', x: null })), par = $$('[data-par]').map(el => ({ el, r: el.parentElement, k: +el.dataset.par, x: null })), kach = $$('[data-kach]').map(el => ({ el, r: el.parentElement, x: null }));
 let idet = false;
+// первый экран: небо и название чуть отстают от дома. Бронь: сумерки переходят в ночь, пока блок въезжает на экран
+const nebo = $('.nebo'), zag = $('.geroy h1'), zakat = $$('.zakat'), vech = $('#vecher'); let temno = -1;
 function kadr() {
   const h = innerHeight; let dalshe = false;
+  if (scrollY < geroyH) { const y = scrollY; nebo.style.translate = `0 ${(y * .16).toFixed(1)}px`; zag.style.translate = `0 ${(y * .24).toFixed(1)}px`; }
+  { const n = Math.min(1, Math.max(0, (h * .92 - vech.getBoundingClientRect().top) / (h * .74))), q = +(n * n * (3 - 2 * n)).toFixed(3); if (q !== temno) { temno = q; zakat.forEach(z => z.style.opacity = 1 - q); } }
   const k = o => { const q = o.r.getBoundingClientRect(); if (q.bottom < -80 || q.top > h + 80) { o.x = null; return null; } return Math.min(1, Math.max(0, (h - q.top) / (h + q.height))); };
   const tuda = (o, c) => { o.x = o.x === null ? c : o.x + (c - o.x) * .14; if (Math.abs(c - o.x) > .15) dalshe = true; else o.x = c; return o.x; };
   for (const o of kat) { const p = k(o); if (p === null) continue; // путь равен длине окружности, поэтому не скользит
@@ -48,7 +53,7 @@ addEventListener('scroll', tolk, { passive: true }); addEventListener('resize', 
 
 /* ---------- птицы над крышей ---------- */
 const geroy = $('#geroy'), stai = $('#stai'), fasad = $('#fasad'), ptica = $('#ptica');
-let vidno = true; new IntersectionObserver(([e]) => vidno = e.isIntersecting).observe(geroy);
+let vidno = true; new IntersectionObserver(([e]) => { vidno = e.isIntersecting; nebo.style.animationPlayState = vidno ? 'running' : 'paused'; }).observe(geroy);
 const ptitsaSvg = '<svg viewBox="0 0 44 40"><path class="kr2" fill="#57565a" d="M19 22C20 14 25 6 35 1C33 9 30 16 25 23Z"/><path fill="currentColor" d="M6 21.5L9.500 20C11 18.200 14 18 16 19C21 19.600 26 20.600 30 21.500L41 19.500L35 22.800L40 27L29 24.300C24 26 16 26 12 24.200C9.800 23.600 9 22.600 6 21.500Z"/><path class="kr1" fill="currentColor" d="M16 22C15 14 10 5 2 0C13 2 23 10 26 23Z"/></svg>';
 function vzmah(el) { // крылья: несколько взмахов и планирование
   const f = [[0, 1], [.1, -.55], [.2, 1], [.3, -.55], [.4, 1], [.5, -.55], [.62, .8], [.86, .62], [1, 1]].map(([offset, y]) => ({ offset, transform: `scaleY(${y})`, easing: 'ease-in-out' }));
@@ -95,13 +100,13 @@ sidit.addEventListener('click', () => spugnuli());
 
 /* ---------- светлячки у вечернего дома ---------- */
 const vecher = $('#vecher'); let noch = false; new IntersectionObserver(([e]) => noch = e.isIntersecting).observe(vecher);
-for (let i = 0; i < (innerWidth < 721 ? 7 : 13); i++) (async () => {
+for (let i = 0; i < (innerWidth < 721 ? 5 : 8); i++) (async () => {
   const s = document.createElement('i'); s.className = 'svetlyak'; vecher.append(s);
-  for (let x = sl(.04, .96), y = sl(.62, .92); ; await spat(sl(400, 3200))) {
+  for (let x = sl(.04, .96), y = sl(.62, .92); ; await spat(sl(900, 5200))) {
     if (!noch || document.hidden) { await spat(700); continue; }
     const W = vecher.clientWidth, H = vecher.clientHeight, x2 = Math.min(.97, Math.max(.03, x + sl(-.09, .09))), y2 = Math.min(.94, Math.max(.56, y + sl(-.1, .1))), xm = (x + x2) / 2 + sl(-.03, .03), ym = (y + y2) / 2 + sl(-.05, .05), p = sl(.55, 1);
     const T = (a, b, o) => ({ transform: `translate(${(a * W).toFixed(1)}px,${(b * H).toFixed(1)}px)`, opacity: o, easing: 'ease-in-out' });
-    await s.animate([T(x, y, 0), { ...T((x + xm) / 2, (y + ym) / 2, p), offset: .25 }, { ...T(xm, ym, p * .35), offset: .5 }, { ...T((xm + x2) / 2, (ym + y2) / 2, p), offset: .72 }, T(x2, y2, 0)], { duration: sl(3200, 6000) }).finished; x = x2; y = y2;
+    await s.animate([T(x, y, 0), { ...T((x + xm) / 2, (y + ym) / 2, p), offset: .25 }, { ...T(xm, ym, p * .35), offset: .5 }, { ...T((xm + x2) / 2, (ym + y2) / 2, p), offset: .72 }, T(x2, y2, 0)], { duration: sl(4200, 7600) }).finished; x = x2; y = y2;
   }
 })();
 })();

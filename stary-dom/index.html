@@ -9,12 +9,25 @@
 <meta name="theme-color" content="#393530">
 <link rel="icon" href="img/znak.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/podkova-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/d1-fasad.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="fonts.css?v=4">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="preload" href="img/s/d1-fasad.webp" as="image" type="image/webp" media="(max-width:720px)">
+<link rel="preload" href="img/d1-fasad.webp" as="image" type="image/webp" media="(min-width:721px)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Старый дом на Нарочи: два бревенчатых дома и баня">
+<meta property="og:description" content="Центр посёлка, 700 метров до озера. Фото комнат, цены по сезонам, сумма на ваши даты.">
+<meta property="og:image" content="https://ponponipon45-pixel.github.io/usadby/stary-dom/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts.css?v=5">
+<link rel="stylesheet" href="style.css?v=5">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Старый дом","description":"Два бревенчатых дома и баня в центре курортного посёлка Нарочь, 700 метров до озера","telephone":["+375296773006","+375291378095"],"address":{"@type":"PostalAddress","streetAddress":"ул. Ленинская, 32","addressLocality":"к.п. Нарочь","addressRegion":"Минская область","addressCountry":"BY"},"geo":{"@type":"GeoCoordinates","latitude":54.912977,"longitude":26.707839},"currenciesAccepted":"BYN","sameAs":["https://www.instagram.com/staryy_dom_naroch/"]}</script>
 </head>
 <body>
-<a class="skip" href="#bron">Сразу к свободным датам</a>
+<a class="skip" href="#bron">Сразу к календарю</a>
+<section class="kuki" id="kuki" aria-labelledby="kuki-z" hidden>
+  <div><h2 id="kuki-z">Ваши данные и&nbsp;куки</h2>
+  <p>Имя и&nbsp;телефон из&nbsp;заявки получат только хозяева. Для онлайн-заявки нужна одна служебная кука, она отсекает спам. Рекламы и&nbsp;счётчиков нет. Если откажетесь, сайт работает, а&nbsp;забронировать можно звонком. <a href="dannye.html#kuki">Подробнее</a></p></div>
+  <div class="kuki-kn"><button class="doska" type="button" id="kuki-da">Принять</button><button class="doska" type="button" id="kuki-net">Отказаться</button></div>
+</section>
 
 <!-- рисунки для фона -->
 <svg width="0" height="0" class="defs" aria-hidden="true">
@@ -60,9 +73,9 @@
 <header class="shapka" id="verh">
   <a class="imya" href="#verh"><img src="img/znak.svg" alt="" width="30" height="38"><span>Старый дом</span></a>
   <nav aria-label="Разделы">
-    <a href="#dom1">Дом-1</a><a href="#dom2">Дом-2</a><a href="#banya">Баня</a><a href="#ceny">Цены</a><a href="#doroga">Дорога</a>
+    <a href="#dom1">Дом-1</a><a href="#dom2">Дом-2</a><a href="#banya">Баня</a><a href="#vyhodnye">Выходные</a><a href="#ceny">Цены</a><a href="#doroga">Дорога</a>
   </nav>
-  <button class="tel" data-copy="+375296773006" type="button">+375 29 677-30-06</button>
+  <a class="tel" href="tel:+375296773006" data-copy="+375296773006">+375 29 677-30-06</a>
 </header>
 
 <main>
@@ -70,7 +83,7 @@
     <img class="nebo" src="img/d1-nebo.webp" alt="">
     <h1>Старый дом</h1>
     <div class="stai" id="stai" aria-hidden="true"></div>
-    <img class="fasad" id="fasad" src="img/d1-fasad.webp" width="2600" height="1713" alt="Старый дом: тёмные брёвна, жёлтые резные наличники, лужайка и мощёная дорожка" fetchpriority="high">
+    <picture><source media="(max-width:720px)" srcset="img/s/d1-fasad.webp"><img class="fasad" id="fasad" src="img/d1-fasad.webp" width="2600" height="1713" alt="Старый дом: тёмные брёвна, жёлтые резные наличники, лужайка и мощёная дорожка" fetchpriority="high"></picture>
     <div class="ptica" id="ptica" aria-hidden="true"></div>
     <div class="g-niz">
       <p class="g-gde">Два бревенчатых дома и&nbsp;баня в&nbsp;центре курортного посёлка Нарочь</p>
@@ -96,10 +109,10 @@
       <div class="dom-t poy">
         <h2>Дом-1, с&nbsp;жёлтыми окнами</h2>
         <p class="krupno">Тот самый старый дом: посеревшие брёвна, резные наличники и&nbsp;булыжная дорожка вдоль стены.</p>
-        <p>Всё на&nbsp;одном этаже: кухня-столовая, гостиная, две спальни, душ и&nbsp;туалет.</p>
+        <div class="komnaty" data-komnaty="dom1"></div>
         <div class="cena"><p class="cena-t" data-segodnya></p><p class="cena-p"></p></div>
         <div class="knopki">
-          <button class="doska" type="button" data-dom="Дом-1" data-banya="0">Забронировать Дом-1</button>
+          <button class="doska" type="button" data-dom="Дом-1" data-banya="0">Проверить даты Дома-1</button>
           <button class="ssylka" type="button" data-dom="Дом-1" data-banya="1">Вместе с&nbsp;баней</button>
         </div>
       </div>
@@ -113,10 +126,10 @@
       <div class="dom-t poy">
         <h2>Дом-2, сруб в&nbsp;два этажа</h2>
         <p class="krupno">Круглые брёвна снаружи и&nbsp;внутри, каменный цоколь и&nbsp;крытая веранда со&nbsp;столом.</p>
-        <p>Внизу туалет и&nbsp;одна большая комната: гостиная вместе с&nbsp;кухней. Наверху, под скатами крыши, спальни и&nbsp;ещё один умывальник.</p>
+        <div class="komnaty" data-komnaty="dom2"></div>
         <div class="cena"><p class="cena-t" data-segodnya></p><p class="cena-p"></p></div>
         <div class="knopki">
-          <button class="doska" type="button" data-dom="Дом-2" data-banya="0">Забронировать Дом-2</button>
+          <button class="doska" type="button" data-dom="Дом-2" data-banya="0">Выбрать Дом-2</button>
           <button class="ssylka" type="button" data-dom="Дом-2" data-banya="1">Вместе с&nbsp;баней</button>
         </div>
       </div>
@@ -142,28 +155,59 @@
       <div class="bn-o poy">
         <p class="krupno">Веники и&nbsp;банные простыни дадим. После парной можно окунуться в&nbsp;купель и&nbsp;посидеть у&nbsp;камина.</p>
         <p class="cena-p" data-cena-bani>Цену подскажем при брони</p>
-        <div class="knopki"><button class="doska" type="button" data-dom="Только баня" data-banya="0">Забронировать баню</button></div>
+        <div class="knopki"><button class="doska" type="button" data-dom="" data-banya="1">Добавить баню к&nbsp;дому</button><button class="ssylka" type="button" data-dom="Только баня" data-banya="0">Нужна только баня</button></div>
       </div>
     </div>
   </section>
 
   <section class="ozero" aria-labelledby="oz-z">
-    <img class="oz-fon" src="img/ozero.webp" width="2600" height="1950" loading="lazy" alt="Вороной конь под седлом на берегу озера Нарочь">
+    <picture><source media="(max-width:720px)" srcset="img/s/ozero.webp"><img class="oz-fon" src="img/ozero.webp" width="2600" height="1950" loading="lazy" alt="Вороной конь под седлом на берегу озера Нарочь"></picture>
     <h2 id="oz-z"><span>До&nbsp;озера</span> <span>верхом</span></h2>
     <img class="oz-kon" src="img/kon.webp" width="1014" height="1287" loading="lazy" alt="">
     <p class="oz-t">От&nbsp;калитки до&nbsp;воды 700&nbsp;метров. Можно дойти пешком, а&nbsp;можно договориться о&nbsp;прогулке верхом: позвоните заранее.</p>
   </section>
 
-  <section class="blok dvor" id="dvor" data-bg="#e4ead0">
+  <section class="blok vyh" id="vyhodnye" data-bg="#e4ead0">
     <div class="shir">
-      <button class="foto f-a poy" type="button" data-foto="dvor-kacheli"><img loading="lazy" src="img/dvor-kacheli.webp" width="1600" height="1200" alt="Лужайка с качелями и мангалом во дворе"></button>
-      <div class="dv-tekst poy">
-        <h2>Свой двор за&nbsp;забором</h2>
-        <p class="krupno">Лужайка, качели под деревом и&nbsp;мангал. Мясо за&nbsp;вами.</p>
+      <h2 class="poy">Выходные в&nbsp;Старом доме</h2>
+      <div class="dni poy" id="dni">
+        <article class="den-v">
+          <button class="dv-f" type="button" data-foto="dvor-kacheli"><img src="img/dvor-kacheli.webp" srcset="img/s/dvor-kacheli.webp 960w, img/dvor-kacheli.webp 1600w" sizes="(max-width:900px) 100vw, 56vw" width="1600" height="1200" loading="lazy" alt="Лужайка с качелями и мангалом во дворе"></button>
+          <div class="dv-t"><h3><button type="button" data-den>Пятница</button></h3><p>Заехали, разожгли мангал. Во&nbsp;дворе лужайка и&nbsp;качели под деревом, двор закрыт забором.</p></div>
+        </article>
+        <article class="den-v">
+          <button class="dv-f" type="button" data-foto="b-kamin"><img src="img/b-kamin.webp" srcset="img/s/b-kamin.webp 960w, img/b-kamin.webp 1280w" sizes="(max-width:900px) 100vw, 56vw" width="1280" height="960" loading="lazy" alt="Комната отдыха в бане: камин и длинный стол"></button>
+          <div class="dv-t"><h3><button type="button" data-den>Суббота</button></h3><p>Днём на&nbsp;озеро, пешком или верхом. Вечером баня: парная, купель и&nbsp;долгий разговор у&nbsp;камина.</p></div>
+        </article>
+        <article class="den-v">
+          <button class="dv-f" type="button" data-foto="d2-veranda"><img src="img/d2-veranda.webp" srcset="img/s/d2-veranda.webp 960w, img/d2-veranda.webp 1182w" sizes="(max-width:900px) 100vw, 56vw" width="1182" height="1175" loading="lazy" alt="Крытая веранда Дома-2 со столом и лавками"></button>
+          <div class="dv-t"><h3><button type="button" data-den>Воскресенье</button></h3><p>Завтрак без спешки: кухня есть в&nbsp;каждом доме, а&nbsp;у&nbsp;Дома-2 ещё и&nbsp;веранда. До&nbsp;Минска около 150&nbsp;км.</p></div>
+        </article>
+        <div class="vyh-niz">
+          <p>Две ночи: столько длится самый короткий заезд.</p>
+          <button class="doska" type="button" id="blizh">Посчитать ближайшие выходные</button>
+        </div>
       </div>
-      <button class="foto f-b poy" type="button" data-foto="d2-vezd"><img loading="lazy" src="img/d2-vezd.webp" width="1220" height="1504" alt="Мощёный въезд с воротами вдоль Дома-2"></button>
     </div>
     <svg class="koleso" data-kat="lev" aria-hidden="true"><use href="#r-koleso"/></svg>
+  </section>
+
+  <section class="blok vazhno" id="vazhno" data-bg="#eceee4">
+    <svg class="ris ris-podkova" data-kach aria-hidden="true"><use href="#r-podkova"/></svg>
+    <div class="shir">
+      <h2 class="poy">Что важно знать</h2>
+      <dl class="poy">
+        <div><dt>До&nbsp;озера</dt><dd>700 метров</dd></div>
+        <div><dt>Магазин, аптека, кафе</dt><dd>В&nbsp;пределах 500&nbsp;метров</dd></div>
+        <div><dt>Кухня</dt><dd>Своя в&nbsp;каждом доме, в&nbsp;Доме-2 ещё и&nbsp;стиральная машина</dd></div>
+        <div><dt>Мангал</dt><dd>Стоит во&nbsp;дворе, мясо за&nbsp;вами</dd></div>
+        <div><dt>Баня</dt><dd>Веники и&nbsp;банные простыни дадим</dd></div>
+        <div><dt>Въезд</dt><dd>Мощёный, через ворота</dd></div>
+        <div><dt>Срок</dt><dd>От&nbsp;двух суток</dd></div>
+        <div><dt>Гостей</dt><dd>До&nbsp;10 в&nbsp;одном доме, в&nbsp;цену входят пятеро</dd></div>
+      </dl>
+      <p class="sprosit poy">Про Wi&#8209;Fi, время заезда и&nbsp;питомцев расскажем по&nbsp;телефону: <a href="tel:+375296773006" data-copy="+375296773006">+375&nbsp;29&nbsp;677&#8209;30&#8209;06</a></p>
+    </div>
   </section>
 
   <section class="blok ceny" id="ceny" data-bg="#f3e6ba">
@@ -173,6 +217,7 @@
         <h2>Год в&nbsp;Старом доме</h2>
         <p>Цена зависит от&nbsp;времени года, а&nbsp;не&nbsp;от&nbsp;того, какой дом вы&nbsp;выбрали. Сдаём от&nbsp;двух суток.</p>
         <div class="sezony" id="sezony" role="group" aria-label="Цены по сезонам"></div>
+        <div class="knopki ceny-kn"><a class="doska" href="#bron">Посчитать сумму</a></div>
       </div>
     </div>
   </section>
@@ -180,8 +225,8 @@
   <section class="bron" id="bron">
     <svg class="lampy" id="lampy" aria-hidden="true"></svg>
     <div class="vecher" id="vecher" aria-hidden="true">
-      <div class="vd" data-v="Дом-1"><div class="vk" style="--ar:1.6875"><img src="img/vecher1.webp" alt="" loading="lazy"></div></div>
-      <div class="vd" data-v="Дом-2"><div class="vk" style="--ar:1.4975"><img src="img/vecher2.webp" alt="" loading="lazy"></div></div>
+      <div class="vd" data-v="Дом-1"><div class="vk" style="--ar:1.6875"><img src="img/vecher1.webp" alt="" loading="lazy"><img class="zakat" src="img/sumrak1.webp" alt="" loading="lazy"></div></div>
+      <div class="vd" data-v="Дом-2"><div class="vk" style="--ar:1.4975"><img src="img/vecher2.webp" alt="" loading="lazy"><img class="zakat" src="img/sumrak2.webp" alt="" loading="lazy"></div></div>
       <div class="vd vb" data-v="Баня"><div class="vk" style="--ar:1.3333"><img src="img/b-parnaya.webp" alt="" loading="lazy"></div></div>
     </div>
     <div class="br-verh shir">
@@ -215,7 +260,7 @@
           <div class="nedelya" aria-hidden="true"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
           <div class="setka-ramka" id="ramka"></div>
           <div class="legenda" aria-hidden="true">
-            <span><i class="l-sv"></i>свободно</span><span><i class="l-vb"></i>ваши даты</span><span><i class="l-zn"></i>занято</span>
+            <span><i class="l-sv"></i><span id="l-svob">свободно</span></span><span><i class="l-vb"></i>ваши даты</span><span id="l-zan"><i class="l-zn"></i>занято</span>
           </div>
           <p class="kal-slovo" id="kal-slovo" role="status"></p>
           <button type="button" class="ssylka sbros" id="sbros">Сбросить даты</button>
@@ -230,36 +275,43 @@
               <button type="button" id="plus" aria-label="Больше гостей">+</button>
             </div>
           </div>
+          <div class="chek" id="chek" aria-live="polite"><p class="itog" id="itog"></p><ul id="chek-l"></ul><p class="summa" id="summa"></p></div>
+          <div class="skl" id="bez"><div><div class="bez">
+            <h3>Заявка через сайт</h3>
+            <p id="bez-t"></p>
+            <div class="knopki"><button class="doska" type="button" id="bez-da">Принять и&nbsp;заполнить</button><a class="ssylka" href="tel:+375296773006" data-copy="+375296773006">Забронировать звонком</a></div>
+          </div></div></div>
+          <div class="skl lichnoe sprt" id="lichnoe"><div>
           <div class="pole"><label for="imya">Как вас зовут</label><input id="imya" name="imya" autocomplete="name" maxlength="60"><p class="osh" id="o-imya"></p></div>
-          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+375 29 123-45-67"><p class="osh" id="o-tel"></p></div>
+          <div class="pole"><label for="tel">Телефон</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+375"><p class="osh" id="o-tel"></p></div>
           <div class="pole"><label for="slovo">Пожелания, если есть</label><textarea id="slovo" name="slovo" rows="2" maxlength="500"></textarea></div>
           <div class="med" aria-hidden="true"><label>Не заполняйте<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="pole soglasie">
             <label class="galka"><input type="checkbox" id="soglasen"><span class="kv" aria-hidden="true"></span><span>Согласен на обработку имени и&nbsp;телефона для брони, включая передачу хозяевам через Telegram за&nbsp;границу. <a href="dannye.html" target="_blank">Подробнее о&nbsp;данных</a></span></label>
             <p class="osh" id="o-soglasen"></p>
           </div>
-          <div class="chek" id="chek" aria-live="polite"><p class="itog" id="itog"></p><ul id="chek-l"></ul><p class="summa" id="summa"></p></div>
           <button class="doska shirokaya" type="submit" id="otpravit"><span>Отправить заявку</span></button>
           <p class="melko">Это ещё не&nbsp;оплата. Хозяева перезвонят и&nbsp;подтвердят даты и&nbsp;сумму.</p>
           <p class="osh obsh" id="o-obsh" role="alert"></p>
+          </div></div>
         </div>
 
         <div class="gotovo" id="gotovo" tabindex="-1" hidden>
-          <h3>Заявка у&nbsp;хозяев</h3>
+          <h3 id="gotovo-z"></h3>
           <p id="gotovo-t"></p>
-          <button class="ssylka" type="button" id="eshe">Оформить ещё одну</button>
+          <p class="pismo" id="pismo" hidden></p>
+          <div class="knopki"><a class="doska" id="got-tg" target="_blank" rel="noopener noreferrer" hidden>Подтвердить номер в&nbsp;Telegram</a><a class="doska" id="got-sms" hidden>Отправить сообщением</a><button class="ssylka" type="button" id="got-kopiya" hidden>Скопировать текст</button><a class="ssylka" id="got-zvonok" href="tel:+375296773006" hidden>Позвонить</a><button class="ssylka" type="button" id="eshe">Оформить ещё одну</button></div>
         </div>
       </form>
     </div></div>
   </section>
 
   <section class="blok doroga" id="doroga">
-    <svg class="ris ris-podkova" data-kach aria-hidden="true"><use href="#r-podkova"/></svg>
     <div class="shir">
       <div>
         <h2>Как нас найти</h2>
         <p class="adres">Курортный посёлок Нарочь,<br>улица Ленинская, 32</p>
-        <p>От&nbsp;Минска около 150&nbsp;км.</p>
+        <p>От&nbsp;Минска около 150&nbsp;км. Автовокзал меньше чем в&nbsp;километре.</p>
         <div class="knopki">
           <a class="doska" href="https://yandex.by/maps/?rtext=~54.912977,26.707839&amp;rtt=auto" target="_blank" rel="noopener noreferrer">Проложить маршрут</a>
           <button class="ssylka" type="button" data-copy="Нарочь, ул. Ленинская, 32" data-slovo="Адрес скопирован">Скопировать адрес</button>
@@ -278,16 +330,12 @@
 <footer>
   <div class="shir">
     <p>Старый дом, Нарочь</p>
-    <p><a href="dannye.html">Как мы обращаемся с&nbsp;вашими данными</a></p>
-    <p class="chernovik">Черновик для хозяев. Занятые даты стоят для примера.</p>
+    <p><a href="dannye.html">Ваши данные</a></p>
+    <p><button class="kuki-vyb" type="button" id="kuki-vyb">Изменить выбор по&nbsp;куки</button></p>
   </div>
 </footer>
 
-<a class="doska plavaet" id="plavaet" href="#bron" aria-hidden="true" tabindex="-1">Забронировать</a>
-<section class="kuki" id="kuki" aria-label="О данных и куки" hidden>
-  <p>Рекламных куки и&nbsp;счётчиков здесь нет. Имя и&nbsp;телефон из&nbsp;заявки получат только хозяева. <a href="dannye.html">О&nbsp;данных и&nbsp;куки</a></p>
-  <button class="doska" type="button" id="kuki-ok">Понятно</button>
-</section>
+<a class="doska plavaet" id="plavaet" href="#bron" aria-hidden="true" tabindex="-1">Проверить даты</a>
 <div class="tost" id="tost" role="status" aria-live="polite"></div>
 
 <dialog class="prosmotr" id="prosmotr" aria-label="Фото">
@@ -298,8 +346,8 @@
   <button type="button" class="pr-p" id="pr-p" aria-label="Следующее фото"><svg><use href="#i-strelka"/></svg></button>
 </dialog>
 
-<script src="ceny.js?v=4" defer></script>
-<script src="app.js?v=4" defer></script>
-<script src="zhizn.js?v=4" defer></script>
+<script src="ceny.js?v=5" defer></script>
+<script src="app.js?v=5" defer></script>
+<script src="zhizn.js?v=5" defer></script>
 </body>
 </html>
