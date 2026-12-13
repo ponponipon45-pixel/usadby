@@ -2,6 +2,7 @@
 // CHERNOVIK = true: сайт никуда ничего не отправляет, занятые даты для примера.
 // raw/sborka.py сам ставит false: рабочий сайт ходит только к себе, в api/busy.php и api/book.php.
 const CHERNOVIK = true;
+document.documentElement.classList.add('js');
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const tiho = matchMedia('(prefers-reduced-motion: reduce)');
@@ -62,25 +63,23 @@ function narisovat() {
   }
   return el;
 }
-// раскраска без пересборки: так свет включается плавно
+// раскраска без пересборки: так полоса выбора появляется плавно
 function obnovit(zazhech = false) {
   const t = segodnya();
+  // первый занятый день после заезда годится для выезда: прошлые гости ещё не приехали
+  let predel = null; if (ot && !po && !tolkoBanya()) for (let x = plus(ot, MIN_NOCHEY), i = 0; i < 60; i++, x = plus(x, 1)) if (net(x)) { predel = x; break; }
   for (const b of $$('.den', setka)) {
-    const d = b.dataset.d, prosh = d < t, zan = !prosh && net(d);
-    // день, в который прошлые гости заезжают, годится для нашего выезда
-    const vyezd = zan && !tolkoBanya() && !net(plus(d, -1)) && d > t;
+    const d = b.dataset.d, prosh = d < t, zan = !prosh && net(d) && d !== predel && d !== po;
     const vnutri = ot && (po ? d >= ot && d <= po : d === ot), kray = vnutri && (d === ot || d === po);
-    const bylo = b.classList.contains('svet');
-    b.classList.toggle('prosh', prosh); b.classList.toggle('zan', zan); b.classList.toggle('vyezd', zan && vyezd && d === po);
-    b.classList.toggle('kray', !!kray); b.classList.toggle('svet', !!vnutri);
-    if (vnutri && !bylo) { b.classList.toggle('net', !zazhech); b.style.setProperty('--d', zazhech && ot ? Math.min(nochey(ot, d), 14) * 55 + 'ms' : '0s'); }
-    const shtory = $$('i', b);
-    if (zan && !shtory.length) b.append(document.createElement('i'), document.createElement('i'));
-    if (!zan) shtory.forEach(i => i.remove());
+    b.style.setProperty('--d', vnutri && zazhech && po ? Math.min(nochey(ot, d), 14) * 35 + 'ms' : '0s');
+    const kl = { prosh, zan, kray, svet: vnutri, ot: d === ot, po: d === (po || ot), pred: false };
+    for (const k in kl) b.classList.toggle(k, !!kl[k]);
     b.disabled = prosh;
-    b.setAttribute('aria-label', `${slovom(d)}, ${prosh ? 'прошло' : vnutri ? 'выбрано' : zan ? 'занято' : 'свободно'}`);
+    b.setAttribute('aria-label', `${slovom(d)}, ${prosh ? 'прошло' : d === ot ? (tolkoBanya() ? 'выбрано' : 'заезд') + ', нажмите, чтобы снять' : d === po ? 'выезд' : vnutri ? 'выбрано' : zan ? 'занято' : 'свободно'}`);
     b.setAttribute('aria-pressed', String(!!vnutri));
   }
+  $$('.den', setka).at(-1).classList.add('konec');
+  $('#sbros').classList.toggle('est', !!ot);
   $('#mesyac').textContent = `${MES[mes[1]]} ${mes[0]}`;
   const [ty, tm] = chisla(t); const now = ty * 12 + tm - 1;
   $('#nazad').disabled = mesN() <= now; $('#vpered').disabled = mesN() >= now + 12;
@@ -105,13 +104,16 @@ function listat(k) {
 $('#nazad').onclick = () => listat(-1); $('#vpered').onclick = () => listat(1);
 
 function vybrat(d) {
+  if (d === ot) { // второе нажатие на день заезда снимает выбор
+    ot = po = null; skazat(tolkoBanya() ? 'День снят. Нажмите другой, когда хотите в баню.' : 'Дата заезда снята. Нажмите новый день заезда.'); return obnovit();
+  }
   if (tolkoBanya()) {
     if (net(d)) return skazat(`Извините, ${slovom(d)} баня уже занята. Выберите другой день.`, true);
     ot = d; po = null; skazat(`Баня на ${slovom(d)}. Время согласуем по телефону.`); return obnovit(true);
   }
-  if (!ot || po || d <= ot) {
+  if (!ot || po || d < ot) {
     if (net(d)) return skazat(`Извините, ${slovom(d)} уже занято. Выберите другой день заезда.`, true);
-    ot = d; po = null; skazat(`Заезд ${slovom(d)}. Теперь нажмите день выезда.`); return obnovit(true);
+    ot = d; po = null; skazat(prosVyezd()); return obnovit(true);
   }
   for (let x = ot; x < d; x = plus(x, 1)) if (net(x)) return skazat(`Извините, ${slovom(x)} внутри этих дат уже занято. Выберите выезд не позже ${slovom(x)} или другой заезд.`, true);
   const ras = raschet(ot, d, 1, 1);
@@ -121,11 +123,18 @@ function vybrat(d) {
   if (sBaney()) t += baniaZanyata();
   skazat(t); obnovit(true);
 }
+const prosVyezd = () => `Заезд ${slovom(ot)}. Теперь нажмите день выезда. Чтобы снять дату, нажмите на неё ещё раз.`;
 function baniaZanyata() {
   const z = []; for (let x = ot; x <= po; x = plus(x, 1)) if (zanyato['Баня'].has(x)) z.push(slovom(x));
   return z.length ? ` Баня занята ${z.join(', ')}, в другие дни свободна.` : '';
 }
 ramka.addEventListener('click', e => { const b = e.target.closest('.den'); if (b && !b.disabled && !edet) vybrat(b.dataset.d); });
+// мышкой видно, какие дни войдут
+if (matchMedia('(hover:hover)').matches) {
+  const pred = d => $$('.den', setka).forEach(b => b.classList.toggle('pred', !!(d && ot && !po && !tolkoBanya() && b.dataset.d > ot && b.dataset.d <= d)));
+  ramka.addEventListener('pointerover', e => pred(e.target.closest('.den')?.dataset.d)); ramka.addEventListener('pointerleave', () => pred());
+}
+$('#sbros').onclick = () => { ot = po = null; skazat(tolkoBanya() ? 'Нажмите день, когда хотите в баню.' : 'Нажмите день заезда.'); obnovit(); };
 ramka.addEventListener('keydown', e => {
   const k = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], b = e.target.closest('.den');
   if (!k || !b) return; e.preventDefault();
@@ -140,7 +149,7 @@ function smenaDoma() {
     if (tolkoBanya() && po) { po = null; ploho = net(ot); }
     if (ploho) { ot = po = null; skazat('На эти даты уже занято. Выберите другие, пожалуйста.', true); }
     else if (tolkoBanya()) skazat(`Баня на ${slovom(ot)}. Время согласуем по телефону.`);
-    else skazat(po ? `${period(ot, po)}. Свободно.${sBaney() ? baniaZanyata() : ''}` : `Заезд ${slovom(ot)}. Теперь нажмите день выезда.`);
+    else skazat(po ? `${period(ot, po)}. Свободно.${sBaney() ? baniaZanyata() : ''}` : prosVyezd());
   } else skazat(tolkoBanya() ? 'Нажмите день, когда хотите в баню.' : 'Нажмите день заезда.');
   schet(0); obnovit();
 }
@@ -235,20 +244,13 @@ $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
   tost(ok ? b.dataset.slovo || 'Номер скопирован' : v);
 }));
 
-/* ---------- фон, плавающая кнопка, озеро ---------- */
-const bloki = $$('[data-bg]'), koleso = $('.ris-koleso'), ozero = $('.ozero'), ozKon = $('.oz-kon'), ozFon = $('.oz-fon'), ozZ = $('#oz-z'), plavaet = $('#plavaet'); let zhdet = false;
+/* ---------- цвет фона и плавающая кнопка ---------- */
+const bloki = $$('[data-bg]'), plavaet = $('#plavaet'); let zhdet = false;
 function prokrutka() {
   zhdet = false;
-  const h = innerHeight, sered = h * .55;
-  const b = bloki.findLast(x => x.getBoundingClientRect().top <= sered) || bloki[0], c = b.dataset.bg;
-  if (document.body.dataset.c !== c) { document.body.dataset.c = c; document.body.style.backgroundColor = c; document.body.style.setProperty('--fon', c); }
-  if (!tiho.matches) koleso.style.transform = `rotate(${(scrollY * .06).toFixed(1)}deg)`;
-  const oz = ozero.getBoundingClientRect();
-  if (!tiho.matches && oz.top < h && oz.bottom > 0) { // конь ближе, озеро дальше: едут с разной скоростью
-    const q = Math.min(1, Math.max(0, (h * .6 - oz.top) / (oz.height - h * .4)));
-    ozKon.style.transform = `scale(${1 + q * .13})`; ozFon.style.transform = `scale(${1 + q * .05})`; ozZ.style.transform = `translateY(${((1 - q) * 9 - 2).toFixed(2)}vh)`;
-  }
-  const f = $('#bron').getBoundingClientRect(), vnutri = $$('.progulka.idet').some(x => { const q = x.getBoundingClientRect(); return q.top < h * .5 && q.bottom > h * .7; }), vid = scrollY > h * .6 && !vnutri && !(f.top < h * .8 && f.bottom > h * .2);
+  const h = innerHeight, sered = h * .55, b = bloki.findLast(x => x.getBoundingClientRect().top <= sered) || bloki[0], c = b.dataset.bg;
+  if (document.body.dataset.c !== c) { document.body.dataset.c = c; document.body.style.backgroundColor = c; }
+  const f = $('#bron').getBoundingClientRect(), vid = scrollY > h * .6 && $('#kuki').hidden && !(f.top < h * .8 && f.bottom > h * .2);
   plavaet.classList.toggle('vidno', vid); plavaet.tabIndex = vid ? 0 : -1; plavaet.setAttribute('aria-hidden', String(!vid));
 }
 addEventListener('scroll', () => { if (!zhdet) { zhdet = true; requestAnimationFrame(prokrutka); } }, { passive: true });
@@ -256,11 +258,35 @@ addEventListener('resize', prokrutka);
 
 /* ---------- просмотр фото ---------- */
 const FOTO = {
-  dom1: { 'd1-fasad': 'Дом-1 со двора', 'd1-prihozhaya': 'Прихожая, дальше кухня', 'd1-kuhnya': 'Кухня-столовая с длинным столом', 'd1-plita': 'Кухня: плита, мойка, микроволновка', 'd1-gostinaya': 'Гостиная, вид на прихожую', 'd1-gostinaya2': 'Гостиная, вид на окна', 'd1-spalnya1': 'Спальня с тремя односпальными кроватями', 'd1-spalnya2': 'Спальня с двуспальной и односпальной кроватью', 'd1-dush': 'Душ и туалет' },
-  dom2: { 'd2-fasad': 'Дом-2 со двора', 'd2-veranda': 'Крытая веранда', 'd2-prihozhaya': 'Прихожая', 'd2-gostinaya': 'Гостиная и лестница наверх', 'd2-divan': 'Гостиная: угловой диван и телевизор', 'd2-kuhnya': 'Кухня', 'd2-koridor': 'Коридор второго этажа', 'd2-spalnya1': 'Спальня с широкой кроватью', 'd2-spalnya2': 'Спальня с двумя кроватями', 'd2-spalnya3': 'Та же спальня, небольшой диван', 'd2-mansarda': 'Спальня под скатом крыши', 'd2-mansarda2': 'Она же, вид на окно', 'd2-umyvalnik': 'Умывальник на втором этаже', 'd2-tualet': 'Туалет на первом этаже', 'd2-vezd': 'Въезд во двор', 'd2-zabor': 'Дом-2 с улицы' },
-  banya: { 'b-predbannik': 'Комната отдыха', 'b-kamin': 'Камин и стол', 'b-dver': 'Из комнаты отдыха в мойку', 'b-moyka': 'Мойка', 'b-parnaya': 'Парная с полками в три яруса' },
+  dom1: { 'd1-dom': 'Дом-1 со двора', 'd1-gostinaya2': 'Гостиная', 'd1-kuhnya': 'Кухня-столовая с длинным столом', 'd1-plita': 'Плита, мойка, микроволновка', 'd1-spalnya1': 'Спальня с тремя односпальными кроватями', 'd1-spalnya2': 'Спальня с двуспальной и односпальной кроватью', 'd1-gostinaya': 'Гостиная, вид на прихожую', 'd1-prihozhaya': 'Прихожая, дальше кухня', 'd1-dush': 'Душ и туалет' },
+  dom2: { 'd2-dom': 'Дом-2 со двора', 'd2-divan': 'Гостиная с угловым диваном', 'd2-kuhnya': 'Кухня и большой стол', 'd2-gostinaya': 'Гостиная и лестница наверх', 'd2-spalnya1': 'Спальня с широкой кроватью', 'd2-spalnya2': 'Спальня с двумя кроватями', 'd2-mansarda': 'Спальня под скатом крыши', 'd2-veranda': 'Крытая веранда', 'd2-prihozhaya': 'Прихожая', 'd2-koridor': 'Коридор второго этажа', 'd2-spalnya3': 'Та же спальня, небольшой диван', 'd2-mansarda2': 'Она же, вид на окно', 'd2-umyvalnik': 'Умывальник на втором этаже', 'd2-tualet': 'Туалет на первом этаже', 'd2-vezd': 'Въезд во двор', 'd2-zabor': 'Дом-2 с улицы' },
+  banya: { 'b-kamin': 'Комната отдыха с камином', 'b-predbannik': 'Стол у окон', 'b-moyka': 'Мойка', 'b-dver': 'Из комнаты отдыха в мойку', 'b-parnaya': 'Парная с полками в три яруса' },
   dvor: { 'dvor-kacheli': 'Качели и мангал во дворе', 'd2-vezd': 'Въезд во двор' },
 };
+/* ---------- галереи ---------- */
+const V_GALEREE = { dom1: 7, dom2: 7, banya: 3 }; // столько первых фото в ленте, остальные в просмотре
+$$('[data-gal]').forEach(g => {
+  const k = g.dataset.gal, vse = Object.entries(FOTO[k]), f = vse.slice(0, V_GALEREE[k]);
+  g.innerHTML = `<div class="kadr"><div class="lenta">${f.map(([n, t], i) => `<button type="button" aria-label="Открыть крупно: ${t}"${i ? ' tabindex="-1"' : ''}><img src="img/${n}.webp" alt="${t}" width="1600" height="1200" loading="lazy" decoding="async" draggable="false"></button>`).join('')}</div><div class="strelki"><button type="button" aria-label="Предыдущее фото"><svg><use href="#i-strelka"/></svg></button><button type="button" aria-label="Следующее фото"><svg><use href="#i-strelka"/></svg></button></div></div>`
+    + `<p class="gal-p"><span></span><span></span></p><div class="mini" role="group" aria-label="Выбрать фото">${f.map(([n, t]) => `<button type="button" aria-label="${t}"><img src="img/m/${n}.webp" alt="" width="264" height="198" loading="lazy"></button>`).join('')}<button type="button" class="vse">Все ${mnogo(vse.length, 'фото', 'фото', 'фото')}</button></div>`;
+  const l = $('.lenta', g), kn = $$('.lenta button', g), mini = $('.mini', g), mk = $$('button:not(.vse)', mini), [nz, vp] = $$('.strelki button', g), [p1, p2] = $$('.gal-p span', g);
+  let i = -1, trogal = false, tP;
+  const na = n => l.scrollTo({ left: n * l.clientWidth, behavior: tiho.matches ? 'auto' : 'smooth' });
+  const stalo = n => {
+    if (n === i || !f[n]) return; const pervyy = i < 0; i = n;
+    mk.forEach((b, j) => b.setAttribute('aria-current', String(j === n))); kn.forEach((b, j) => b.tabIndex = j === n ? 0 : -1); nz.disabled = !n; vp.disabled = n === f.length - 1;
+    p1.classList.add('smena'); clearTimeout(tP); tP = setTimeout(() => { p1.textContent = f[n][1]; p1.classList.remove('smena'); }, pervyy ? 0 : 170); p2.textContent = `${n + 1} из ${f.length}`;
+    if (!pervyy) mini.scrollTo({ left: mk[n].offsetLeft - mini.offsetLeft - mini.clientWidth / 2 + mk[n].offsetWidth / 2, behavior: tiho.matches ? 'auto' : 'smooth' });
+  };
+  l.addEventListener('scroll', () => stalo(Math.round(l.scrollLeft / l.clientWidth)), { passive: true });
+  for (const s of ['pointerdown', 'wheel', 'touchstart', 'keydown']) g.addEventListener(s, () => trogal = true, { passive: true });
+  nz.onclick = () => na(i - 1); vp.onclick = () => na(i + 1); mk.forEach((b, j) => b.onclick = () => na(j));
+  kn.forEach((b, j) => b.onclick = () => otkrytFoto(f[j][0])); $('.vse', g).onclick = () => otkrytFoto(f[i][0]);
+  addEventListener('resize', () => l.scrollTo({ left: i * l.clientWidth, behavior: 'instant' })); stalo(0);
+  // один раз сама перелистывает на второе фото: видно, что её можно листать
+  if (!tiho.matches) { const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; o.disconnect(); setTimeout(() => { if (!trogal && !i) na(1); }, 1500); }, { threshold: .75 }); o.observe($('.kadr', g)); }
+});
+
 const pr = $('#prosmotr'), prImg = $('#pr-img'); let nabor = [], fi = 0, fOt;
 const stavit = () => { const [n, t] = nabor[fi]; prImg.src = `img/${n}.webp`; prImg.alt = t; $('#pr-t').textContent = `${t}. ${fi + 1} из ${nabor.length}`; };
 const pokaz = k => { fi = (fi + k + nabor.length) % nabor.length; prImg.classList.add('smena'); setTimeout(async () => { stavit(); try { await prImg.decode(); } catch { } prImg.classList.remove('smena'); }, tiho.matches ? 0 : 200); };
@@ -296,25 +322,30 @@ function svet() {
 const CVET = { nesezon: '#a9bcc0', sezon: '#e8b42f', prazdnik: '#b4472f', ng: '#24503f' };
 let vybS = sezonDnya(segodnya());
 const cenaS = k => k === 'ng' ? CENY.ng : CENY[k][0];
-const proS = k => k === 'ng' ? `За дом за двое суток, до ${MAKS} гостей.` : `За дом за сутки, до ${BAZA} гостей. С шестого доплата ${CENY[k][1]} BYN за человека${k === 'nesezon' ? '' : ' в сутки'}.`.replace(' в сутки', '');
-{ // рисуем один раз
-  const C = 250, ug = (m, d) => (Date.UTC(2025, m - 1, d) - Date.UTC(2025, 0, 1)) / 864e5 / 365 * 360, tk = (a, r) => { const x = (a - 90) * Math.PI / 180; return [C + r * Math.cos(x), C + r * Math.sin(x)].map(v => v.toFixed(1)).join(' '); };
-  const dolya = (k, a, b) => `<path class="dolya" data-s="${k}" fill="${CVET[k]}" d="M${tk(a, 96)}L${tk(a, 198)}A198 198 0 ${b - a > 180 ? 1 : 0} 1 ${tk(b, 198)}L${tk(b, 96)}A96 96 0 ${b - a > 180 ? 1 : 0} 0 ${tk(a, 96)}Z"/>`;
-  const volna = (r, a, f) => { let d = ''; for (let i = 0; i <= 72; i++) { const u = i * 5, q = r + a * Math.sin(u * Math.PI / 180 * 3 + f) + a * .6 * Math.sin(u * Math.PI / 180 * 7 + f * 2); d += (i ? 'L' : 'M') + tk(u, q); } return d + 'Z'; };
-  const kolca = [108, 121, 131, 146, 156, 172, 184].map((r, i) => `<path d="${volna(r, 1.6, i * 1.7)}"/>`).join('');
-  const mes = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'].map((m, i) => { const [x, y] = tk(ug(i + 1, 15), 229).split(' '); return `<text x="${x}" y="${+y + 6}" font-size="17">${m}</text>`; }).join('');
-  const t = chisla(segodnya()), a = ug(t[1], t[2]), [tx, ty] = tk(a, 206).split(' ');
-  $('#god').innerHTML = `<svg viewBox="0 0 500 500" role="img" aria-label="Год по сезонам на срезе бревна"><path d="${volna(207, 2.4, 1)}" fill="#5b4632"/><path d="${volna(199, 1, 1)}" fill="#ecdcae"/>${dolya('nesezon', ug(1, 8), ug(5, 1))}${dolya('sezon', ug(5, 1), ug(10, 1))}${dolya('nesezon', ug(10, 1), ug(12, 31))}${dolya('prazdnik', 1.2, ug(1, 8))}${dolya('ng', -3.2, 1.2)}<g fill="none" stroke="#5b4632" stroke-width="1.5" opacity=".34" pointer-events="none">${kolca}<path d="M${tk(212, 100)}L${tk(214, 196)}M${tk(77, 98)}L${tk(76, 160)}"/></g><circle cx="250" cy="250" r="95" fill="#f7ecca"/>${mes}<text class="g-c" x="250" y="258"></text><text class="g-t" x="250" y="288"></text><circle cx="${tx}" cy="${ty}" r="9" fill="#26231f" stroke="#fff" stroke-width="3"><title>Сегодня</title></circle></svg>`;
-  $('#sezony').innerHTML = Object.entries(SEZONY).map(([k, v]) => `<button type="button" data-s="${k}"><i style="background:${CVET[k]}"></i><span><b>${v.imya}</b><br><small>${v.kogda}</small></span><span class="sz-c"></span><span class="sz-p"><span></span></span></button>`).join('');
+const naChel = k => Math.round(k === 'ng' ? CENY.ng / MAKS / 2 : CENY[k][0] / BAZA);
+const proS = k => k === 'ng' ? `За дом за двое суток, до ${MAKS} гостей. Вдесятером по ${naChel(k)} BYN с человека за сутки.` : `За дом за сутки, до ${BAZA} гостей. Впятером по ${naChel(k)} BYN с человека. С шестого гостя доплата ${CENY[k][1]} BYN.`;
+{ // рисуем один раз: ровные кольца, доли стоят встык
+  const C = 250, ug = (m, d) => (Date.UTC(2025, m - 1, d) - Date.UTC(2025, 0, 1)) / 864e5 / 365 * 360, tk = (a, r) => { const x = (a - 90) * Math.PI / 180; return [C + r * Math.cos(x), C + r * Math.sin(x)].map(v => v.toFixed(2)).join(' '); };
+  const dolya = (k, a, b) => `<path class="dolya" data-s="${k}" fill="${CVET[k]}" d="M${tk(a, 98)}L${tk(a, 197)}A197 197 0 ${b - a > 180 ? 1 : 0} 1 ${tk(b, 197)}L${tk(b, 98)}A98 98 0 ${b - a > 180 ? 1 : 0} 0 ${tk(a, 98)}Z"/>`;
+  const kr = (r, w, c, o = 1) => `<circle cx="250" cy="250" r="${r}" fill="none" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`;
+  const grani = [-2, 2, 9, ug(5, 1), ug(10, 1)].map(a => `<path d="M${tk(a, 98)}L${tk(a, 197)}"/>`).join('');
+  const mes = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'].map((m, i) => { const u = (ug(i + 1, 15) - 90) * Math.PI / 180, x = (C + 242 * Math.cos(u)).toFixed(1), y = (C + 231 * Math.sin(u)).toFixed(1); return `<text class="mz" data-m="${i + 1}" x="${x}" y="${+y + 6}" font-size="17">${m}</text>`; }).join('');
+  const t = chisla(segodnya()), [tx, ty] = tk(ug(t[1], t[2]), 206).split(' ');
+  // Новый год и праздники на круге чуть шире настоящих, иначе их не видно и не нажать
+  $('#god').innerHTML = `<svg viewBox="0 0 500 500" role="img" aria-label="Год по сезонам на срезе бревна">${dolya('nesezon', 9, ug(5, 1))}${dolya('sezon', ug(5, 1), ug(10, 1))}${dolya('nesezon', ug(10, 1), 358)}${dolya('prazdnik', 2, 9)}${dolya('ng', -2, 2)}<g pointer-events="none">${[112, 125, 136, 151, 163, 179].map((r, i) => kr(r, i % 2 ? 1 : 1.6, '#4d3a29', .2)).join('')}<g stroke="#f3e6ba" stroke-width="3">${grani}</g>${kr(206, 14, '#6d4b2a')}${kr(211.5, 3, '#4d3a29')}</g><circle cx="250" cy="250" r="97" fill="#fbf1d2"/>${mes}<text class="g-c" x="250" y="258"></text><text class="g-t" x="250" y="288"></text><circle cx="${tx}" cy="${ty}" r="8.5" fill="#fffdf4" stroke="#26231f" stroke-width="4"><title>Сегодня</title></circle></svg>`;
+  $('#sezony').innerHTML = Object.entries(SEZONY).map(([k, v]) => `<button type="button" data-s="${k}"><i style="background:${CVET[k]}"></i><span><b>${v.imya}</b><br><small>${v.kogda}</small></span><span class="sz-c"></span><span class="sz-p"></span></button>`).join('');
   $$('.ceny [data-s]').forEach(e => e.addEventListener('click', () => { vybS = e.dataset.s; ceny(); }));
 }
 let tG; function ceny() {
-  $$('#sezony button').forEach(b => { const k = b.dataset.s; $('.sz-c', b).textContent = rub(cenaS(k)); $('.sz-p>span', b).textContent = proS(k); b.setAttribute('aria-pressed', String(k === vybS)); });
+  $$('#sezony button').forEach(b => { const k = b.dataset.s; $('.sz-c', b).textContent = rub(cenaS(k)); $('.sz-p', b).textContent = proS(k); b.setAttribute('aria-pressed', String(k === vybS)); });
   $$('.dolya').forEach(d => d.classList.toggle('vyb', d.dataset.s === vybS));
+  const VM = { nesezon: [10, 11, 12, 1, 2, 3, 4], sezon: [5, 6, 7, 8, 9], prazdnik: [1], ng: [12, 1] }[vybS]; $$('.mz').forEach(m => m.classList.toggle('vyb', VM.includes(+m.dataset.m)));
   const a = $('.g-c'), b = $('.g-t'), nov = String(cenaS(vybS)); clearTimeout(tG); [a, b].forEach(x => x.classList.add('smena'));
   tG = setTimeout(() => { a.textContent = nov; b.textContent = vybS === 'ng' ? 'BYN за двое суток' : 'BYN за сутки'; [a, b].forEach(x => x.classList.remove('smena')); }, a.textContent ? 240 : 0);
   const s = sezonDnya(segodnya());
-  $$('[data-segodnya]').forEach(e => { e.textContent = s === 'ng' ? `${rub(CENY.ng)} за Новый год` : `${rub(CENY[s][0])} за сутки`; e.nextElementSibling.textContent = `${s === 'ng' ? '' : `Сейчас ${SEZON_SLOVO[s]}. `}${proS(s)} От двух суток.`; });
+  $$('[data-segodnya]').forEach(e => { e.textContent = s === 'ng' ? `${rub(CENY.ng)} за Новый год` : `${rub(CENY[s][0])} за сутки`; e.nextElementSibling.textContent = proS(s); });
+  const desh = ['nesezon', 'sezon', 'prazdnik'].reduce((a, k) => CENY[k][0] < CENY[a][0] ? k : a);
+  $('[data-s-cheloveka]').textContent = naChel(desh); $('[data-uslovie]').textContent = `Если едете впятером${desh === 'nesezon' ? ' не в сезон' : ''}. Дом целиком от ${rub(CENY[desh][0])}, сдаём от двух суток.`;
   $('[data-cena-bani]').textContent = CENY.banya ? rub(CENY.banya) : 'Цену подскажем при брони';
 }
 
@@ -325,5 +356,9 @@ document.addEventListener('visibilitychange', () => {
   if (CHERNOVIK || document.hidden || Date.now() - obnovleno < 60e3) return;
   obnovleno = Date.now(); zagruzit().then(() => ot ? smenaDoma() : obnovit()).catch(() => { });
 });
+// сообщение о данных: запоминаем только то, что его прочли
+{ const k = $('#kuki'), g = $('.g-niz'); let bylo = false; try { bylo = localStorage.getItem('sd-prochli') === '1'; } catch { }
+  if (!bylo) { k.hidden = false; setTimeout(() => { k.classList.add('vidno'); const z = innerHeight - g.parentElement.getBoundingClientRect().bottom; if (scrollY < 50) g.style.transform = `translateY(${-Math.max(0, k.offsetHeight + 22 - Math.max(0, z))}px)`; }, 900); }
+  $('#kuki-ok').onclick = () => { try { localStorage.setItem('sd-prochli', '1'); } catch { } k.classList.remove('vidno'); g.style.transform = ''; setTimeout(() => { k.hidden = true; prokrutka(); }, tiho.matches ? 0 : 700); }; }
 ceny(); setka = narisovat(); ramka.append(setka); schet(0); smenaDoma(); prokrutka();
 zagruzit().then(() => obnovit()).catch(() => skazat('Не получилось загрузить занятые даты. Выберите удобные, хозяева проверят и перезвонят.', true));
