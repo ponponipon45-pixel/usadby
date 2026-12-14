@@ -280,14 +280,13 @@ async function kopirovat(v, slovo, b) {
 // номер-ссылка: с телефона звонит и заодно копируется, на компьютере только копируется
 $$('[data-copy]').forEach(b => b.addEventListener('click', e => { if (b.tagName === 'A' && matchMedia('(hover:hover) and (pointer:fine)').matches) e.preventDefault(); kopirovat(b.dataset.copy, b.dataset.slovo || 'Номер скопирован', b); }));
 
-/* ---------- цвет фона и плавающая кнопка ---------- */
-const bloki = $$('[data-bg]'), plavaet = $('#plavaet'), ryadom = new Set(); let zhdet = false;
+/* ---------- плавающая кнопка ---------- */
+const plavaet = $('#plavaet'), ryadom = new Set(); let zhdet = false;
 // рядом уже видна жёлтая кнопка: вторая такая же не нужна
 { const o = new IntersectionObserver(l => { l.forEach(e => e.isIntersecting ? ryadom.add(e.target) : ryadom.delete(e.target)); prokrutka(); }); $$('main .knopki .doska, #blizh').forEach(b => o.observe(b)); }
 function prokrutka() {
   zhdet = false;
-  const h = innerHeight, sered = h * .55, b = bloki.findLast(x => x.getBoundingClientRect().top <= sered) || bloki[0], c = b.dataset.bg;
-  if (document.body.dataset.c !== c) { document.body.dataset.c = c; document.body.style.backgroundColor = c; }
+  const h = innerHeight;
   const f = $('#bron').getBoundingClientRect(), vid = scrollY > h * .6 && $('#kuki').hidden && !ryadom.size && !(f.top < h * .8 && f.bottom > h * .2);
   plavaet.classList.toggle('vidno', vid); plavaet.tabIndex = vid ? 0 : -1; plavaet.setAttribute('aria-hidden', String(!vid));
 }
@@ -426,9 +425,9 @@ let kuki = null;
   };
   const ubrat = () => { k.classList.remove('vidno'); g.style.transform = ''; setTimeout(() => { k.hidden = true; prokrutka(); }, tiho.matches ? 0 : 500); };
   const reshil = v => {
-    const byl = kuki; kuki = v; ubrat(); forme();
+    kuki = v; ubrat(); forme();
     if (v === 'da') { pam(s => s.setItem(KL, 'da')); vzyatKlyuch().catch(() => { }); }
-    else { pam(s => s.removeItem(KL)); if (SERVER && byl === 'da') fetch('api/klyuch.php?net=1', { method: 'POST' }).catch(() => { }); klyuch = ''; }
+    else { pam(s => s.removeItem(KL)); if (SERVER) fetch('api/klyuch.php?net=1', { method: 'POST' }).catch(() => { }); klyuch = ''; }
   };
   $('#kuki-da').onclick = () => reshil('da'); $('#kuki-net').onclick = () => reshil('net'); $('#kuki-vyb').onclick = pokazKuki;
   $('#bez-da').onclick = () => { reshil('da'); setTimeout(() => $('#imya').focus({ preventScroll: true }), 120); };

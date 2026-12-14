@@ -2,7 +2,9 @@
 --pl:cubic-bezier(.22,.8,.28,1);--zag:"Podkova",Georgia,serif;--osn:"Commissioner",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
-body{font:400 18px/1.6 var(--osn);color:var(--tekst);background:#f3e6ba;transition:background-color 1.1s var(--pl) ease;overflow-x:hidden}
+body{font:400 18px/1.6 var(--osn);color:var(--tekst);background:#f3e6ba;overflow-x:hidden}
+.fon{position:fixed;inset:0;z-index:-1;background:#f3e6ba;pointer-events:none}
+.melochi{position:absolute;inset:0;width:100%;height:100%;max-width:none;color:rgba(38,35,31,.14);pointer-events:none}.br-forma>.melochi,.doroga>.melochi{color:rgba(255,250,240,.1)}
 img,svg{display:block;max-width:100%}img{height:auto}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
 button,label,.god,.doska,nav{-webkit-user-select:none;user-select:none}[hidden]{display:none!important}
