@@ -47,12 +47,12 @@ const R = {
   mesyats: '<path d="M42 9C28 8 15 18 15 33C15 47 26 57 40 56C45 55.500 49 53 52 50C38 50 29 41 29 30C29 20 34 13 42 9Z"/>',
   motyl: '<path d="M32 22V46M32 27C28 14 12 8 7 14C4 25 18 34 32 32M32 27C36 14 52 8 57 14C60 25 46 34 32 32M32 34C20 34 14 43 18 50C25 53 31 45 32 37M32 34C44 34 50 43 46 50C39 53 33 45 32 37M31 22Q29 15 24 12M33 22Q35 15 40 12"/>',
 };
-const NABOR = { '.cifry': 'list klyuch romashka okno', '#dom1': 'okno list klyuch romashka chashka pero', '#dom2': 'elka torec shishka pero list', '.slova': 'romashka chashka pero list yagoda', '#banya': 'shayka kovsh list kaplya', '#vyhodnye': 'ryba grib volna shishka list yagoda', '#vazhno': 'klyuch podkova chashka okno pero yagoda', '#ceny': 'sneg list solnce yagoda shishka romashka', '.br-forma': 'zvezda mesyats zvezda motyl', '#doroga': 'zvezda elka zvezda podkova motyl' };
+const NABOR = { '.zima': 'sneg elka zvezda shishka', '.cifry': 'list klyuch romashka okno', '#dom1': 'okno list klyuch romashka chashka pero', '#dom2': 'elka torec shishka pero list', '.slova': 'romashka chashka pero list yagoda', '#banya': 'shayka kovsh list kaplya', '#vyhodnye': 'ryba grib volna shishka list yagoda', '#vazhno': 'klyuch podkova chashka okno pero yagoda', '#ceny': 'sneg list solnce yagoda shishka romashka', '.br-forma': 'zvezda mesyats zvezda motyl', '#doroga': 'zvezda elka zvezda podkova motyl' };
 { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'defs'); s.setAttribute('width', 0); s.setAttribute('height', 0); s.setAttribute('aria-hidden', 'true');
   s.innerHTML = Object.entries(R).map(([k, v]) => `<symbol id="m-${k}" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${v}</g></symbol>`).join(''); document.body.append(s); }
 
 const sluch = z => () => { z = z + 0x6D2B79F5 | 0; let t = Math.imul(z ^ z >>> 15, 1 | z); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; // у каждого блока всегда один и тот же рисунок
-const SEL = 'h2,h3,p,dt,dd,li,a,button,input,textarea,label,legend,blockquote,img,.god,.kal,.chek,.bez,.gotovo,.kadr,.ris,.put,.schet,.sezony';
+const SEL = 'h2,h3,p,dt,dd,li,a,button,input,textarea,label,legend,blockquote,img,.god,.kal,.chek,.bez,.gotovo,.kadr,.ris,.put,.schet,.sezony,.zn';
 function razlozhit(b, vid, nomer) {
   const o = b.getBoundingClientRect(), W = b.clientWidth, H = b.clientHeight, uz = W < 721, yach = uz ? 74 : 118, r = sluch(nomer * 7919 + 13), zan = []; if (!W || !H) return;
   const tekst = document.createRange(), zanyat = q => { if (q.width && q.height) zan.push([q.left - o.left, q.top - o.top, q.right - o.left, q.bottom - o.top, uz ? 7 : 14]); };

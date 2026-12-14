@@ -17,8 +17,8 @@
 <meta property="og:description" content="Центр посёлка, 700 метров до озера. Фото комнат, цены по сезонам, сумма на ваши даты.">
 <meta property="og:image" content="https://ponponipon45-pixel.github.io/usadby/stary-dom/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="fonts.css?v=6">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="fonts.css?v=7">
+<link rel="stylesheet" href="style.css?v=7">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Старый дом","description":"Два бревенчатых дома и баня в центре курортного посёлка Нарочь, 700 метров до озера","telephone":["+375296773006","+375291378095"],"address":{"@type":"PostalAddress","streetAddress":"ул. Ленинская, 32","addressLocality":"к.п. Нарочь","addressRegion":"Минская область","addressCountry":"BY"},"geo":{"@type":"GeoCoordinates","latitude":54.912977,"longitude":26.707839},"currenciesAccepted":"BYN","sameAs":["https://www.instagram.com/staryy_dom_naroch/"]}</script>
 </head>
 <body>
@@ -73,7 +73,7 @@
 <header class="shapka" id="verh">
   <a class="imya" href="#verh"><img src="img/znak.svg" alt="" width="30" height="38"><span>Старый дом</span></a>
   <nav aria-label="Разделы">
-    <a href="#dom1">Дом-1</a><a href="#dom2">Дом-2</a><a href="#banya">Баня</a><a href="#vyhodnye">Выходные</a><a href="#ceny">Цены</a><a href="#doroga">Дорога</a>
+    <a href="#dom1">Дом-1</a><a href="#dom2">Дом-2</a><a href="#banya">Баня</a><a href="#zima" data-zimoy hidden>Зима</a><a href="#vyhodnye" data-ne-zimoy>Выходные</a><a href="#ceny">Цены</a><a href="#doroga">Дорога</a>
   </nav>
   <a class="tel" href="tel:+375296773006" data-copy="+375296773006">+375 29 677-30-06</a>
 </header>
@@ -109,13 +109,13 @@
       <div class="dom-t poy">
         <h2>Дом-1, с&nbsp;жёлтыми окнами</h2>
         <p class="krupno">Тот самый старый дом: посеревшие брёвна, резные наличники и&nbsp;булыжная дорожка вдоль стены.</p>
-        <div class="komnaty" data-komnaty="dom1"></div>
         <div class="cena"><p class="cena-t" data-segodnya></p><p class="cena-p"></p></div>
         <div class="knopki">
           <button class="doska" type="button" data-dom="Дом-1" data-banya="0">Проверить даты Дома-1</button>
           <button class="ssylka" type="button" data-dom="Дом-1" data-banya="1">Вместе с&nbsp;баней</button>
         </div>
       </div>
+      <div class="komnaty poy" data-komnaty="dom1"></div>
     </div>
   </section>
 
@@ -126,13 +126,13 @@
       <div class="dom-t poy">
         <h2>Дом-2, сруб в&nbsp;два этажа</h2>
         <p class="krupno">Круглые брёвна снаружи и&nbsp;внутри, каменный цоколь и&nbsp;крытая веранда со&nbsp;столом.</p>
-        <div class="komnaty" data-komnaty="dom2"></div>
         <div class="cena"><p class="cena-t" data-segodnya></p><p class="cena-p"></p></div>
         <div class="knopki">
           <button class="doska" type="button" data-dom="Дом-2" data-banya="0">Выбрать Дом-2</button>
           <button class="ssylka" type="button" data-dom="Дом-2" data-banya="1">Вместе с&nbsp;баней</button>
         </div>
       </div>
+      <div class="komnaty poy" data-komnaty="dom2"></div>
     </div>
   </section>
 
@@ -157,6 +157,47 @@
         <p class="cena-p" data-cena-bani>Цену подскажем при брони</p>
         <div class="knopki"><button class="doska" type="button" data-dom="" data-banya="1">Добавить баню к&nbsp;дому</button><button class="ssylka" type="button" data-dom="Только баня" data-banya="0">Нужна только баня</button></div>
       </div>
+      <div class="komnaty poy" data-komnaty="banya"></div>
+    </div>
+  </section>
+
+  <section class="zima" id="zima" aria-labelledby="zima-z" hidden>
+    <svg class="z-sneg zn" aria-hidden="true"></svg>
+    <svg class="z-gir zn" aria-hidden="true"></svg>
+    <div class="shir z-set">
+      <div class="z-verh poy">
+        <h2 id="zima-z">Зима в&nbsp;Старом доме</h2>
+        <p class="krupno">Двор под снегом, в&nbsp;гостиной ёлка, в&nbsp;комнате отдыха камин. А&nbsp;после парной можно в&nbsp;купель, прямо на&nbsp;морозе.</p>
+      </div>
+      <div class="z-foto poy">
+        <button type="button" data-foto="z-dom" aria-label="Открыть крупно: Дом-2 зимой"><img src="img/z-dom.webp" srcset="img/s/z-dom.webp 960w, img/z-dom.webp 1600w" sizes="(max-width:720px) 100vw, 560px" width="1600" height="1200" loading="lazy" alt="Дом-2 зимой: сруб с жёлтыми окнами веранды, снег на крыше и во дворе"></button>
+        <button type="button" data-foto="z-stol" aria-label="Открыть крупно: накрытый стол в Доме-2"><img src="img/z-stol.webp" srcset="img/s/z-stol.webp 960w, img/z-stol.webp 990w" sizes="(max-width:720px) 50vw, 300px" width="990" height="580" loading="lazy" alt="Накрытый праздничный стол в Доме-2"></button>
+        <button type="button" data-foto="z-dvor" aria-label="Открыть крупно: двор под снегом"><img src="img/z-dvor.webp" srcset="img/s/z-dvor.webp 960w, img/z-dvor.webp 1600w" sizes="(max-width:720px) 50vw, 300px" width="1600" height="1200" loading="lazy" alt="Двор под снегом: качели и гнездо с аистом"></button>
+      </div>
+      <div class="z-kamin zn" aria-hidden="true"></div>
+      <article class="z-k poy" id="z-ng">
+        <h3>Новый год</h3>
+        <p class="z-c"><b data-rub="ng">2 800 BYN</b> за&nbsp;двое суток</p>
+        <ul>
+          <li>Весь дом до&nbsp;10&nbsp;гостей, Дом-1 или Дом-2</li>
+          <li>Заезд 31&nbsp;декабря, выезд 2&nbsp;января</li>
+          <li>Вдесятером выходит по&nbsp;<span data-chel="ng">140</span>&nbsp;BYN с&nbsp;человека за&nbsp;сутки</li>
+          <li>Кухня и&nbsp;большой стол. Угощение привозите своё</li>
+        </ul>
+        <button class="doska" type="button" id="ng-kn">Выбрать Новый год</button>
+      </article>
+      <article class="z-k poy">
+        <h3>Зимние выходные</h3>
+        <p class="z-c"><b data-rub="nesezon">400 BYN</b> за&nbsp;сутки</p>
+        <ul>
+          <li>Весь дом до&nbsp;5&nbsp;гостей, с&nbsp;шестого доплата <span data-dopl="nesezon">80</span>&nbsp;BYN</li>
+          <li>От&nbsp;двух суток, в&nbsp;любые дни</li>
+          <li>Со&nbsp;2 по&nbsp;7&nbsp;января праздничная цена, <span data-rub="prazdnik">500 BYN</span></li>
+          <li>Баню и&nbsp;купель добавите при брони</li>
+        </ul>
+        <button class="ssylka" type="button" id="zv-kn">Посчитать выходные</button>
+      </article>
+      <div class="z-elka zn" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -199,7 +240,7 @@
       <dl class="poy">
         <div><dt>До&nbsp;озера</dt><dd>700 метров</dd></div>
         <div><dt>Магазин, аптека, кафе</dt><dd>В&nbsp;пределах 500&nbsp;метров</dd></div>
-        <div><dt>Кухня</dt><dd>Своя в&nbsp;каждом доме, в&nbsp;Доме-2 ещё и&nbsp;стиральная машина</dd></div>
+        <div><dt>Кухня</dt><dd>Своя в&nbsp;каждом доме, со&nbsp;стиральной машиной</dd></div>
         <div><dt>Мангал</dt><dd>Стоит во&nbsp;дворе, мясо за&nbsp;вами</dd></div>
         <div><dt>Баня</dt><dd>Веники и&nbsp;банные простыни дадим</dd></div>
         <div><dt>Въезд</dt><dd>Мощёный, через ворота</dd></div>
@@ -346,9 +387,10 @@
   <button type="button" class="pr-p" id="pr-p" aria-label="Следующее фото"><svg><use href="#i-strelka"/></svg></button>
 </dialog>
 
-<script src="ceny.js?v=6" defer></script>
-<script src="app.js?v=6" defer></script>
-<script src="fon.js?v=6" defer></script>
-<script src="zhizn.js?v=6" defer></script>
+<script src="ceny.js?v=7" defer></script>
+<script src="app.js?v=7" defer></script>
+<script src="zima.js?v=7" defer></script>
+<script src="fon.js?v=7" defer></script>
+<script src="zhizn.js?v=7" defer></script>
 </body>
 </html>

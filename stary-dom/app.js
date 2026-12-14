@@ -297,17 +297,19 @@ addEventListener('resize', prokrutka);
 const FOTO = {
   dom1: { 'd1-dom': 'Дом-1 со двора', 'd1-gostinaya2': 'Гостиная', 'd1-kuhnya': 'Кухня-столовая с длинным столом', 'd1-plita': 'Плита, мойка, микроволновка', 'd1-spalnya1': 'Спальня с тремя односпальными кроватями', 'd1-spalnya2': 'Спальня с двуспальной и односпальной кроватью', 'd1-gostinaya': 'Гостиная, вид на прихожую', 'd1-prihozhaya': 'Прихожая, дальше кухня', 'd1-dush': 'Душ и туалет' },
   dom2: { 'd2-dom': 'Дом-2 со двора', 'd2-divan': 'Гостиная с угловым диваном', 'd2-kuhnya': 'Кухня и большой стол', 'd2-gostinaya': 'Гостиная и лестница наверх', 'd2-veranda': 'Крытая веранда', 'd2-spalnya1': 'Спальня с широкой кроватью', 'd2-spalnya2': 'Спальня с двумя кроватями', 'd2-mansarda': 'Спальня под скатом крыши', 'd2-umyvalnik': 'Умывальник на втором этаже', 'd2-tualet': 'Туалет на первом этаже', 'd2-prihozhaya': 'Прихожая', 'd2-koridor': 'Коридор второго этажа', 'd2-spalnya3': 'Спальня с широкой кроватью, небольшой диван', 'd2-mansarda2': 'Спальня под скатом, вид на окно', 'd2-vezd': 'Въезд во двор', 'd2-zabor': 'Дом-2 с улицы' },
-  banya: { 'b-kamin': 'Комната отдыха с камином', 'b-predbannik': 'Стол у окон', 'b-moyka': 'Мойка', 'b-parnaya': 'Парная с полками в три яруса', 'b-dver': 'Из комнаты отдыха в мойку' },
+  banya: { 'b-kamin': 'Комната отдыха с камином', 'b-kupel': 'Купель во дворе, зимой', 'b-predbannik': 'Стол у окон', 'b-moyka': 'Мойка', 'b-parnaya': 'Парная с полками в три яруса', 'b-dver': 'Из комнаты отдыха в мойку' },
+  zima: { 'z-dom': 'Дом-2 зимой', 'z-elka': 'Ёлка у бревенчатой стены', 'z-stol': 'Праздничный стол в Доме-2', 'z-dvor': 'Двор под снегом', 'b-kupel': 'Купель во дворе' },
   dni: { 'dvor-kacheli': 'Качели и мангал во дворе', 'b-kamin': 'Комната отдыха в бане', 'd2-veranda': 'Крытая веранда Дома-2', 'd2-vezd': 'Въезд во двор' },
 };
 // комнаты по этажам: нажал на название, увидел фото. Стены и размеры не рисуем, пока нет настоящего плана
 const KOMNATY = {
-  dom1: [['Всё на одном этаже', { 'd1-kuhnya': 'Кухня-столовая', 'd1-gostinaya2': 'Гостиная', 'd1-spalnya1': 'Спальня, три односпальные', 'd1-spalnya2': 'Спальня с двуспальной', 'd1-dush': 'Душ и туалет' }]],
-  dom2: [['Внизу', { 'd2-divan': 'Гостиная с диваном', 'd2-kuhnya': 'Кухня', 'd2-veranda': 'Веранда', 'd2-tualet': 'Туалет' }], ['Наверху', { 'd2-spalnya1': 'Спальня, широкая кровать', 'd2-spalnya2': 'Спальня, две кровати', 'd2-mansarda': 'Спальня под скатом', 'd2-umyvalnik': 'Умывальник' }]],
+  dom1: [['Что в доме, всё на одном этаже', { 'd1-kuhnya': ['Кухня-столовая', 'Газовая плита, холодильник, микроволновка, стиральная машина'], 'd1-gostinaya2': ['Гостиная', 'Деревянный стол с лавками, диваны, телевизор'], 'd1-spalnya1': ['Первая спальня', 'Три односпальные кровати'], 'd1-spalnya2': ['Вторая спальня', 'Двуспальная и односпальная кровати'], 'd1-dush': ['Душ и туалет', 'В доме, с водонагревателем'] }]],
+  dom2: [['Внизу', { 'd2-divan': ['Гостиная', 'Угловой диван, телевизор, лестница наверх'], 'd2-kuhnya': ['Кухня', 'Длинный стол, холодильник, стиральная машина'], 'd2-veranda': ['Веранда', 'Крытая, со столом'], 'd2-tualet': ['Туалет', 'На первом этаже'] }], ['Наверху', { 'd2-spalnya1': ['Спальня', 'Широкая кровать и диванчик'], 'd2-spalnya2': ['Ещё спальня', 'Две односпальные кровати'], 'd2-mansarda': ['Спальня под скатом', 'Широкая кровать'], 'd2-umyvalnik': ['Умывальник', 'С зеркалом, вниз идти не надо'] }]],
+  banya: [['Что в бане', { 'b-parnaya': ['Парная', 'Полки в три яруса. Веники дадим'], 'b-moyka': ['Мойка', 'Вход из комнаты отдыха'], 'b-kamin': ['Комната отдыха', 'Кирпичный камин, длинный стол с лавками'], 'b-kupel': ['Купель', 'Во дворе, с печкой и лесенкой'] }]],
 };
-$$('[data-komnaty]').forEach(e => { e.innerHTML = KOMNATY[e.dataset.komnaty].map(([et, k]) => `<div role="group" aria-label="${et}"><h3>${et}</h3><div>${Object.entries(k).map(([n, t]) => `<button type="button" data-k="${n}" aria-pressed="false">${t}</button>`).join('')}</div></div>`).join(''); });
+$$('[data-komnaty]').forEach(e => { e.innerHTML = KOMNATY[e.dataset.komnaty].map(([et, k]) => `<div role="group" aria-label="${et}"><h3>${et}</h3><div style="--n:${Object.keys(k).length}">${Object.entries(k).map(([n, [t, o]]) => `<button type="button" data-k="${n}" aria-pressed="false"><b>${t}</b> <span>${o}</span></button>`).join('')}</div></div>`).join(''); });
 /* ---------- галереи ---------- */
-const V_GALEREE = { dom1: 9, dom2: 10, banya: 4 }; // столько первых фото в ленте, остальные в просмотре
+const V_GALEREE = { dom1: 9, dom2: 10, banya: 5 }; // столько первых фото в ленте, остальные в просмотре
 $$('[data-gal]').forEach(g => {
   const k = g.dataset.gal, vse = Object.entries(FOTO[k]), f = vse.slice(0, V_GALEREE[k]);
   g.innerHTML = `<div class="kadr"><div class="lenta">${f.map(([n, t], i) => `<button type="button" aria-label="Открыть крупно: ${t}"${i ? ' tabindex="-1"' : ''}><img src="img/${n}.webp" srcset="img/s/${n}.webp 960w, img/${n}.webp 1600w" sizes="(max-width:720px) 62vw, ${k === 'banya' ? 1280 : 800}px" alt="${t}" width="1600" height="1200" loading="lazy" decoding="async" draggable="false"></button>`).join('')}</div><div class="strelki"><button type="button" aria-label="Предыдущее фото"><svg><use href="#i-strelka"/></svg></button><button type="button" aria-label="Следующее фото"><svg><use href="#i-strelka"/></svg></button></div></div>`
@@ -346,7 +348,7 @@ window.otkrytFoto = (n, otkuda) => {
   const k = (otkuda && FOTO[otkuda]?.[n] && otkuda) || Object.keys(FOTO).find(x => FOTO[x][n]); if (!k) return;
   nabor = Object.entries(FOTO[k]); fi = nabor.findIndex(x => x[0] === n); fOt = document.activeElement; stavit(); pr.showModal(); requestAnimationFrame(() => requestAnimationFrame(() => pr.classList.add('vidno')));
 };
-$$('[data-foto]').forEach(b => b.addEventListener('click', () => otkrytFoto(b.dataset.foto, b.closest('#dni') ? 'dni' : '')));
+$$('[data-foto]').forEach(b => b.addEventListener('click', () => otkrytFoto(b.dataset.foto, b.closest('#dni') ? 'dni' : b.closest('#zima') ? 'zima' : '')));
 $('#pr-zakr').onclick = zakryt; $('#pr-l').onclick = () => pokaz(-1); $('#pr-p').onclick = () => pokaz(1);
 pr.addEventListener('cancel', e => { e.preventDefault(); zakryt(); });
 pr.addEventListener('click', e => { if (e.target === pr) zakryt(); });
@@ -401,6 +403,7 @@ let tG; function ceny() {
   $$('[data-segodnya]').forEach(e => { e.textContent = s === 'ng' ? `${rub(CENY.ng)} за Новый год` : `${rub(CENY[s][0])} за сутки`; e.nextElementSibling.textContent = proS(s); });
   const desh = ['nesezon', 'sezon', 'prazdnik'].reduce((a, k) => CENY[k][0] < CENY[a][0] ? k : a);
   $('[data-s-cheloveka]').textContent = naChel(desh); $('[data-uslovie]').textContent = `Если едете впятером${desh === 'nesezon' ? ' не в сезон' : ''}. Дом целиком от ${rub(CENY[desh][0])}, сдаём от двух суток.`;
+  $$('[data-rub]').forEach(e => e.textContent = rub(cenaS(e.dataset.rub))); $$('[data-chel]').forEach(e => e.textContent = naChel(e.dataset.chel)); $$('[data-dopl]').forEach(e => e.textContent = CENY[e.dataset.dopl][1]);
   $('[data-cena-bani]').textContent = CENY.banya ? rub(CENY.banya) : 'Цену подскажем при брони';
 }
 
