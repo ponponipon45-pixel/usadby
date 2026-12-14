@@ -12,7 +12,6 @@ const god = m > 2 ? chisla(den)[0] : 0; if (!god) { $('#z-ng').hidden = true; z.
 $('#ng-kn').onclick = () => {
   if (forma.classList.contains('sdano')) zanovo();
   const a = `${god}-12-31`, b = `${god + 1}-01-02`, zan = () => net(a) || net(plus(a, 1));
-  if (tolkoBanya()) { forma.elements.dom.value = 'Дом-1'; smenaDoma(); }
   if (zan() && dom() !== 'Оба дома') { const bylo = dom(), drugoy = bylo === 'Дом-1' ? 'Дом-2' : 'Дом-1'; forma.elements.dom.value = drugoy; if (zan()) forma.elements.dom.value = bylo; smenaDoma(); }
   mes = [god, 11]; { const s = narisovat(); setka.replaceWith(s); setka = s; }
   if (zan()) { ot = po = null; skazat('Извините, на Новый год уже занято. Посмотрите праздничные дни, со 2 по 7 января.', true); }
@@ -104,4 +103,20 @@ kogda($('.z-kamin', z), .35, () => $('.z-kamin', z).classList.add('topitsya'));
 // вне экрана огонь и мерцание стоят
 let vidno = false; new IntersectionObserver(([e]) => { vidno = e.isIntersecting; z.classList.toggle('spit', !vidno); }).observe(z);
 async function mercat(gde) { for (; ;) { await jdat(700 + Math.random() * 1500); if (!vidno || document.hidden) continue; const l = $$('.zl.gorit', gde), x = l[Math.random() * l.length | 0]; if (!x) continue; x.classList.remove('gorit'); await jdat(520); x.classList.add('gorit'); } }
+
+/* ---------- редкий снег: не больше трёх-четырёх снежинок, каждая сама по себе, над камином тает ---------- */
+if (!tiho.matches) (async () => {
+  const sl = (a, b) => a + Math.random() * (b - a), kam = $('.z-kamin', z); let letyat = 0;
+  const upast = async () => {
+    const q = z.getBoundingClientRect(), k = kam.getBoundingClientRect(), W = z.clientWidth, r = sl(13, 24), x = sl(14, W - 40), niz = z.offsetHeight - 46;
+    // начинает под крышей, а если крыша уже выше экрана, то чуть выше видимого места
+    const y0 = Math.max(W < 721 ? 96 : 150, -q.top - 30); let y1 = Math.min(niz, y0 + innerHeight * sl(.85, 1.15)), taet = y1 < niz;
+    const kl = k.left - q.left, kv = k.top - q.top; if (x > kl - 50 && x < kl + k.width + 30 && y1 > kv - 30) { y1 = kv - sl(10, 70); taet = true; }
+    if (y1 - y0 < 160) return;
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.setAttribute('class', 'z-snezh zn'); el.setAttribute('width', r); el.setAttribute('height', r); el.innerHTML = '<use href="#m-sneg" width="100%" height="100%"/>'; z.append(el); letyat++;
+    const n = 6, kach = sl(14, 34), f = sl(0, 6), ug = sl(-160, 160), o = sl(.45, .8), kadry = Array.from({ length: n + 1 }, (_, i) => ({ transform: `translate(${(x + Math.sin(f + i * 1.5) * kach).toFixed(1)}px,${(y0 + (y1 - y0) * i / n).toFixed(1)}px) rotate(${(ug * i / n).toFixed(0)}deg)`, opacity: i === 0 || i === n ? 0 : i === n - 1 && taet ? o * .7 : o, easing: 'cubic-bezier(.42,.2,.58,.8)' }));
+    await el.animate(kadry, { duration: (y1 - y0) / sl(52, 78) * 1000 }).finished.catch(() => { }); el.remove(); letyat--;
+  };
+  for (; ;) { await jdat(sl(1400, 5600)); if (vidno && !document.hidden && letyat < (innerWidth < 721 ? 3 : 4)) upast(); }
+})();
 })();
