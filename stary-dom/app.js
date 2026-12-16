@@ -383,7 +383,7 @@ const klS = (k, d = vybD) => d === 'Дом-2' ? k + '2' : k; // ключ цен�
 const cenaS = k => k === 'ng' ? CENY.ng[vybD === 'Дом-2' ? 1 : 0] : CENY[klS(k)][0];
 const naChel = (k, d) => Math.round(CENY[klS(k, d)][0] / BAZA);
 const akc = d => CENY.akciya[d === 'Дом-2' ? 1 : 0];
-const proS = (k, d = vybD) => k === 'ng' ? `За дом на двое суток (до ${MAKS} гостей).` : `При заселении до ${BAZA} человек. С 6-го гостя доплата ${CENY[klS(k, d)][1]} BYN. Один или двое: ${rub(akc(d))} за сутки.`;
+const proS = (k, d = vybD) => k === 'ng' ? `За дом на двое суток (до ${MAKS} гостей).` : `При заселении до ${BAZA} человек. С 6-го гостя — доплата ${CENY[klS(k, d)][1]} BYN. Один или двое — ${rub(akc(d))} за сутки.`;
 { // рисуем один раз: ровные кольца, доли стоят встык
   const C = 250, ug = (m, d) => (Date.UTC(2025, m - 1, d) - Date.UTC(2025, 0, 1)) / 864e5 / 365 * 360, tk = (a, r) => { const x = (a - 90) * Math.PI / 180; return [C + r * Math.cos(x), C + r * Math.sin(x)].map(v => v.toFixed(2)).join(' '); };
   const dolya = (k, a, b) => `<path class="dolya" data-s="${k}" fill="${CVET[k]}" d="M${tk(a, 98)}L${tk(a, 197)}A197 197 0 ${b - a > 180 ? 1 : 0} 1 ${tk(b, 197)}L${tk(b, 98)}A98 98 0 ${b - a > 180 ? 1 : 0} 0 ${tk(a, 98)}Z"/>`;
@@ -412,7 +412,7 @@ let tG, tD; function ceny(smenaDoma) {
   $('[data-s-cheloveka]').textContent = naChel(desh, dd); $('[data-uslovie]').textContent = `Если едете впятером в ${dd}${desh === 'nesezon' ? ' не в сезон' : ''}. Дом целиком от ${rub(CENY[klS(desh, dd)][0])}, сдаём от двух суток.`;
   $$('[data-ng]').forEach(e => e.textContent = rub(cenaNg(e.dataset.ng))); $('#kupel-c').textContent = `+${rub(CENY.kupel)}`;
   $$('[data-rub]').forEach(e => e.textContent = rub(CENY[e.dataset.rub][0]));
-  $('[data-cena-bani]').textContent = `${rub(CENY.banya[0])} за ${mnogo(SEANS, 'час', 'часа', 'часов')}`; $('[data-usl-bani]').textContent = `До ${BAZA} человек, с 6-го доплата ${rub(CENY.banya6)}. Каждый следующий час ${rub(CENY.banya[1])}. Купель с подогревом ${rub(CENY.kupel)}.`;
+  $('[data-cena-bani]').textContent = `${rub(CENY.banya[0])} за ${mnogo(SEANS, 'час', 'часа', 'часов')}`; $('[data-usl-bani]').textContent = `До ${BAZA} человек. С 6-го — доплата ${rub(CENY.banya6)}. Каждый следующий час — ${rub(CENY.banya[1])}. Купель с подогревом — ${rub(CENY.kupel)}.`;
 }
 
 /* ---------- старт ---------- */
