@@ -208,7 +208,7 @@ const domov = () => dom() === 'Оба дома' ? 2 : 1;
 function itog() {
   const k = kogda(), ch = $('#chek'); ch.classList.toggle('est', !!k); svet(); if (!k) return;
   $('#itog').textContent = `${chtoBronim()}, ${nbsp(k).replace('–', '\u2060–\u2060')}, ${gost}\u00a0${sklon(gost, 'гость', 'гостя', 'гостей')}`;
-  const x = raschet(ot, po, gost, dom()), bn = sBaney() ? raschetBani(chasy, sKupelyu()) : { summa: 0, stroki: [] }, st = [...x.stroki, ...bn.stroki].map(([t, v]) => [t, rub(v)]);
+  const x = raschet(ot, po, gost, dom()), bn = sBaney() ? raschetBani(chasy, sKupelyu(), gost) : { summa: 0, stroki: [] }, st = [...x.stroki, ...bn.stroki].map(([t, v]) => [t, rub(v)]);
   $('#chek-l').replaceChildren(...st.map(([t, v]) => { const l = document.createElement('li'), b = document.createElement('b'); b.textContent = v; l.append(t, b); return l; }));
   schetchik(x.summa + bn.summa);
 }
@@ -288,17 +288,17 @@ addEventListener('resize', prokrutka);
 
 /* ---------- просмотр фото ---------- */
 const FOTO = { // d2-* это Дом-1 (сруб), d1-* это Дом-2: Арина поменяла номера 14.12, файлы не переименовывали
-  dom1: { 'd2-dom': 'Дом-1 со двора', 'd2-divan': 'Гостиная с угловым диваном', 'd2-kuhnya': 'Кухня и большой стол', 'd2-gostinaya': 'Гостиная и лестница наверх', 'd2-veranda': 'Крытая веранда', 'd2-spalnya1': 'Спальня с широкой кроватью', 'd2-spalnya2': 'Спальня с двумя кроватями', 'd2-mansarda': 'Спальня под скатом крыши', 'd2-umyvalnik': 'Умывальник на втором этаже', 'd2-tualet': 'Туалет на первом этаже', 'd2-prihozhaya': 'Прихожая', 'd2-koridor': 'Коридор второго этажа', 'd2-spalnya3': 'Спальня с широкой кроватью, небольшой диван', 'd2-mansarda2': 'Спальня под скатом, вид на окно', 'd2-vezd': 'Въезд во двор', 'd2-zabor': 'Дом-1 с улицы' },
-  dom2: { 'd1-dom': 'Дом-2 со двора', 'd1-gostinaya2': 'Гостиная', 'd1-kuhnya': 'Кухня-столовая с длинным столом', 'd1-plita': 'Плита, мойка, микроволновка', 'd1-spalnya1': 'Спальня с тремя односпальными кроватями', 'd1-spalnya2': 'Спальня с двуспальной и односпальной кроватью', 'd1-gostinaya': 'Гостиная, вид на прихожую', 'd1-prihozhaya': 'Прихожая, дальше кухня', 'd1-dush': 'Душ и туалет' },
+  dom1: { 'd2-dom': 'Дом-1 со двора', 'd2-divan': 'Гостиная с угловым диваном', 'd2-kuhnya': 'Кухня и большой стол', 'd2-gostinaya': 'Гостиная и лестница наверх', 'd2-veranda': 'Крытая веранда', 'd2-spalnya1': 'Спальня с широкой кроватью', 'd2-spalnya2': 'Спальня с двумя кроватями', 'd2-mansarda': 'Спальня под скатом крыши', 'd2-umyvalnik': 'Туалет с умывальником на втором этаже', 'd2-tualet': 'Туалет на первом этаже', 'd2-prihozhaya': 'Прихожая', 'd2-koridor': 'Коридор второго этажа', 'd2-spalnya3': 'Спальня с широкой кроватью, небольшой диван', 'd2-mansarda2': 'Спальня под скатом, вид на окно', 'd2-vezd': 'Въезд во двор', 'd2-zabor': 'Дом-1 с улицы' },
+  dom2: { 'd1-dom': 'Дом-2 со двора', 'd1-gostinaya2': 'Гостиная', 'd1-kuhnya': 'Кухня-столовая с длинным столом', 'd1-plita': 'Плита, мойка, микроволновка', 'd1-spalnya1': 'Спальня с 3 односпальными кроватями', 'd1-spalnya2': 'Спальня с двуспальной и односпальной кроватью', 'd1-gostinaya': 'Гостиная, вид на прихожую', 'd1-prihozhaya': 'Прихожая, дальше кухня', 'd1-dush': 'Душ и туалет' },
   banya: { 'b-kamin': 'Комната отдыха с камином', 'b-kupel': 'Купель во дворе, зимой', 'b-predbannik': 'Стол у окон', 'b-moyka': 'Мойка', 'b-parnaya': 'Парная с полками в три яруса', 'b-dver': 'Из комнаты отдыха в мойку' },
   zima: { 'z-dom': 'Дом-1 зимой', 'z-elka': 'Ёлка у бревенчатой стены', 'z-stol': 'Праздничный стол в Доме-1', 'z-dvor': 'Двор под снегом', 'b-kupel': 'Купель во дворе' },
   dni: { 'dvor-kacheli': 'Качели и мангал во дворе', 'b-kamin': 'Комната отдыха в бане', 'd2-veranda': 'Крытая веранда Дома-1', 'd2-vezd': 'Въезд во двор' },
 };
 // комнаты по этажам: нажал на название, увидел фото. Стены и размеры не рисуем, пока нет настоящего плана
 const KOMNATY = {
-  dom1: [['Внизу', { 'd2-divan': ['Гостиная', 'Угловой диван, телевизор, лестница наверх'], 'd2-kuhnya': ['Кухня', 'Длинный стол, холодильник, стиральная машина'], 'd2-veranda': ['Веранда', 'Крытая, со столом'], 'd2-tualet': ['Туалет', 'На первом этаже. Душ в доме тоже есть'] }], ['Наверху три спальни', { 'd2-spalnya1': ['Первая спальня', 'Широкая кровать и диванчик'], 'd2-spalnya2': ['Вторая спальня', 'Две односпальные кровати'], 'd2-mansarda': ['Третья, под скатом', 'Широкая кровать'], 'd2-umyvalnik': ['Умывальник', 'С зеркалом, вниз идти не надо'] }]],
-  dom2: [['Всё на одном этаже', { 'd1-kuhnya': ['Кухня-столовая', 'Газовая плита, холодильник, микроволновка, стиральная машина'], 'd1-gostinaya2': ['Гостиная', 'Деревянный стол с лавками, диваны, телевизор'], 'd1-spalnya1': ['Первая спальня', 'Три односпальные кровати'], 'd1-spalnya2': ['Вторая спальня', 'Двуспальная и односпальная кровати'], 'd1-dush': ['Душ и туалет', 'С водонагревателем'] }]],
-  banya: [['Что в бане', { 'b-parnaya': ['Парная', 'Полки в три яруса. Веники и простыни дадим'], 'b-moyka': ['Мойка', 'Вход из комнаты отдыха'], 'b-kamin': ['Комната отдыха', 'Кирпичный камин, длинный стол, к чаю мёд с нашей пасеки'], 'b-kupel': ['Купель', 'Во дворе, с подогревом, печкой и лесенкой'] }]],
+  dom1: [['Внизу', { 'd2-divan': ['Гостиная', '2 дивана, интернет-телевидение Zala, лестница наверх'], 'd2-kuhnya': ['Кухня', 'Длинный стол, холодильник с морозилкой, плита, микроволновка, стиральная машина и вся необходимая посуда'], 'd2-veranda': ['Веранда', 'Крытая, со столом'], 'd2-tualet': ['Душ и туалет', 'С водонагревателем'] }], ['Наверху три спальни', { 'd2-spalnya1': ['Первая спальня', 'Двуспальная кровать и раскладная тахта'], 'd2-spalnya2': ['Вторая спальня', '2 двуспальные кровати и раскладная тахта'], 'd2-mansarda': ['Третья, под скатом', 'Двуспальная кровать'], 'd2-umyvalnik': ['Туалет с умывальником', ''] }]],
+  dom2: [['Всё на одном этаже', { 'd1-kuhnya': ['Кухня-столовая', 'Полностью укомплектована: плита с духовкой, холодильник с морозильником, микроволновка, стиральная машина и вся необходимая посуда'], 'd1-gostinaya2': ['Гостиная', 'Деревянный стол с лавками, 3 дивана, интернет-телевидение Zala'], 'd1-spalnya1': ['Первая спальня', '3 односпальные кровати'], 'd1-spalnya2': ['Вторая спальня', 'Двуспальная и односпальная кровати'], 'd1-dush': ['Душ и туалет', 'С водонагревателем'] }]],
+  banya: [['Что в бане', { 'b-parnaya': ['Парная', 'Полки в три яруса, каменная печь на дровах'], 'b-moyka': ['Мойка', 'С душем перед парной'], 'b-kamin': ['Комната отдыха', 'Кирпичный камин, длинный стол с лавками, к чаю мёд с нашей пасеки'], 'b-kupel': ['Купель', 'Во дворе, с подогревом, печкой и лесенкой'] }]],
 };
 $$('[data-komnaty]').forEach(e => { e.innerHTML = KOMNATY[e.dataset.komnaty].map(([et, k]) => `<div role="group" aria-label="${et}"><h3>${et}</h3><div style="--n:${Object.keys(k).length}">${Object.entries(k).map(([n, [t, o]]) => `<button type="button" data-k="${n}" aria-pressed="false"><b>${t}</b> <span>${o}</span></button>`).join('')}</div></div>`).join(''); });
 /* ---------- галереи ---------- */
@@ -378,10 +378,12 @@ function svet() {
 
 /* ---------- цены и год на срезе бревна ---------- */
 const CVET = { nesezon: '#a9bcc0', sezon: '#e8b42f', prazdnik: '#b4472f', ng: '#24503f' };
-let vybS = sezonDnya(segodnya());
-const cenaS = k => k === 'ng' ? Math.min(...CENY.ng) : CENY[k][0];
-const naChel = k => Math.round(CENY[k][0] / BAZA);
-const proS = k => k === 'ng' ? `За двое суток, до ${MAKS} гостей. Дом-1 за ${rub(CENY.ng[0])}, Дом-2 за ${rub(CENY.ng[1])}.` : `За дом за сутки, до ${BAZA} гостей. Впятером по ${naChel(k)} BYN с человека. С шестого гостя доплата ${CENY[k][1]} BYN.`;
+let vybS = sezonDnya(segodnya()), vybD = 'Дом-1';
+const klS = (k, d = vybD) => d === 'Дом-2' ? k + '2' : k; // ключ цены сезона для дома
+const cenaS = k => k === 'ng' ? CENY.ng[vybD === 'Дом-2' ? 1 : 0] : CENY[klS(k)][0];
+const naChel = (k, d) => Math.round(CENY[klS(k, d)][0] / BAZA);
+const akc = d => CENY.akciya[d === 'Дом-2' ? 1 : 0];
+const proS = (k, d = vybD) => k === 'ng' ? `За дом на двое суток (до ${MAKS} гостей).` : `При заселении до ${BAZA} человек. С 6-го гостя доплата ${CENY[klS(k, d)][1]} BYN. Один или двое: ${rub(akc(d))} за сутки.`;
 { // рисуем один раз: ровные кольца, доли стоят встык
   const C = 250, ug = (m, d) => (Date.UTC(2025, m - 1, d) - Date.UTC(2025, 0, 1)) / 864e5 / 365 * 360, tk = (a, r) => { const x = (a - 90) * Math.PI / 180; return [C + r * Math.cos(x), C + r * Math.sin(x)].map(v => v.toFixed(2)).join(' '); };
   const dolya = (k, a, b) => `<path class="dolya" data-s="${k}" fill="${CVET[k]}" d="M${tk(a, 98)}L${tk(a, 197)}A197 197 0 ${b - a > 180 ? 1 : 0} 1 ${tk(b, 197)}L${tk(b, 98)}A98 98 0 ${b - a > 180 ? 1 : 0} 0 ${tk(a, 98)}Z"/>`;
@@ -393,20 +395,24 @@ const proS = k => k === 'ng' ? `За двое суток, до ${MAKS} гост�
   $('#god').innerHTML = `<svg viewBox="0 0 500 500" role="img" aria-label="Год по сезонам на срезе бревна">${dolya('nesezon', 9, ug(5, 1))}${dolya('sezon', ug(5, 1), ug(10, 1))}${dolya('nesezon', ug(10, 1), 358)}${dolya('prazdnik', 2, 9)}${dolya('ng', -2, 2)}<g pointer-events="none">${[112, 125, 136, 151, 163, 179].map((r, i) => kr(r, i % 2 ? 1 : 1.6, '#4d3a29', .2)).join('')}<g stroke="#f3e6ba" stroke-width="3">${grani}</g>${kr(206, 14, '#6d4b2a')}${kr(211.5, 3, '#4d3a29')}</g><circle cx="250" cy="250" r="97" fill="#fbf1d2"/>${mes}<text class="g-c" x="250" y="258"></text><text class="g-t" x="250" y="288"></text><circle cx="${tx}" cy="${ty}" r="8.5" fill="#fffdf4" stroke="#26231f" stroke-width="4"><title>Сегодня</title></circle></svg>`;
   $('#sezony').innerHTML = Object.entries(SEZONY).map(([k, v]) => `<button type="button" data-s="${k}"><i style="background:${CVET[k]}"></i><span><b>${v.imya}</b><br><small>${v.kogda}</small></span><span class="sz-c"></span><span class="sz-p"></span></button>`).join('');
   $$('.ceny [data-s]').forEach(e => e.addEventListener('click', () => { vybS = e.dataset.s; ceny(); }));
+  $$('#dom-vyb button').forEach(e => e.addEventListener('click', () => { if (vybD === e.dataset.d) return; vybD = e.dataset.d; ceny(true); }));
 }
-let tG; function ceny() {
-  $$('#sezony button').forEach(b => { const k = b.dataset.s; $('.sz-c', b).textContent = (k === 'ng' ? 'от ' : '') + rub(cenaS(k)); $('.sz-p', b).textContent = proS(k); b.setAttribute('aria-pressed', String(k === vybS)); });
+let tG, tD; function ceny(smenaDoma) {
+  $$('#dom-vyb button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.d === vybD))); $('#dom-vyb').classList.toggle('vtoroy', vybD === 'Дом-2');
+  const sp = $$('#sezony .sz-c, #sezony .sz-p'), pis = () => $$('#sezony button').forEach(b => { const k = b.dataset.s; $('.sz-c', b).textContent = rub(cenaS(k)); $('.sz-p', b).textContent = proS(k); });
+  clearTimeout(tD); if (smenaDoma && !tiho.matches) { sp.forEach(x => x.classList.add('smena')); tD = setTimeout(() => { pis(); sp.forEach(x => x.classList.remove('smena')); }, 240); } else pis();
+  $$('#sezony button').forEach(b => { const k = b.dataset.s; b.setAttribute('aria-pressed', String(k === vybS)); });
   $$('.dolya').forEach(d => d.classList.toggle('vyb', d.dataset.s === vybS));
   const VM = { nesezon: [10, 11, 12, 1, 2, 3, 4], sezon: [5, 6, 7, 8, 9], prazdnik: [1], ng: [12, 1] }[vybS]; $$('.mz').forEach(m => m.classList.toggle('vyb', VM.includes(+m.dataset.m)));
-  const a = $('.g-c'), b = $('.g-t'), nov = (vybS === 'ng' ? 'от ' : '') + cenaS(vybS); clearTimeout(tG); [a, b].forEach(x => x.classList.add('smena'));
-  tG = setTimeout(() => { a.textContent = nov; a.classList.toggle('dlin', vybS === 'ng'); b.textContent = vybS === 'ng' ? 'BYN за двое суток' : 'BYN за сутки'; [a, b].forEach(x => x.classList.remove('smena')); }, a.textContent ? 240 : 0);
+  const a = $('.g-c'), b = $('.g-t'), nov = String(cenaS(vybS)); clearTimeout(tG); [a, b].forEach(x => x.classList.add('smena'));
+  tG = setTimeout(() => { a.textContent = nov; a.classList.toggle('dlin', cenaS(vybS) > 999); b.textContent = vybS === 'ng' ? 'BYN за двое суток' : 'BYN за сутки'; [a, b].forEach(x => x.classList.remove('smena')); }, a.textContent ? 240 : 0);
   const s = sezonDnya(segodnya());
-  $$('[data-segodnya]').forEach(e => { const d = e.dataset.segodnya; e.textContent = s === 'ng' ? `${rub(cenaNg(d))} за Новый год` : `${rub(CENY[s][0])} за сутки`; e.nextElementSibling.textContent = s === 'ng' ? `За двое суток, до ${MAKS} гостей.` : proS(s); });
-  const desh = ['nesezon', 'sezon', 'prazdnik'].reduce((a, k) => CENY[k][0] < CENY[a][0] ? k : a);
-  $('[data-s-cheloveka]').textContent = naChel(desh); $('[data-uslovie]').textContent = `Если едете впятером${desh === 'nesezon' ? ' не в сезон' : ''}. Дом целиком от ${rub(CENY[desh][0])}, сдаём от двух суток.`;
+  $$('[data-segodnya]').forEach(e => { const d = e.dataset.segodnya; e.textContent = s === 'ng' ? `${rub(cenaNg(d))} за Новый год` : `${rub(CENY[klS(s, d)][0])} за сутки`; e.nextElementSibling.textContent = s === 'ng' ? `За дом на двое суток (до ${MAKS} гостей).` : proS(s, d); });
+  const vse = ['Дом-1', 'Дом-2'].flatMap(d => ['nesezon', 'sezon', 'prazdnik'].map(k => [d, k])), [dd, desh] = vse.reduce((a, x) => CENY[klS(x[1], x[0])][0] < CENY[klS(a[1], a[0])][0] ? x : a);
+  $('[data-s-cheloveka]').textContent = naChel(desh, dd); $('[data-uslovie]').textContent = `Если едете впятером в ${dd}${desh === 'nesezon' ? ' не в сезон' : ''}. Дом целиком от ${rub(CENY[klS(desh, dd)][0])}, сдаём от двух суток.`;
   $$('[data-ng]').forEach(e => e.textContent = rub(cenaNg(e.dataset.ng))); $('#kupel-c').textContent = `+${rub(CENY.kupel)}`;
-  $$('[data-rub]').forEach(e => e.textContent = rub(cenaS(e.dataset.rub))); $$('[data-dopl]').forEach(e => e.textContent = CENY[e.dataset.dopl][1]);
-  $('[data-cena-bani]').textContent = `${rub(CENY.banya[0])} за ${mnogo(SEANS, 'час', 'часа', 'часов')}`; $('[data-usl-bani]').textContent = `Каждый следующий час ${rub(CENY.banya[1])}. Купель с подогревом: доплата ${rub(CENY.kupel)}. День и время согласуем по телефону.`;
+  $$('[data-rub]').forEach(e => e.textContent = rub(CENY[e.dataset.rub][0]));
+  $('[data-cena-bani]').textContent = `${rub(CENY.banya[0])} за ${mnogo(SEANS, 'час', 'часа', 'часов')}`; $('[data-usl-bani]').textContent = `До ${BAZA} человек, с 6-го доплата ${rub(CENY.banya6)}. Каждый следующий час ${rub(CENY.banya[1])}. Купель с подогревом ${rub(CENY.kupel)}.`;
 }
 
 /* ---------- старт ---------- */

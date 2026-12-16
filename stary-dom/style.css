@@ -224,6 +224,7 @@ footer a,.kuki-vyb,.sprosit a{display:inline-flex;align-items:center;min-height:
 .vyh-niz{grid-column:2;padding:10px 0 0 26px;align-self:end}.vyh-niz p{margin-bottom:14px}
 .vyh{padding-bottom:210px}.koleso{position:absolute;left:0;bottom:20px;width:180px;height:180px;color:var(--chern);opacity:.34;will-change:transform}.vyh::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:3px;background:var(--chern);opacity:.2}
 
+.vazhno.zanyat dl{grid-template-columns:repeat(3,1fr)}.zanyat .krupno{max-width:760px;margin-top:18px}
 .vazhno dl{display:grid;grid-template-columns:repeat(4,1fr);gap:30px clamp(20px,3vw,44px);margin:clamp(24px,3vw,40px) 0}.vazhno dt{font-size:1rem;line-height:1.35}.vazhno dd{margin:4px 0 0;font:600 1.28rem/1.25 var(--zag);color:var(--chern);text-wrap:balance}
 .sprosit{max-width:none;font-size:1.1rem}.sprosit a{font-weight:650;color:var(--chern);white-space:nowrap}
 
@@ -237,6 +238,8 @@ footer a,.kuki-vyb,.sprosit a{display:inline-flex;align-items:center;min-height:
 .god svg{width:100%;height:auto;overflow:visible}.god .dolya{cursor:pointer;transition:opacity .45s var(--pl);opacity:.42}.god .vyb{opacity:1}@media(hover:hover){.god .dolya:not(.vyb):hover{opacity:.7}}
 .god text{font-family:var(--osn);fill:var(--chern);text-anchor:middle}.god .mz{opacity:.6;transition:opacity .45s var(--pl)}.god .mz.vyb{opacity:1;font-weight:650}.god .g-c{font:700 58px/1 var(--zag);font-variant-numeric:lining-nums;transition:opacity .25s var(--pl)}.god .g-c.dlin{font-size:43px}.god .g-t{font-size:17px;transition:opacity .25s var(--pl)}.god .smena{opacity:0}
 .god-p{font-size:.95rem;text-align:center;margin:14px auto 0}
+.dom-vyb{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin:20px 0 24px;padding:4px;border:2px solid var(--brevno);border-radius:999px;background:#fff8e0}.dom-vyb button{position:relative;z-index:1;min-height:44px;padding:8px 28px;font:700 1.2rem/1.2 var(--zag);color:var(--chern);border-radius:999px;transition:color .4s var(--pl)}.dom-vyb [aria-pressed=true]{color:#fff8e0}.dom-vyb i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--brevno);transition:transform .45s var(--pl)}.dom-vyb.vtoroy i{transform:translateX(100%)}
+.sezony .sz-c,.sezony .sz-p{transition:opacity .22s var(--pl)}.sezony .smena{opacity:0}
 .sezony{border-top:2px solid #cdbb83}.ceny .ceny-kn{margin-top:26px}
 .sezony button{display:grid;grid-template-columns:22px 1fr auto;gap:0 16px;align-items:baseline;width:100%;text-align:left;padding:15px 0;border-bottom:2px solid #cdbb83}
 .sezony i{width:22px;height:22px;border-radius:50%;align-self:center;transition:transform .4s var(--pl)}.sezony b{font:700 1.4rem/1.2 var(--zag);color:var(--chern)}.sezony .sz-c{font:700 1.4rem/1.2 var(--zag);color:var(--chern);white-space:nowrap}
@@ -281,10 +284,10 @@ footer a,.kuki-vyb,.sprosit a{display:inline-flex;align-items:center;min-height:
  .komnaty div>div{grid-template-columns:repeat(2,minmax(0,1fr))}
  .shapka{gap:14px 22px}.shapka nav{gap:18px}.shapka nav a[href="#vyhodnye"]{display:none}
  .ceny .shir,#forma,.doroga .shir,.slova .shir{grid-template-columns:minmax(0,1fr)}.slova .gl{grid-row:auto}
- .god-k{max-width:470px;margin-inline:auto;width:100%;padding:0 8px}.ceny .shir>div:last-child{display:contents}.ceny h2{order:-3}.ceny h2+p{order:-2;margin:-24px 0 0}.god-k{order:-1}
+ .god-k{max-width:470px;margin-inline:auto;width:100%;padding:0 8px}.ceny .shir>div:last-child{display:contents}.ceny h2{order:-3}.ceny h2+p{order:-2;margin:-24px 0 0}.ceny .dom-vyb{order:-2;margin:-18px auto 0}.god-k{order:-1}
  .br-verh{display:block}.br-verh p{padding-top:12px}
  .dni{display:block}.den-v{display:block;margin-bottom:34px}.dv-f{display:block;width:100%;opacity:1;visibility:visible}.dv-t{padding:14px 0 0}.dv-t::before{display:none}.dv-t h3 button{min-height:0;pointer-events:none}.vyh-niz{padding:0}
- .vazhno dl{grid-template-columns:1fr 1fr;gap:24px 20px}
+ .vazhno dl{grid-template-columns:1fr 1fr;gap:24px 20px}.vazhno.zanyat dl{grid-template-columns:1fr 1fr}
 }
 @media(max-width:810px){.shapka nav a[href="#doroga"]{display:none}}
 @media(max-width:720px){
