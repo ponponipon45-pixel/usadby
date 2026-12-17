@@ -7,7 +7,7 @@
 const CENY = {
   nesezon: [400, 80], sezon: [450, 90], prazdnik: [500, 80],
   nesezon2: [350, 70], sezon2: [400, 70], prazdnik2: [450, 70],
-  akciya: [200, 150], ng: [2800, 2000], banya: [150, 50], banya6: 30, kupel: 150,
+  akciya: [200, 200], ng: [2800, 2000], banya: [150, 50], banya6: 30, kupel: 150,
 };
 const BAZA = 5, MAKS = 8, MIN_NOCHEY = 2, SEANS = 3, SEANS_MAKS = 10, AKCIYA_DO = 2;
 const cenaNg = (dom, c = CENY) => dom === 'Оба дома' ? c.ng[0] + c.ng[1] : c.ng[dom === 'Дом-2' ? 1 : 0];
