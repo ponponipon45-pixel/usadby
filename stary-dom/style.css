@@ -319,7 +319,7 @@ footer a,.kuki-vyb,.sprosit a{display:inline-flex;align-items:center;min-height:
 
 /* экоферма */
 .ferma .shir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px clamp(30px,5vw,80px);align-items:center}
-.fr-t p+p{margin-top:12px}
+.fr-t h2{margin-bottom:18px}.fr-t p+p{margin-top:12px}
 .fr-sv{margin-top:24px;position:relative}
 .fr-sv summary{list-style:none;display:inline-flex;align-items:center;gap:10px;cursor:pointer}
 .fr-sv summary::-webkit-details-marker{display:none}
